@@ -5,7 +5,6 @@ import {
   Globe2,
   Info,
   Loader2,
-  MapPin,
   Maximize2,
   Minimize2,
   PanelRightClose,
@@ -16,10 +15,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import { useTheme } from '../../../shared/hooks/useTheme';
 import {
-  getGeoapifyAttribution,
-  getGeoapifyTileUrl,
-  isGeoapifyConfigured,
-} from '../../nearby-jobs/services/geoapifyService';
+  MAP_PROVIDERS,
+  createHybridBaseLayerController,
+} from '../../../shared/utils/hybridMapProvider';
 import {
   formatEnumLabel,
   formatSalaryRange,
@@ -120,7 +118,7 @@ export function WorldwideJobMap({
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const leafletRef = useRef(null);
-  const tileLayerRef = useRef(null);
+  const baseLayerCtrlRef = useRef(null);
   const markerLayerRef = useRef(null);
   const debounceRef = useRef(null);
   const generationRef = useRef(0);
@@ -130,6 +128,8 @@ export function WorldwideJobMap({
   const [mapReady, setMapReady] = useState(false);
   const [realtimeStatus, setRealtimeStatus] = useState('INITIAL');
   const [tileWarning, setTileWarning] = useState(false);
+  const [activeProvider, setActiveProvider] = useState(MAP_PROVIDERS.OPENFREEMAP);
+  const [bothProvidersFailed, setBothProvidersFailed] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
   const [currentZoom, setCurrentZoom] = useState(WORLD_ZOOM);
@@ -160,7 +160,6 @@ export function WorldwideJobMap({
   });
   const [pendingArea, setPendingArea] = useState(false);
 
-  const hasApiKey = isGeoapifyConfigured();
   const savedSet = useMemo(
     () => (savedJobIds instanceof Set ? savedJobIds : new Set(savedJobIds || [])),
     [savedJobIds]
@@ -219,9 +218,9 @@ export function WorldwideJobMap({
     [filters, t]
   );
 
-  // Initialize Leaflet world map once
+  // Initialize Leaflet + Hybrid OpenFreeMap (primary) / Geoapify (fallback) world map once
   useEffect(() => {
-    if (!hasApiKey || !containerRef.current) return undefined;
+    if (!containerRef.current) return undefined;
     let cancelled = false;
     let resizeObserver;
 
@@ -241,14 +240,24 @@ export function WorldwideJobMap({
           scrollWheelZoom: true,
         });
 
-        const tiles = L.tileLayer(getGeoapifyTileUrl(resolvedTheme), {
-          maxZoom: 19,
-          attribution: getGeoapifyAttribution(),
+        const baseCtrl = createHybridBaseLayerController({
+          L,
+          map,
+          initialTheme: resolvedTheme,
+          onProviderChange: (provider) => {
+            if (cancelled) return;
+            setActiveProvider(provider);
+            if (provider !== MAP_PROVIDERS.NONE) {
+              setBothProvidersFailed(false);
+            }
+          },
+          onTileWarning: (warn) => {
+            if (!cancelled) setTileWarning(Boolean(warn));
+          },
+          onAllFailed: () => {
+            if (!cancelled) setBothProvidersFailed(true);
+          },
         });
-        tiles.on('tileerror', () => {
-          if (!cancelled) setTileWarning(true);
-        });
-        tiles.addTo(map);
 
         const markerLayer = L.layerGroup().addTo(map);
 
@@ -267,7 +276,7 @@ export function WorldwideJobMap({
         });
 
         mapRef.current = map;
-        tileLayerRef.current = tiles;
+        baseLayerCtrlRef.current = baseCtrl;
         markerLayerRef.current = markerLayer;
 
         if (typeof ResizeObserver !== 'undefined') {
@@ -289,33 +298,25 @@ export function WorldwideJobMap({
       cancelled = true;
       window.clearTimeout(debounceRef.current);
       resizeObserver?.disconnect();
+      if (baseLayerCtrlRef.current) {
+        baseLayerCtrlRef.current.dispose();
+        baseLayerCtrlRef.current = null;
+      }
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
       }
-      tileLayerRef.current = null;
       markerLayerRef.current = null;
       setMapReady(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasApiKey]);
+  }, []);
 
-  // Swap tile style seamlessly on light/dark switch
+  // Swap OpenFreeMap / Geoapify style seamlessly on light/dark switch
   useEffect(() => {
-    const L = leafletRef.current;
-    const map = mapRef.current;
-    if (!mapReady || !L || !map || !hasApiKey) return;
-    if (tileLayerRef.current) map.removeLayer(tileLayerRef.current);
-    setTileWarning(false);
-    const nextTiles = L.tileLayer(getGeoapifyTileUrl(resolvedTheme), {
-      maxZoom: 19,
-      attribution: getGeoapifyAttribution(),
-    });
-    nextTiles.on('tileerror', () => setTileWarning(true));
-    nextTiles.addTo(map);
-    nextTiles.bringToBack();
-    tileLayerRef.current = nextTiles;
-  }, [resolvedTheme, mapReady, hasApiKey]);
+    if (!mapReady || !baseLayerCtrlRef.current) return;
+    baseLayerCtrlRef.current.switchTheme(resolvedTheme);
+  }, [resolvedTheme, mapReady]);
 
   // Keep latest viewport loader accessible to the persistent Realtime subscription
   useEffect(() => {
@@ -638,22 +639,11 @@ export function WorldwideJobMap({
 
       <div className="grid gap-4 lg:grid-cols-12">
         <div className={cn('relative', isPanelCollapsed ? 'lg:col-span-12' : 'lg:col-span-8')}>
-          {!hasApiKey ? (
-            <div className="flex h-[460px] flex-col items-center justify-center rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] p-6 text-center">
-              <MapPin className="h-8 w-8 text-[var(--ws-text-muted)]" aria-hidden="true" />
-              <p className="mt-2 text-sm font-semibold text-[var(--ws-text)]">
-                {t('nearby.mapKeyMissingTitle', 'Interactive map unavailable')}
-              </p>
-              <p className="mt-1 max-w-sm text-xs text-[var(--ws-text-muted)]">
-                {t(
-                  'nearby.mapKeyMissingDesc',
-                  'Add a restricted Geoapify key (VITE_GEOAPIFY_API_KEY) to enable map tiles and address search.'
-                )}
-              </p>
-            </div>
-          ) : (
-            <div className="relative overflow-hidden rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)]">
-              {loading ? (
+          <div
+            data-world-map-provider={activeProvider}
+            className="relative overflow-hidden rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)]"
+          >
+            {loading ? (
                 <div className="pointer-events-none absolute start-3 top-3 z-[460] inline-flex items-center gap-1.5 rounded-full border border-[var(--ws-border)] bg-[var(--ws-surface)]/95 px-2.5 py-1 text-[11px] font-medium text-[var(--ws-text)] shadow-sm">
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--ws-accent-text)]" aria-hidden="true" />
                   {t('worldMap.loading', 'Updating map counts...')}
@@ -690,19 +680,32 @@ export function WorldwideJobMap({
                 aria-label={t('worldMap.mapAriaLabel', 'Worldwide interactive job discovery map')}
               />
 
-              {tileWarning ? (
-                <div role="status" className="flex items-center gap-2 border-t border-[var(--ws-warning-border)] bg-[var(--ws-warning-bg)] px-3 py-1.5 text-[11px] text-[var(--ws-warning-text)]">
-                  <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    {t(
-                      'nearby.tileLoadWarning',
-                      'Some map tiles failed to load. Check network access or API key domain restrictions.'
-                    )}
+              {tileWarning || bothProvidersFailed ? (
+                <div role="status" className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ws-warning-border)] bg-[var(--ws-warning-bg)] px-3 py-1.5 text-[11px] text-[var(--ws-warning-text)]">
+                  <span className="inline-flex items-center gap-2">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {t(
+                        'nearby.tileLoadWarning',
+                        'Some map tiles failed to load. Check network access or retry the map provider.'
+                      )}
+                    </span>
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBothProvidersFailed(false);
+                      setTileWarning(false);
+                      baseLayerCtrlRef.current?.retryPrimary();
+                    }}
+                    className="inline-flex items-center gap-1 rounded border border-[var(--ws-warning-border)] bg-[var(--ws-surface)] px-2 py-0.5 font-semibold hover:bg-[var(--ws-surface-subtle)] cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                    {t('buttons.retry', 'Retry')}
+                  </button>
                 </div>
               ) : null}
             </div>
-          )}
         </div>
 
         {/* Collapsible Summary / Drilldown Sidebar */}

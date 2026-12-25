@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, Compass, MapPin, Maximize2, Minimize2 } from 'lucide-react';
+import { AlertCircle, Compass, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import { useTheme } from '../../../shared/hooks/useTheme';
 import {
-  getGeoapifyAttribution,
-  getGeoapifyTileUrl,
-  isGeoapifyConfigured,
-} from '../services/geoapifyService';
+  MAP_PROVIDERS,
+  createHybridBaseLayerController,
+} from '../../../shared/utils/hybridMapProvider';
 import { clusterJobsByPixel } from '../utils/clusterJobs';
 import { cn } from '../../../shared/utils/cn';
 
@@ -104,7 +103,7 @@ export function GeoapifyLocationMap({
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const leafletRef = useRef(null);
-  const tileLayerRef = useRef(null);
+  const baseLayerCtrlRef = useRef(null);
   const redMarkerRef = useRef(null);
   const radiusCircleRef = useRef(null);
   const jobLayerRef = useRef(null);
@@ -117,11 +116,12 @@ export function GeoapifyLocationMap({
   const [mapReady, setMapReady] = useState(false);
   const [mapError, setMapError] = useState('');
   const [tileWarning, setTileWarning] = useState(false);
+  const [activeProvider, setActiveProvider] = useState(MAP_PROVIDERS.OPENFREEMAP);
+  const [bothProvidersFailed, setBothProvidersFailed] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [zoomVersion, setZoomVersion] = useState(0);
   const [exploreCenter, setExploreCenter] = useState(null);
 
-  const hasApiKey = isGeoapifyConfigured();
   const hasCoords =
     latitude !== '' &&
     longitude !== '' &&
@@ -149,9 +149,9 @@ export function GeoapifyLocationMap({
     setExploreCenter(null);
   }, [hasCoords, latitude, longitude]);
 
-  // Initialize Leaflet dynamically once
+  // Initialize Leaflet + Hybrid OpenFreeMap (primary) / Geoapify (fallback) once
   useEffect(() => {
-    if (!hasApiKey || !containerRef.current) return undefined;
+    if (!containerRef.current) return undefined;
     let cancelled = false;
     let resizeObserver;
 
@@ -171,14 +171,24 @@ export function GeoapifyLocationMap({
           scrollWheelZoom: true,
         });
 
-        const tiles = L.tileLayer(getGeoapifyTileUrl(resolvedTheme), {
-          maxZoom: 19,
-          attribution: getGeoapifyAttribution(),
+        const baseCtrl = createHybridBaseLayerController({
+          L,
+          map,
+          initialTheme: resolvedTheme,
+          onProviderChange: (provider) => {
+            if (cancelled) return;
+            setActiveProvider(provider);
+            if (provider !== MAP_PROVIDERS.NONE) {
+              setBothProvidersFailed(false);
+            }
+          },
+          onTileWarning: (warn) => {
+            if (!cancelled) setTileWarning(Boolean(warn));
+          },
+          onAllFailed: () => {
+            if (!cancelled) setBothProvidersFailed(true);
+          },
         });
-        tiles.on('tileerror', () => {
-          if (!cancelled) setTileWarning(true);
-        });
-        tiles.addTo(map);
 
         const jobLayer = L.layerGroup().addTo(map);
 
@@ -210,7 +220,7 @@ export function GeoapifyLocationMap({
         });
 
         mapRef.current = map;
-        tileLayerRef.current = tiles;
+        baseLayerCtrlRef.current = baseCtrl;
         jobLayerRef.current = jobLayer;
 
         // Keep Leaflet correctly sized whenever collapsible sidebar, results panel, or viewport resizes
@@ -235,38 +245,28 @@ export function GeoapifyLocationMap({
     return () => {
       cancelled = true;
       resizeObserver?.disconnect();
+      if (baseLayerCtrlRef.current) {
+        baseLayerCtrlRef.current.dispose();
+        baseLayerCtrlRef.current = null;
+      }
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
       }
-      tileLayerRef.current = null;
       redMarkerRef.current = null;
       radiusCircleRef.current = null;
       jobLayerRef.current = null;
       setMapReady(false);
     };
-    // Intentionally initialize map once when API key presence changes
+    // Intentionally initialize map once on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasApiKey]);
+  }, []);
 
-  // Swap tile style seamlessly on light/dark theme switch
+  // Swap OpenFreeMap / Geoapify style seamlessly on light/dark theme switch
   useEffect(() => {
-    const L = leafletRef.current;
-    const map = mapRef.current;
-    if (!mapReady || !L || !map || !hasApiKey) return;
-    if (tileLayerRef.current) {
-      map.removeLayer(tileLayerRef.current);
-    }
-    setTileWarning(false);
-    const nextTiles = L.tileLayer(getGeoapifyTileUrl(resolvedTheme), {
-      maxZoom: 19,
-      attribution: getGeoapifyAttribution(),
-    });
-    nextTiles.on('tileerror', () => setTileWarning(true));
-    nextTiles.addTo(map);
-    nextTiles.bringToBack();
-    tileLayerRef.current = nextTiles;
-  }, [resolvedTheme, mapReady, hasApiKey]);
+    if (!mapReady || !baseLayerCtrlRef.current) return;
+    baseLayerCtrlRef.current.switchTheme(resolvedTheme);
+  }, [resolvedTheme, mapReady]);
 
   // Sync red draggable marker and geographical radius circle
   useEffect(() => {
@@ -466,31 +466,11 @@ export function GeoapifyLocationMap({
 
   const activeHeight = isExpanded ? 'h-[580px] sm:h-[680px]' : heightClass;
 
-  if (!hasApiKey) {
-    return (
-      <div
-        className={cn(
-          'flex flex-col items-center justify-center rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] p-6 text-center',
-          heightClass,
-          className
-        )}
-      >
-        <MapPin className="h-8 w-8 text-[var(--ws-text-muted)]" aria-hidden="true" />
-        <p className="mt-2 text-sm font-semibold text-[var(--ws-text)]">
-          {t('nearby.mapKeyMissingTitle', 'Interactive map unavailable')}
-        </p>
-        <p className="mt-1 max-w-sm text-xs text-[var(--ws-text-muted)]">
-          {t(
-            'nearby.mapKeyMissingDesc',
-            'Add a restricted Geoapify key (VITE_GEOAPIFY_API_KEY) to enable map tiles and address search. Use my location and manual coordinates still work.'
-          )}
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <div className={cn('relative overflow-hidden rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)]', className)}>
+    <div
+      data-map-provider={activeProvider}
+      className={cn('relative overflow-hidden rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)]', className)}
+    >
       {/* Compact Map Overlay Controls */}
       <div className="pointer-events-none absolute end-3 top-3 z-[450] flex items-center gap-2">
         {totalResultsCount != null && totalResultsCount > 0 ? (
@@ -555,15 +535,29 @@ export function GeoapifyLocationMap({
           <span>{mapError}</span>
         </div>
       ) : null}
-      {tileWarning && !mapError ? (
-        <div role="status" className="flex items-center gap-2 border-t border-[var(--ws-warning-border)] bg-[var(--ws-warning-bg)] px-3 py-1.5 text-[11px] text-[var(--ws-warning-text)]">
-          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>
-            {t(
-              'nearby.tileLoadWarning',
-              'Some map tiles failed to load. Check network access or API key domain restrictions.'
-            )}
+      {(tileWarning || bothProvidersFailed) && !mapError ? (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ws-warning-border)] bg-[var(--ws-warning-bg)] px-3 py-1.5 text-[11px] text-[var(--ws-warning-text)]">
+          <span className="inline-flex items-center gap-2">
+            <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              {t(
+                'nearby.tileLoadWarning',
+                'Some map tiles failed to load. Check network access or retry the map provider.'
+              )}
+            </span>
           </span>
+          <button
+            type="button"
+            onClick={() => {
+              setBothProvidersFailed(false);
+              setTileWarning(false);
+              baseLayerCtrlRef.current?.retryPrimary();
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[var(--ws-warning-border)] bg-[var(--ws-surface)] px-2 py-0.5 font-semibold hover:bg-[var(--ws-surface-subtle)] cursor-pointer"
+          >
+            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+            {t('buttons.retry', 'Retry')}
+          </button>
         </div>
       ) : null}
     </div>

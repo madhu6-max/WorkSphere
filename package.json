@@ -18,10 +18,12 @@
     "preflight:release": "node scripts/release-check.mjs frontend"
   },
   "dependencies": {
+    "@maplibre/maplibre-gl-leaflet": "0.1.4",
     "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.92.0",
+    "maplibre-gl": "6.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
