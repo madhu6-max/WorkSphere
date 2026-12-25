@@ -3449,6 +3449,8 @@ export const en = {
     "emptyWorld": "No published jobs match the current filters.",
     "noCoordsInView": "No geolocated jobs in this viewport.",
     "mapAriaLabel": "Worldwide interactive job discovery map",
-    "districtNote": "Administrative drilldown uses verified Country → State → City → Locality → Job coordinates (district column not yet in schema)."
+    "districtNote": "Administrative drilldown uses verified Country → State → City → Locality → Job coordinates (district column not yet in schema).",
+    "nonMappableNotice": "{count} jobs without exact coordinates are tracked separately.",
+    "truncatedNotice": "Showing top {returned} of {total} locations/pins. Zoom in to explore more."
   }
 };

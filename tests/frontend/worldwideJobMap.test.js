@@ -56,6 +56,13 @@ test('Worldwide job map: compact counts, centroids, zoom hierarchy, migration 03
     assert.match(m32, /REVOKE ALL ON FUNCTION public\.get_worldwide_job_map/i);
     assert.match(m32, /GRANT EXECUTE ON FUNCTION public\.get_worldwide_job_map.*TO authenticated/i);
     assert.doesNotMatch(m32, /CREATE TEMP TABLE/i, 'STABLE RPC must use CTEs, not CREATE TEMP TABLE');
+    assert.match(m32, /total_buckets/);
+    assert.match(m32, /returned_buckets/);
+    assert.match(m32, /truncated_buckets/);
+    assert.match(m32, /non_mappable_jobs/);
+    assert.match(m32, /unlocated_matching_region/);
+    assert.match(m32, /v_crosses_idl/);
+    assert.match(m32, /remote_scope_note/);
 
     const m31 = fs.readFileSync(path.resolve('supabase/migrations/031_nearby_jobs_500km_map.sql'), 'utf8');
     assert.match(m31, /BETWEEN 1 AND 500/i, 'Migration 031 must remain untouched');

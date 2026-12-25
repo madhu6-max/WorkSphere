@@ -386,69 +386,130 @@ try {
    await db.exec(await readFile(fileURLToPath(new URL('../diagnostics/027_029_read_only_readiness.sql',import.meta.url)),'utf8'));
  });
  await service();
- await check('worldwide map RPC aggregates >20 jobs accurately across countries/states/cities/street and excludes drafts/remote pins',async()=>{
+ await check('worldwide map RPC: >200 groups truncation, viewport accuracy, unlocated drilldown, IDL wrapping, remote honesty, salary filters & strict validation',async()=>{
    const mapRec=A;
    const mapViewer='f2222222-2222-4222-8222-222222222222';
    await q('INSERT INTO auth.users(id,email,raw_user_meta_data) VALUES($1,$2,$3) ON CONFLICT (id) DO NOTHING',[mapViewer,'mapview@example.test','{}']);
    await q("INSERT INTO public.user_roles(user_id,role) VALUES($1,'JOB_SEEKER') ON CONFLICT (user_id,role) DO NOTHING",[mapViewer]);
+
    await db.exec('RESET ROLE');
    await db.exec('ALTER TABLE public.jobs DISABLE TRIGGER USER');
    try {
-   // Seed 24 published eligible jobs under verified recruiter A across IN (22) & US (2), plus 1 draft (excluded)
-   for(let i=0;i<15;i++){
-     await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,locality,latitude,longitude,status,vacancies)
-       VALUES($1,$2,'Field role','Software','ONSITE','FULL_TIME','IN','Telangana','Hyderabad','Madhapur',$3,$4,'PUBLISHED',2)`,
-       [mapRec,'IN Hyd Job '+i,17.448+(i*0.001),78.391+(i*0.001)]);
-   }
-   for(let i=0;i<5;i++){
-     await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,locality,latitude,longitude,status,vacancies)
-       VALUES($1,$2,'Tech role','Software','HYBRID','FULL_TIME','IN','Karnataka','Bengaluru','Indiranagar',$3,$4,'PUBLISHED',1)`,
-       [mapRec,'IN Blr Job '+i,12.971+(i*0.002),77.641+(i*0.002)]);
-   }
-   // 2 US jobs without coordinates (counted in country/state, NEVER returned as fake street pins)
-   for(let i=0;i<2;i++){
-     await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,status,vacancies)
-       VALUES($1,$2,'US role','Software','ONSITE','CONTRACT','US','California','San Jose','PUBLISHED',1)`,
-       [mapRec,'US Job '+i]);
-   }
-   // 2 remote-only jobs (counted in total/remote_jobs, never returned as street pins)
-   for(let i=0;i<2;i++){
-     await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,status,vacancies)
-       VALUES($1,$2,'Worldwide remote role','Software','REMOTE','FULL_TIME','IN','PUBLISHED',1)`,
-       [mapRec,'Remote Job '+i]);
-   }
-   // 1 draft job (must be excluded everywhere)
-   await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,country_code,state_region,city,status,vacancies)
-     VALUES($1,'Draft Hidden','Should not count','Software','ONSITE','IN','Telangana','Hyderabad','DRAFT',5)`,[mapRec]);
+     // 15 Hyderabad INR MONTHLY jobs (salary 18000-24000)
+     for(let i=0;i<15;i++){
+       await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,locality,salary_min,salary_max,currency_code,payment_frequency,latitude,longitude,status,vacancies)
+         VALUES($1,$2,'Field role','Software','ONSITE','FULL_TIME','IN','Telangana','Hyderabad','Madhapur',18000,24000,'INR','MONTHLY',$3,$4,'PUBLISHED',2)`,
+         [mapRec,'IN Hyd Job '+i,17.448+(i*0.001),78.391+(i*0.001)]);
+     }
+     // 5 Bengaluru USD YEARLY jobs (verifies currency/frequency separation)
+     for(let i=0;i<5;i++){
+       await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,locality,salary_min,salary_max,currency_code,payment_frequency,latitude,longitude,status,vacancies)
+         VALUES($1,$2,'Tech role','Software','HYBRID','FULL_TIME','IN','Karnataka','Bengaluru','Indiranagar',18000,24000,'USD','YEARLY',$3,$4,'PUBLISHED',1)`,
+         [mapRec,'IN Blr USD Job '+i,12.971+(i*0.002),77.641+(i*0.002)]);
+     }
+     // 2 US jobs without coordinates (counted in US/California drilldown, NEVER in zoomed bbox total_in_view)
+     for(let i=0;i<2;i++){
+       await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,status,vacancies)
+         VALUES($1,$2,'US role','Software','ONSITE','CONTRACT','US','California','San Jose','PUBLISHED',1)`,
+         [mapRec,'US Job '+i]);
+     }
+     // 2 remote jobs with country_code='IN' (even though text says "worldwide", MUST NOT infer worldwide!)
+     for(let i=0;i<2;i++){
+       await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,status,vacancies)
+         VALUES($1,$2,'Worldwide remote role','Software','REMOTE','FULL_TIME','IN','PUBLISHED',1)`,
+         [mapRec,'Remote IN Job '+i]);
+     }
+     // 1 remote job with NULL country_code (unspecified)
+     await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,status,vacancies)
+       VALUES($1,'Remote Unspecified','Remote work','Software','REMOTE','FULL_TIME','PUBLISHED',1)`,[mapRec]);
+     // 2 IDL-straddling jobs: Fiji (+178.065) and Samoa (-172.104)
+     await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,latitude,longitude,status,vacancies)
+       VALUES($1,'Fiji Port Job','Pacific role','Software','ONSITE','FULL_TIME','FJ','Central','Suva',-18.1416,178.4419,'PUBLISHED',1),
+             ($1,'Samoa Dock Job','Pacific role','Software','ONSITE','FULL_TIME','WS','Upolu','Apia',-13.8333,-171.7667,'PUBLISHED',1)`,[mapRec]);
+     // 215 distinct cities in Rajasthan (tests >200 bucket truncation accuracy!)
+     for(let i=1;i<=215;i++){
+       await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,latitude,longitude,status,vacancies)
+         VALUES($1,$2,'Regional role','Software','ONSITE','FULL_TIME','IN','Rajasthan',$3,$4,$5,'PUBLISHED',1)`,
+         [mapRec,'RJ Job '+i,'City-'+String(i).padStart(3,'0'),26.0+(i*0.005),74.0+(i*0.005)]);
+     }
+     // 1 draft job (excluded everywhere)
+     await q(`INSERT INTO public.jobs(recruiter_id,title,description,custom_category,work_mode,country_code,state_region,city,status,vacancies)
+       VALUES($1,'Draft Hidden','Should not count','Software','ONSITE','IN','Telangana','Hyderabad','DRAFT',5)`,[mapRec]);
    } finally {
      await db.exec('ALTER TABLE public.jobs ENABLE TRIGGER USER');
    }
 
+   // Unauthenticated / anon rejected
+   await as('anon','');
+   await assert.rejects(q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,'{}'::jsonb,50)"),e=>e.code==='42501');
+
    await as('authenticated',mapViewer);
+   // Input validation guards
+   await assert.rejects(q("SELECT public.get_worldwide_job_map('district',-90,-180,90,180,'{}'::jsonb,50)"),e=>e.code==='22023');
+   await assert.rejects(q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,'{}'::jsonb,201)"),e=>e.code==='22023');
+   await assert.rejects(q("SELECT public.get_worldwide_job_map('country',40,-180,10,180,'{}'::jsonb,50)"),e=>e.code==='22023');
+   await assert.rejects(q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50)",[JSON.stringify({salaryMin:'50000',salaryMax:'20000'})]),e=>e.code==='22023');
+   await assert.rejects(q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50)",[JSON.stringify({countryCode:'IND'})]),e=>e.code==='22023');
+
+   // World view counts & non-mappable separation
    const world=(await q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,'{}'::jsonb,50) AS res")).rows[0].res;
    assert.equal(world.district_available,false);
-   const inBucket=world.buckets.find(b=>b.country_code==='IN');
+   assert.ok(world.non_mappable_jobs>=2,'Unlocated US jobs must be tracked in non_mappable_jobs');
+   assert.ok(world.remote_jobs>=3,'Remote jobs must be tracked separately');
    const usBucket=world.buckets.find(b=>b.country_code==='US');
-   assert.ok(inBucket && inBucket.count>=22,'IN bucket must count >20 unique jobs (20 onsite/hybrid + 2 remote)');
-   assert.ok(usBucket && usBucket.count===2 && usBucket.coord_count===0 && usBucket.lat===null,'US jobs without coords must count honestly with null avg lat');
-   assert.ok(world.remote_jobs>=2,'Remote count must be reported separately');
+   assert.equal(usBucket.count,2);
+   assert.equal(usBucket.coord_count,0);
+   assert.equal(usBucket.non_mappable_count,2);
+   assert.equal(usBucket.lat,null);
 
-   const states=(await q("SELECT public.get_worldwide_job_map('state',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({countryCode:'IN'})])).rows[0].res;
-   const tg=states.buckets.find(b=>b.state_region==='Telangana');
-   const ka=states.buckets.find(b=>b.state_region==='Karnataka');
-   assert.equal(tg.count,15,'Telangana must count exactly 15 published jobs (draft excluded)');
-   assert.equal(ka.count,5,'Karnataka must count exactly 5 published jobs');
+   // >200 geographical groups truncation check (215 Rajasthan cities, limit=200)
+   const rjCities=(await q("SELECT public.get_worldwide_job_map('city',-90,-180,90,180,$1::jsonb,200) AS res",[JSON.stringify({countryCode:'IN',stateRegion:'Rajasthan'})])).rows[0].res;
+   assert.equal(rjCities.total_buckets,215,'total_buckets must be calculated BEFORE LIMIT');
+   assert.equal(rjCities.returned_buckets,200,'returned_buckets must equal LIMIT');
+   assert.equal(rjCities.truncated_buckets,15,'truncated_buckets must equal 215 - 200');
+   assert.equal(rjCities.truncated,true);
 
-   const cities=(await q("SELECT public.get_worldwide_job_map('city',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({countryCode:'IN',stateRegion:'Telangana'})])).rows[0].res;
-   assert.equal(cities.buckets.find(b=>b.city==='Hyderabad').count,15);
+   // Zoomed viewport excludes unlocated US jobs from total_in_view
+   const hydOnly=(await q("SELECT public.get_worldwide_job_map('jobs',17.0,78.0,18.0,79.0,'{}'::jsonb,100) AS res")).rows[0].res;
+   assert.equal(hydOnly.total_in_view,15);
+   assert.equal(hydOnly.returned_street_jobs,15);
+   assert.equal(hydOnly.truncated_street_jobs,0);
+   assert.equal(hydOnly.jobs.some(j=>j.work_mode==='REMOTE'),false);
+   assert.equal(hydOnly.jobs.some(j=>j.country_code==='US'),false);
 
-   const filtered=(await q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({workMode:'REMOTE',remoteScope:'worldwide'})])).rows[0].res;
-   assert.equal(filtered.total_jobs,2,'Worldwide remote filter must count exactly 2');
+   // Explicit US region drilldown includes unlocated California jobs honestly
+   const usStates=(await q("SELECT public.get_worldwide_job_map('state',24,-125,50,-66,$1::jsonb,50) AS res",[JSON.stringify({countryCode:'US'})])).rows[0].res;
+   assert.equal(usStates.total_in_view,0,'Unlocated US jobs must NOT be counted as mappable viewport pins');
+   assert.equal(usStates.unlocated_matching_region,2,'Explicit US drilldown must report 2 unlocated region jobs');
+   assert.equal(usStates.buckets.find(b=>b.state_region==='California').count,2);
 
-   const street=(await q("SELECT public.get_worldwide_job_map('jobs',17.0,78.0,18.0,79.0,'{}'::jsonb,100) AS res")).rows[0].res;
-   assert.equal(street.jobs.length,15,'Hyderabad viewport must return all 15 geolocated pins');
-   assert.equal(street.jobs.some(j=>j.work_mode==='REMOTE'),false,'Remote jobs must never appear as physical pins');
-   assert.equal(street.jobs.some(j=>j.country_code==='US'),false,'Unlocated US jobs must never appear as fake pins');
+   // IDL / Antimeridian crossing (170°E to 170°W) finds BOTH Fiji (+178.4) and Samoa (-171.8), NOT India (+78.4)
+   const idl=(await q("SELECT public.get_worldwide_job_map('jobs',-25,170,-10,-170,'{}'::jsonb,50) AS res")).rows[0].res;
+   assert.equal(idl.total_in_view,2,'IDL crossing bbox must capture both Fiji and Samoa');
+   assert.deepEqual(idl.jobs.map(j=>j.country_code).sort(),['FJ','WS']);
+
+   // Wrapped full-world span (-200 to +200) captures everything mappable
+   const wrappedFull=(await q("SELECT public.get_worldwide_job_map('jobs',-90,-200,90,200,'{}'::jsonb,200) AS res")).rows[0].res;
+   assert.ok(wrappedFull.total_in_view>=237,'Wrapped >=360 longitude span must act as full world');
+   assert.equal(wrappedFull.truncated,true);
+
+   // Honest remote scope: worldwide MUST NOT infer from free-text or employer country
+   const remWorld=(await q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({workMode:'REMOTE',remoteScope:'worldwide'})])).rows[0].res;
+   assert.equal(remWorld.total_jobs,0,'Unstructured worldwide remote filter must return 0 without fake inference');
+   assert.ok(remWorld.remote_scope_note);
+
+   const remCountry=(await q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({workMode:'REMOTE',remoteScope:'country'})])).rows[0].res;
+   assert.equal(remCountry.total_jobs,2);
+
+   const remUnspec=(await q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({workMode:'REMOTE',remoteScope:'unspecified'})])).rows[0].res;
+   assert.equal(remUnspec.total_jobs,1);
+
+   // Salary / currency / frequency / disclosedOnly consistency
+   const inrMonthly=(await q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({currencyCode:'INR',paymentFrequency:'MONTHLY',salaryMin:'18000',salaryMax:'25000',disclosedSalaryOnly:true})])).rows[0].res;
+   assert.equal(inrMonthly.total_jobs,15,'INR MONTHLY 18k-25k must exclude USD YEARLY jobs');
+
+   const usdYearly=(await q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({currencyCode:'USD',paymentFrequency:'YEARLY',disclosedSalaryOnly:true})])).rows[0].res;
+   assert.equal(usdYearly.total_jobs,5,'USD YEARLY must count exactly 5');
  });
  console.log('Offline SQL/RLS checks passed:',checks);
 } finally { await db.close(); }

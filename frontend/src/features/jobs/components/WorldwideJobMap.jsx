@@ -140,8 +140,18 @@ export function WorldwideJobMap({
     level: 'country',
     totalJobs: 0,
     totalInView: 0,
+    nonMappableJobs: 0,
+    unlocatedMatchingRegion: 0,
     remoteJobs: 0,
+    totalBuckets: 0,
+    returnedBuckets: 0,
+    truncatedBuckets: 0,
+    totalStreetJobs: 0,
+    returnedStreetJobs: 0,
+    truncatedStreetJobs: 0,
+    truncated: false,
     districtAvailable: false,
+    remoteScopeNote: null,
     buckets: [],
     jobs: [],
   });
@@ -168,11 +178,12 @@ export function WorldwideJobMap({
 
       if (!overrideBounds && map && level !== 'country') {
         const b = map.getBounds();
+        // Preserve raw unwrapped longitudes so PostgreSQL RPC handles IDL crossing accurately
         bounds = {
           minLat: Math.max(-90, b.getSouth()),
-          minLng: Math.max(-180, b.getWest()),
+          minLng: b.getWest(),
           maxLat: Math.min(90, b.getNorth()),
-          maxLng: Math.min(180, b.getEast()),
+          maxLng: b.getEast(),
         };
       }
 
@@ -544,16 +555,44 @@ export function WorldwideJobMap({
         </div>
       ) : null}
 
-      {mapData.remoteJobs > 0 ? (
-        <div className="flex items-center gap-2 rounded-lg border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] px-3 py-1.5 text-[11px] text-[var(--ws-text-muted)]">
-          <Info className="h-3.5 w-3.5 shrink-0 text-[var(--ws-accent-text)]" aria-hidden="true" />
-          <span>
-            {t(
-              'worldMap.remoteNotice',
-              '{count} eligible remote-only jobs are excluded from physical worksite pins (no fabricated coordinates).',
-              { count: mapData.remoteJobs }
-            )}
-          </span>
+      {mapData.remoteJobs > 0 || mapData.nonMappableJobs > 0 || mapData.truncated || mapData.remoteScopeNote ? (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] px-3 py-1.5 text-[11px] text-[var(--ws-text-muted)]">
+          {mapData.remoteJobs > 0 ? (
+            <span className="inline-flex items-center gap-1.5">
+              <Info className="h-3.5 w-3.5 shrink-0 text-[var(--ws-accent-text)]" aria-hidden="true" />
+              {t(
+                'worldMap.remoteNotice',
+                '{count} eligible remote-only jobs are excluded from physical worksite pins (no fabricated coordinates).',
+                { count: mapData.remoteJobs }
+              )}
+            </span>
+          ) : null}
+          {mapData.nonMappableJobs > 0 ? (
+            <span>
+              {t(
+                'worldMap.nonMappableNotice',
+                '{count} jobs without exact coordinates are tracked separately.',
+                { count: mapData.nonMappableJobs }
+              )}
+            </span>
+          ) : null}
+          {mapData.truncated ? (
+            <span className="font-medium text-[var(--ws-warning-text)]">
+              {t(
+                'worldMap.truncatedNotice',
+                'Showing top {returned} of {total} locations/pins. Zoom in to explore more.',
+                {
+                  returned: mapData.level === 'jobs' ? mapData.returnedStreetJobs : mapData.returnedBuckets,
+                  total: mapData.level === 'jobs' ? mapData.totalStreetJobs : mapData.totalBuckets,
+                }
+              )}
+            </span>
+          ) : null}
+          {mapData.remoteScopeNote ? (
+            <span className="font-medium text-[var(--ws-warning-text)]">
+              {mapData.remoteScopeNote}
+            </span>
+          ) : null}
         </div>
       ) : null}
 

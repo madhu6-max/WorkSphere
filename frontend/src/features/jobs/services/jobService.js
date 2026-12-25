@@ -323,9 +323,9 @@ export async function searchPublishedJobs({
   if (workMode) query = query.eq('work_mode', workMode);
   if (workMode === 'REMOTE' && remoteScope) {
     if (remoteScope === 'worldwide') {
-      query = query.or(
-        'description.ilike.%worldwide%,description.ilike.%work from anywhere%,description.ilike.%global remote%,requirements.ilike.%worldwide%'
-      );
+      // Honest handling: public.jobs has no structured worldwide remote eligibility field.
+      // Do not infer worldwide eligibility from free-text descriptions or employer country.
+      return { jobs: [], totalCount: 0 };
     } else if (remoteScope === 'country') {
       query = query.not('country_code', 'is', null);
     } else if (remoteScope === 'unspecified') {
