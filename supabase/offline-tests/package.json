@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  },
+  "scripts": {
+    "test": "node integration.mjs"
+  }
+}

@@ -1,0 +1,24 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+where node >nul 2>nul || (echo Install Node.js 24 LTS from https://nodejs.org/ first.& pause & exit /b 1)
+if not exist ".env.local" copy ".env.example" ".env.local" >nul
+if not exist "backend\.env" copy "backend\.env.example" "backend\.env" >nul
+findstr /r /c:"^VITE_SUPABASE_URL=https://" ".env.local" >nul || goto configure
+findstr /r /c:"^VITE_SUPABASE_PUBLISHABLE_KEY=." ".env.local" >nul || goto configure
+findstr /r /c:"^SUPABASE_URL=https://" "backend\.env" >nul || goto configure
+findstr /r /c:"^SUPABASE_PUBLISHABLE_KEY=." "backend\.env" >nul || goto configure
+echo Installing locked dependencies...
+call npm ci || (pause & exit /b 1)
+call npm --prefix backend ci || (pause & exit /b 1)
+echo Starting WORKSPHERE frontend (http://localhost:5173) and backend (http://localhost:5000)...
+call npm run dev
+pause
+exit /b 0
+:configure
+echo Fill the Supabase URL and publishable key in both env files. Keep secret and Gemini keys only in backend\.env.
+start "" notepad ".env.local"
+start "" notepad "backend\.env"
+echo After saving, run START_LOCAL.cmd again.
+pause
+exit /b 1

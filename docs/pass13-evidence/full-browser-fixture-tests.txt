@@ -1,0 +1,68 @@
+PASS route / -> / viewport 390 heading Every Skill Matters. Every Person Deserves an Opportunity.
+PASS route /login -> /login viewport 390 heading Sign in to WORKSPHERE
+PASS route /register -> /register viewport 390 heading Create your WORKSPHERE account
+PASS route /forgot-password -> /forgot-password viewport 390 heading Reset your password
+PASS route /help -> /help viewport 390 heading Help Center & Interactive Tutorials
+PASS route /dashboard -> /login viewport 390 heading Sign in to WORKSPHERE
+PASS route /admin -> /login viewport 390 heading Sign in to WORKSPHERE
+PASS route / -> / viewport 1280 heading Every Skill Matters. Every Person Deserves an Opportunity.
+PASS route /login -> /login viewport 1280 heading Sign in to WORKSPHERE
+PASS route /register -> /register viewport 1280 heading Create your WORKSPHERE account
+PASS route /forgot-password -> /forgot-password viewport 1280 heading Reset your password
+PASS route /help -> /help viewport 1280 heading Help Center & Interactive Tutorials
+PASS route /dashboard -> /login viewport 1280 heading Sign in to WORKSPHERE
+PASS route /admin -> /login viewport 1280 heading Sign in to WORKSPHERE
+PASS route /dashboard -> /dashboard viewport 390 heading Welcome back, Fixture Person
+PASS route /profile -> /profile viewport 390 heading Worker Profile
+PASS route /jobs -> /jobs viewport 390 heading Find Jobs
+PASS route /applications -> /applications viewport 390 heading My Applications
+PASS route /saved-jobs -> /saved-jobs viewport 390 heading Saved Jobs
+PASS route /compare -> /compare viewport 390 heading Compare Jobs
+PASS route /messages -> /messages viewport 390 heading Messages
+PASS route /notifications -> /notifications viewport 390 heading Notifications
+PASS route /settings -> /settings viewport 390 heading Settings
+PASS route /analytics -> /analytics viewport 390 heading Platform Analytics & Insights
+PASS route /workspace -> /workspace viewport 390 heading Choose Your Workspace
+PASS route /admin -> /dashboard viewport 390 heading Welcome back, Fixture Person
+PASS settings role enabling 390
+PASS route /dashboard -> /dashboard viewport 1280 heading Welcome back, Fixture Person
+PASS route /profile -> /profile viewport 1280 heading Worker Profile
+PASS route /jobs -> /jobs viewport 1280 heading Find Jobs
+PASS route /applications -> /applications viewport 1280 heading My Applications
+PASS route /saved-jobs -> /saved-jobs viewport 1280 heading Saved Jobs
+PASS route /compare -> /compare viewport 1280 heading Compare Jobs
+PASS route /messages -> /messages viewport 1280 heading Messages
+PASS route /notifications -> /notifications viewport 1280 heading Notifications
+PASS route /settings -> /settings viewport 1280 heading Settings
+PASS route /analytics -> /analytics viewport 1280 heading Platform Analytics & Insights
+PASS route /workspace -> /workspace viewport 1280 heading Choose Your Workspace
+PASS route /admin -> /dashboard viewport 1280 heading Welcome back, Fixture Person
+PASS settings role enabling 1280
+PASS route /recruiter/dashboard -> /recruiter/dashboard viewport 390 heading Recruiter Hub — Fixture Person
+PASS route /recruiter/profile -> /recruiter/profile viewport 390 heading Recruiter Profile
+PASS route /recruiter/jobs -> /recruiter/jobs viewport 390 heading Manage Jobs
+PASS route /recruiter/jobs/create -> /recruiter/jobs/create viewport 390 heading Post a Job
+PASS route /recruiter/applications -> /recruiter/applications viewport 390 heading Manage Applications
+PASS route /recruiter/verification -> /recruiter/verification viewport 390 heading Recruiter Verification
+PASS route /messages -> /messages viewport 390 heading Messages
+PASS route /notifications -> /notifications viewport 390 heading Notifications
+PASS route /settings -> /settings viewport 390 heading Settings
+PASS route /recruiter/dashboard -> /recruiter/dashboard viewport 1280 heading Recruiter Hub — Fixture Person
+PASS route /recruiter/profile -> /recruiter/profile viewport 1280 heading Recruiter Profile
+PASS route /recruiter/jobs -> /recruiter/jobs viewport 1280 heading Manage Jobs
+PASS route /recruiter/jobs/create -> /recruiter/jobs/create viewport 1280 heading Post a Job
+PASS route /recruiter/applications -> /recruiter/applications viewport 1280 heading Manage Applications
+PASS route /recruiter/verification -> /recruiter/verification viewport 1280 heading Recruiter Verification
+PASS route /messages -> /messages viewport 1280 heading Messages
+PASS route /notifications -> /notifications viewport 1280 heading Notifications
+PASS route /settings -> /settings viewport 1280 heading Settings
+PASS route /admin -> /admin viewport 390 heading Admin Console
+PASS route /admin -> /admin viewport 1280 heading Admin Console
+PASS route /onboarding -> /onboarding viewport 390 heading Let's Build Your Profile
+PASS review step does not submit prematurely
+PASS onboarding rejects failed DB write without false success
+PASS onboarding completion after confirmed DB save
+PASS workspace role failure remains visible, no navigation
+PASS route /login -> /recruiter/dashboard viewport 1280 heading Recruiter Hub — Fixture Person
+PASS workspace role creation and preference after reload
+ALL BROWSER CHECKS PASSED

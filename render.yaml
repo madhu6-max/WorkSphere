@@ -1,0 +1,27 @@
+# Review in Render, select the intended workspace and repository BEFORE creating a service.
+# This template creates only an opt-in free web service, not a new database or paid worker.
+services:
+  - type: web
+    name: worksphere-api
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix backend ci --omit=dev
+    startCommand: node scripts/release-check.mjs backend && npm --prefix backend start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: EMAIL_DELIVERY_ENABLED
+        value: "false"
+      - key: WEB_PUSH_DELIVERY_ENABLED
+        value: "false"

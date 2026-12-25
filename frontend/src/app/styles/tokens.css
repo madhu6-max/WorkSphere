@@ -1,0 +1,167 @@
+/* ============================================================================
+ * WORKSPHERE Semantic Design Tokens (Light + Dark)
+ * Deep navy & professional blue, teal & emerald growth accents, warm amber
+ * highlights, soft neutral canvas, and strong WCAG AA/AAA contrast.
+ * ============================================================================ */
+
+:root,
+html[data-theme="light"],
+[data-theme="light"] {
+  /* Core brand ramp (Deep Navy -> Professional Blue) */
+  --ws-navy-950: #061326;
+  --ws-navy-900: #0b1f3a;
+  --ws-navy-800: #163156;
+  --ws-blue-700: #0f4c9c;
+  --ws-blue-600: #1d5ed8;
+  --ws-blue-50: #eff6ff;
+
+  /* Teal, Emerald & Warm Amber marketplace accents */
+  --ws-teal: #0d9488;
+  --ws-teal-subtle: #f0fdfa;
+  --ws-teal-border: #99f6e4;
+  --ws-teal-text: #0f766e;
+
+  --ws-emerald: #059669;
+  --ws-emerald-subtle: #ecfdf5;
+  --ws-emerald-text: #047857;
+
+  --ws-amber: #d97706;
+  --ws-amber-subtle: #fffbeb;
+  --ws-amber-text: #b45309;
+
+  /* Semantic brand & interactive accents */
+  --ws-brand: #0f172a;
+  --ws-brand-text: #0b1f3a;
+  --ws-brand-inverse: #ffffff;
+  --ws-accent: #0f4c9c;
+  --ws-accent-hover: #0a3c80;
+  --ws-accent-soft: #eff6ff;
+  --ws-accent-subtle: #eff6ff;
+  --ws-accent-border: #bfdbfe;
+  --ws-accent-text: #0f4c9c;
+  --ws-accent-contrast: #ffffff;
+
+  /* Semantic surfaces (soft neutral background, crisp white cards) */
+  --ws-canvas: #f5f7fa;
+  --ws-surface: #ffffff;
+  --ws-surface-subtle: #f3f4f6;
+  --ws-surface-muted: #e2e8f0;
+  --ws-surface-elevated: #ffffff;
+  --ws-surface-glass: rgba(255, 255, 255, 0.94);
+
+  /* Semantic borders */
+  --ws-border: #e2e8f0;
+  --ws-border-strong: #cbd5e1;
+  --ws-border-subtle: #f1f5f9;
+
+  /* Semantic typography */
+  --ws-text: #0f172a;
+  --ws-text-secondary: #334155;
+  --ws-text-muted: #475569;
+  --ws-text-subtle: #64748b;
+  --ws-text-inverse: #ffffff;
+
+  /* Semantic status palette (Emerald / Amber / Red / Teal-Blue Info) */
+  --ws-success-bg: #ecfdf5;
+  --ws-success-border: #a7f3d0;
+  --ws-success-text: #065f46;
+
+  --ws-warning-bg: #fffbeb;
+  --ws-warning-border: #fde68a;
+  --ws-warning-text: #92400e;
+
+  --ws-danger-bg: #fef2f2;
+  --ws-danger-border: #fecaca;
+  --ws-danger-text: #991b1b;
+
+  --ws-info-bg: #f0f9ff;
+  --ws-info-border: #bae6fd;
+  --ws-info-text: #0c4a6e;
+
+  /* Focus & elevation */
+  --ws-focus-ring: #0f4c9c;
+  --ws-shadow-xs: 0 1px 2px 0 rgba(11, 31, 58, 0.05);
+  --ws-shadow-sm: 0 2px 8px -2px rgba(11, 31, 58, 0.08), 0 1px 3px -1px rgba(11, 31, 58, 0.04);
+  --ws-shadow-md: 0 8px 20px -6px rgba(11, 31, 58, 0.11), 0 2px 6px -2px rgba(11, 31, 58, 0.05);
+  --ws-shadow-lg: 0 16px 36px -8px rgba(11, 31, 58, 0.14), 0 8px 14px -6px rgba(11, 31, 58, 0.06);
+}
+
+html[data-theme="dark"],
+html.dark {
+  --ws-navy-950: #050a14;
+  --ws-navy-900: #0d1829;
+  --ws-navy-800: #172844;
+  --ws-blue-700: #3b82f6;
+  --ws-blue-600: #60a5fa;
+  --ws-blue-50: rgba(59, 130, 246, 0.12);
+
+  /* Teal, Emerald & Warm Amber dark accents */
+  --ws-teal: #2dd4bf;
+  --ws-teal-subtle: rgba(45, 212, 191, 0.12);
+  --ws-teal-border: rgba(45, 212, 191, 0.28);
+  --ws-teal-text: #5eead4;
+
+  --ws-emerald: #34d399;
+  --ws-emerald-subtle: rgba(52, 211, 153, 0.12);
+  --ws-emerald-text: #6ee7b7;
+
+  --ws-amber: #fbbf24;
+  --ws-amber-subtle: rgba(251, 191, 36, 0.12);
+  --ws-amber-text: #fcd34d;
+
+  /* Semantic brand & interactive accents */
+  --ws-brand: #172844;
+  --ws-brand-text: #f1f5f9;
+  --ws-brand-inverse: #ffffff;
+  --ws-accent: #2563eb;
+  --ws-accent-hover: #3b82f6;
+  --ws-accent-soft: rgba(59, 130, 246, 0.16);
+  --ws-accent-subtle: rgba(59, 130, 246, 0.14);
+  --ws-accent-border: rgba(96, 165, 250, 0.3);
+  --ws-accent-text: #93c5fd;
+  --ws-accent-contrast: #ffffff;
+
+  /* Semantic surfaces */
+  --ws-canvas: #070d18;
+  --ws-surface: #0e1626;
+  --ws-surface-subtle: #141f35;
+  --ws-surface-muted: #1e2d4a;
+  --ws-surface-elevated: #141f35;
+  --ws-surface-glass: rgba(14, 22, 38, 0.94);
+
+  /* Semantic borders */
+  --ws-border: #1e2d4a;
+  --ws-border-strong: #2d4066;
+  --ws-border-subtle: #16223a;
+
+  /* Semantic typography */
+  --ws-text: #f1f5f9;
+  --ws-text-secondary: #cbd5e1;
+  --ws-text-muted: #94a3b8;
+  --ws-text-subtle: #64748b;
+  --ws-text-inverse: #070d18;
+
+  /* Semantic status palette */
+  --ws-success-bg: rgba(16, 185, 129, 0.14);
+  --ws-success-border: rgba(52, 211, 153, 0.3);
+  --ws-success-text: #6ee7b7;
+
+  --ws-warning-bg: rgba(245, 158, 11, 0.14);
+  --ws-warning-border: rgba(251, 191, 36, 0.3);
+  --ws-warning-text: #fcd34d;
+
+  --ws-danger-bg: rgba(239, 68, 68, 0.14);
+  --ws-danger-border: rgba(248, 113, 113, 0.3);
+  --ws-danger-text: #fca5a5;
+
+  --ws-info-bg: rgba(14, 165, 233, 0.14);
+  --ws-info-border: rgba(56, 189, 248, 0.3);
+  --ws-info-text: #7dd3fc;
+
+  /* Focus & elevation */
+  --ws-focus-ring: #60a5fa;
+  --ws-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --ws-shadow-sm: 0 3px 10px -2px rgba(0, 0, 0, 0.42);
+  --ws-shadow-md: 0 10px 24px -6px rgba(0, 0, 0, 0.5);
+  --ws-shadow-lg: 0 18px 40px -8px rgba(0, 0, 0, 0.62);
+}

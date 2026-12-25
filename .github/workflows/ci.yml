@@ -1,0 +1,28 @@
+name: WORKSPHERE local checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            supabase/offline-tests/package-lock.json
+      - run: npm ci
+      - run: npm --prefix backend ci
+      - run: npm --prefix supabase/offline-tests ci
+      - run: npm run test:frontend
+      - run: npm run test:backend
+      - run: npm --prefix supabase/offline-tests test
+      - run: WS_RECONCILE=bundle npm --prefix supabase/offline-tests test
+      - run: npm run build
+      - run: npm run lint

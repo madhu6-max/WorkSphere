@@ -1,0 +1,73 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> server@1.0.0 test
+> node --require ./tests/helpers/offlineEnv.js --test tests/*.test.js
+
+◇ injected env (0) from .env
+✔ Admin API endpoints reject missing and invalid authentication tokens with 401 (279.049199ms)
+✔ Admin authorization, user management, verifications, moderation, translations, audit logs, and analytics work cleanly (9.098641ms)
+◇ injected env (0) from .env
+✔ validators sanitize languages, string arrays, and allow-listed objects safely (6.006961ms)
+✔ rate limiter enforces maxRequests per user/IP and emits 429 (0.65373ms)
+✔ GET /api/health succeeds and CORS denies disallowed origin (92.599933ms)
+✔ AI endpoints reject missing and invalid Bearer tokens with 401 (77.446591ms)
+✔ AI endpoints validate inputs (400) and return honest 503 when GEMINI_API_KEY is unconfigured (145.597118ms)
+✔ CORS allows PUT preflight, malformed JSON returns 400 INVALID_JSON, and suspended JWT returns 403 (9.818743ms)
+◇ injected env (0) from .env
+✔ missing authentication configuration is a 503 rather than pretending a supplied JWT was checked (1.876668ms)
+✔ combined start creates scoped manifest without personal filenames (11.020285ms)
+✔ combined evidence rejects missing identity, unsupported mime, unconfirmed and duplicate identity (1.071486ms)
+✔ completion validates actual downloaded bytes and hash (7.181992ms)
+✔ latest combined record controls approval; incomplete records fail (1.282345ms)
+✔ category evidence requires exact country, bucket, linked document and required expiry (5.588654ms)
+◇ injected env (0) from .env
+✔ delivery requires explicit current opt-in, instant frequency and category permission (1.331859ms)
+✔ Resend call keeps notification contents private, uses same idempotency key, distinguishes acceptance from delivery (11.654733ms)
+✔ retryable provider failures, permanent rejection, invalid response and disabled provider are safe (1.234603ms)
+✔ worker checks consent again and never calls provider for opted out or unconfirmed accounts (13.288243ms)
+✔ worker retry cap, lost lease, and disabled configuration report accurately (3.973863ms)
+◇ injected env (0) from .env
+✔ ISO country/currency normalizers, IANA timezone validator, postal rules, and coordinate checks work accurately (15.843488ms)
+✔ POST /api/location/validate enforces authentication (401) (69.631567ms)
+✔ locationController validates country, currency, postal code, and timezone against DB rows (1.952236ms)
+◇ injected env (0) from .env
+✔ Notification API endpoints reject missing/invalid authentication with 401 (131.606422ms)
+✔ isNotificationEnabledByPreferenceRow and planExternalDelivery respect category toggles, frequency=OFF, and missing provider creds (0.768409ms)
+✔ createServerNotification respects notification_preferences and handles DB errors cleanly (3.866386ms)
+◇ injected env (0) from .env
+✔ unauthenticated requests to Phase 3 recruiter verification and job gating routes fail with 401 (210.093019ms)
+✔ sanitizeAndValidateLevelSubmission enforces MOCK/SIMULATED Aadhaar/PAN rules and Level 2/3 validation (5.598158ms)
+✔ computeAggregateRecruiterStatus never grants VERIFIED unless all 3 levels are approved and unexpired (0.979478ms)
+✔ recruiterJobsController exports gated handlers for eligibility, creation, updates, and publishing (0.437302ms)
+✔ Phase 4 backend gate blocks unverified, pending, rejected, and expired recruiters from creating or publishing jobs (10.886963ms)
+✔ Phase 4 verified recruiter passes validation, saves Draft, and Publishes via backend with skills, schedules, safety & audit (1.639129ms)
+◇ injected env (0) from .env
+✔ Phase B1 endpoints reject unauthenticated requests with 401 (84.55604ms)
+✔ Dynamic requirement resolver distinguishes countries, employer types, categories, and work modes globally (2.345885ms)
+✔ File validation enforces magic-byte signatures, extension matching, and PII scrubbing (1.295751ms)
+✔ Advisory AI verification inspection detects expiry, jurisdiction mismatch, duplicates, alterations, and never auto-approves (1.260886ms)
+✔ Dynamic job compliance blocks publishing without active category evidence and preserves CHANGES_REQUESTED distinct from REJECTED (0.563428ms)
+✔ Controller integration: recruiterJobsController blocks unverified category publish, Admin enforces CHANGES_REQUESTED separation & review history (3.632039ms)
+✔ Contextual moderation context and simplified review requests associate job vs account cleanly (16.173927ms)
+◇ injected env (0) from .env
+✔ Web Push requires matching generated VAPID keys and explicit provider activation (1.186592ms)
+✔ subscription validation rejects arbitrary networks, credentials, ports and malformed keys (9.094488ms)
+✔ mock transport sends only generic tag, uses bounded TTL and distinguishes acceptance/retry/dead device (2.529815ms)
+✔ batch rechecks opt-in and active account, discards stale lease and never calls real network (49.503434ms)
+✔ push device controller binds writes to authenticated user, rejects invalid endpoints and hides keys (5.226096ms)
+◇ injected env (0) from .env
+✔ Support API endpoints reject missing and invalid auth tokens with 401 (87.232021ms)
+✔ supportController validates fields, uses server req.user.id, reports emailRelayConfigured honestly, and rate-limits bursts (3.178421ms)
+✔ Trust & Safety controller enforces verification, reporting, blocking, risk, appeal, and dispute permissions (116.76862ms)
+◇ injected env (0) from .env
+✔ evaluateJobRiskSignals detects upfront fees, off-platform contact, salary inversion, and discriminatory phrasing without auto-banning (3.107275ms)
+✔ findJobDuplicates identifies likely duplicate postings across matching titles, city, and recruiter (1.244199ms)
+✔ Trust & Safety API endpoints enforce authentication (401) across all routes (182.648285ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1680.276058

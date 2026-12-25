@@ -1,0 +1,4 @@
+PASS nearby panel 100 km search, distance and no coordinate URL
+PASS floating AI agent queries listings and displays linked results
+PASS contact conversation review, consent and confirmed submit
+PASS recruiter inbox transcript and manual WhatsApp handoff

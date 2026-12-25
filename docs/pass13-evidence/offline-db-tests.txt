@@ -1,0 +1,69 @@
+PASS 001_initial_database_foundation.sql
+PASS 002_job_management.sql
+PASS 003_employment_operations.sql
+PASS 004_supporting_infrastructure.sql
+PASS 005_registration_and_onboarding.sql
+PASS 006_atomic_hiring_vacancy_management.sql
+PASS 007_employment_lifecycle.sql
+PASS 008_employment_reviews.sql
+PASS 009_employment_disputes.sql
+PASS 010_admin_role_security.sql
+PASS 011_seed_countries.sql
+PASS 011_seed_currencies.sql
+PASS 012_currency_type_classification.sql
+PASS 013_complete_currency_reference_data.sql
+PASS 014_country_currency_mapping.sql
+PASS 015_seed_reference_catalogues.sql
+PASS 016_resume_storage_security.sql
+PASS 07_live_forward_017_029.sql
+PASS 030_nearby_jobs_contact_agent.sql
+CHECK PASS reconciliation preserves pre-existing auth, profile and role records
+CHECK PASS trigger-only functions cannot be executed by browser roles
+CHECK PASS 20-check rollback workflow smoke script
+CHECK PASS 21-check nearby, matching and contact rollback smoke script
+CHECK PASS recruiter cannot self-approve
+CHECK PASS unverified recruiter can save draft, cannot publish
+CHECK PASS direct verification record insertion denied
+CHECK PASS incomplete verification cannot be approved
+CHECK PASS cross-user private verification inaccessible
+CHECK PASS only exact manifest object upload allowed
+CHECK PASS finalized evidence immutable even to service role
+CHECK PASS admin can view attached private evidence but cannot directly change verification records
+CHECK PASS approved combined verification still needs country/category evidence
+CHECK PASS matching evidence allows owner publication
+CHECK PASS other recruiter cannot modify published job
+CHECK PASS worker can apply and only own application is visible
+CHECK PASS unrelated worker cannot see application
+CHECK PASS mandatory resume blocks application without evidence
+CHECK PASS another worker cannot attach or inspect the private resume
+CHECK PASS worker can attach their own required resume
+CHECK PASS own recruiting recipient can read resume shared through application
+CHECK PASS unrelated recruiter cannot access shared resume
+CHECK PASS unrelated worker cannot read or send private messages
+CHECK PASS worker can explicitly opt in to email, cannot query queue
+CHECK PASS email outbox queues only opt-in
+CHECK PASS notifications RLS hides another user
+CHECK PASS outbox claims once and enforces lease token
+CHECK PASS self-scoped workspace activation permits duplicate-safe recruiter role and profile
+CHECK PASS workspace activation cannot grant admin or roles to other users
+CHECK PASS onboarding cannot complete without real catalogue selections
+CHECK PASS onboarding RPC rejects injected user identity and missing catalogue selections
+CHECK PASS onboarding late failure rolls back skills, profile and workspace writes
+CHECK PASS onboarding retry is duplicate-safe and replaces actual self-scoped selections
+CHECK PASS workspace RPC rejects ADMIN, ignores duplicate requests and preserves existing profile
+CHECK PASS anonymous users cannot call the account functions
+CHECK PASS admin review transaction cannot be invoked with a nonadmin actor
+CHECK PASS combined submission synchronizes the profile as pending
+CHECK PASS authenticated admin cannot bypass the transactional server review
+CHECK PASS review cannot approve stale profile evidence or expired dates
+CHECK PASS late audit failure rolls back decision, profile and notification
+CHECK PASS review commits approval, profile, single audit and notification and retries safely
+CHECK PASS review expiration is atomic and notification opt-out is honored
+CHECK PASS default push preference without explicit registered device queues nothing
+CHECK PASS push registration is idempotent and cannot be claimed by another account
+CHECK PASS device keys, outbox and send RPC are inaccessible to ordinary users
+CHECK PASS explicit device consent queues only own notification and claims once
+CHECK PASS push opt-out cancels pending work and new notices do not queue
+CHECK PASS removing a push device cascades its queue and not in-app notification records
+CHECK PASS read-only staging metadata diagnostic executes without mutations
+Offline SQL/RLS checks passed: 45
