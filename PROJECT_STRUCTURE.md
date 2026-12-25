@@ -57,11 +57,10 @@ WorkSphere/
 ├── frontend/
 │   ├── index.html
 │   ├── vite.config.js
-│   ├── public/                         # favicon.svg, icons.svg, worksphere-push-sw.js
+│   ├── public/                         # favicon.svg, worksphere-push-sw.js, images/
 │   ├── dist/                           # Production build output (generated)
 │   └── src/
 │       ├── app/                        # Entry point (main.jsx), App.jsx, styles, LandingPage, NotFoundPage
-│       ├── assets/                     # Images & SVGs (hero.png, react.svg, vite.svg)
 │       ├── config/                     # api.js, supabase.js
 │       ├── i18n/                       # Single 6-language translation system (en, hi, te, ta, kn, ml)
 │       ├── routes/                     # AppRoutes.jsx, ProtectedRoute.jsx, PublicOnlyRoute.jsx
@@ -270,9 +269,9 @@ Windows users can also launch both windows via `START_LOCAL.cmd` (updated to ref
 
 ## 9. Remaining Genuine Issues & Notes
 
-1. **Empty Legacy `server/` Directory Handle Lock**: Verified recursively empty (`0` items). All files and `node_modules` were moved to `backend/`. Deletion returned Windows `EBUSY` ("being used by another process"). Once the external process/editor holding the handle closes, remove empty `server/` safely.
-2. **Backend Secrets (`backend/.env`) Not Yet Created**: Root `.env` contains only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (no `VITE_API_URL`; frontend defaults to `http://localhost:5000`). `backend/.env` does not exist yet (`backend/.env.example` provides the template). Copy `backend/.env.example` to `backend/.env` and supply real `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and optional `GEMINI_API_KEY` to enable privileged admin operations, authenticated AI endpoints, and live email/push delivery.
-3. **Browser End-to-End Verification Blocked**: Both Chrome and Edge `DevToolsActivePort` files are absent and `python` is unavailable in the sandboxed shell, so automated live browser click-through across all 6 languages / light & dark / mobile & desktop could not be executed in this session.
-4. **Unreferenced Legacy Files Preserved**: `frontend/src/shared/components/cards/FeatureCard.jsx` and `frontend/src/features/verification/components/VerificationRequestForm.jsx` appear unused in runtime rendering (`VerificationRequestForm.jsx` is referenced by `migration020StorageTrust.test.js`). Both were preserved safely per strict no-deletion rules.
+1. **Empty Legacy `server/` Directory Removed**: Previously held an OS handle lock (`EBUSY`); later reconfirmed recursively empty (`0` items) and removed cleanly during structural cleanup.
+2. **Backend Environment (`backend/.env`)**: Root `.env` supplies `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (frontend defaults API URL to `http://localhost:5000`). `backend/.env` is present (copied from `backend/.env.example`); populate `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and optional `GEMINI_API_KEY` to enable live privileged backend operations.
+3. **Browser End-to-End Verification**: Unauthenticated public views, Explore Jobs, and collapsible sidebar were verified in isolated Playwright Chromium; live authenticated Supabase draft/publish click-through awaits test account credentials and configured backend Supabase env values.
+4. **Unused Frontend Template Files Archived**: `FeatureCard.jsx`, `App.css`, `hero.png`, `react.svg`, `vite.svg`, and `icons.svg` were archived outside the workspace (`WorkSphere_Archives\unused_frontend_20261225\`) and empty `frontend/src/assets/` was removed. `frontend/public/favicon.svg` was retained because `worksphere-push-sw.js` references it. `VerificationRequestForm.jsx` remains preserved (referenced by `migration020StorageTrust.test.js`).
 5. **Pre-existing `oxlint` Warnings**: 24 pre-existing warnings remain (down from 25 after resolving the `react(purity)` warning in `ContextualVerificationPanel.jsx`); zero errors.
 6. **Residual Scanner Tokens**: `scan_hardcoded_detail.mjs` now reports only 9 literal code/enum badges (`RESOLVED`, `REJECTED`, `GET /api/admin/analytics`, `SHORTLISTED`, `INTERVIEW`, `RECRUITER`, `ADMIN`) intentionally displayed inside `<code>` or role-badge elements. Historical pass reports under `docs/` still mention `server/.env` as historical context, while runtime error messages now reference `backend/.env`.

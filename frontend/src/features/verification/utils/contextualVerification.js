@@ -120,7 +120,7 @@ export function mapAppealStatusToSimpleLabel(status, t = null) {
 }
 
 /**
- * Country-aware legal document profiles mirroring server/src/utils/verificationRequirements.js.
+ * Country-aware legal document profiles mirroring backend/src/modules/verification/verificationRequirements.js.
  * Ensures non-Indian accounts are never required to submit Indian statutory IDs.
  */
 const COUNTRY_PROFILES = {

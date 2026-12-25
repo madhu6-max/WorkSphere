@@ -72,13 +72,13 @@ The project contains **24 modules**, implemented sequentially according to the a
 - `src/utils` — Pure helper functions, formatters, and validators
 - `src/styles` — Global styles and theme definitions
 
-### Backend (`server/src/`)
-- `server/src/config` — Environment, database, AI, and client configuration
-- `server/src/middleware` — Auth, validation, error-handling, and rate-limiting middleware
-- `server/src/routes` — Express route definitions
-- `server/src/controllers` — Request/response handlers
-- `server/src/services` — Business logic, Supabase, and Gemini integrations
-- `server/src/utils` — Shared backend helpers and validators
+### Backend (`backend/src/`)
+- `backend/src/config` — Environment, database, and client configuration
+- `backend/src/middleware` — Auth and rate-limiting middleware
+- `backend/src/modules` — Feature-based routes, controllers, and services (admin, ai, location, notifications, recruiter-jobs, support, verification)
+- `backend/src/shared` — Shared backend helpers and validators
+- `backend/src/commands` — CLI notification delivery commands
+- `backend/src/server.js` — Express entry point (`http://localhost:5000`)
 
 ### Database (`supabase/`)
 - `supabase/migrations` — Sequential PostgreSQL/Supabase database migrations
