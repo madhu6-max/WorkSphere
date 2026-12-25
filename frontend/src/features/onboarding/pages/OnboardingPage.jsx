@@ -939,7 +939,7 @@ export function OnboardingPage() {
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-[var(--ws-text)]">
+          <h1 className="ws-heading-display text-2xl font-bold text-[var(--ws-text)] sm:text-3xl">
             {t('onboardingFlow.completedTitle', 'Profile Completed')}
           </h1>
           <p className="mt-2 text-sm text-[var(--ws-text-muted)]">
@@ -999,7 +999,7 @@ export function OnboardingPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--ws-text)] sm:text-3xl">
+          <h1 className="ws-heading-display text-2xl font-bold text-[var(--ws-text)] sm:text-3xl">
             {t('onboardingFlow.pageTitle', "Let's Build Your Profile")}
           </h1>
           <p className="mt-1 text-sm text-[var(--ws-text-muted)]">

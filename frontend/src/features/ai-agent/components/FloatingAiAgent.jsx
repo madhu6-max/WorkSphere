@@ -1010,7 +1010,7 @@ export function FloatingAiAgent() {
                 }
                 aria-pressed={speech.isListening}
                 className={cn(
-                  'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer',
+                  'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-[background-color,border-color,color] duration-[180ms] ease-out cursor-pointer',
                   speech.isListening
                     ? 'border-[var(--ws-danger-border)] bg-[var(--ws-danger-bg)] text-[var(--ws-danger-text)]'
                     : 'border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] text-[var(--ws-text-muted)] hover:text-[var(--ws-text)]'
@@ -1027,7 +1027,7 @@ export function FloatingAiAgent() {
               type="submit"
               disabled={!inputValue.trim() || isSending}
               aria-label={t('aiAgent.sendAria', 'Send message')}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ws-accent)] text-[var(--ws-accent-contrast)] transition-opacity hover:opacity-90 disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ws-accent)] text-[var(--ws-accent-contrast)] transition-[opacity,background-color] duration-[180ms] ease-out hover:opacity-90 disabled:opacity-45 cursor-pointer"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -1046,7 +1046,7 @@ export function FloatingAiAgent() {
               : t('aiAgent.openAria', 'Open WORKSPHERE AI Agent')
           }
           className={cn(
-            'inline-flex h-12 items-center gap-2 rounded-full border px-4 text-xs font-semibold shadow-[var(--ws-shadow-lg)] transition-all duration-150 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ws-focus-ring)]',
+            'inline-flex h-12 items-center gap-2 rounded-full border px-4 text-xs font-semibold shadow-[var(--ws-shadow-md)] transition-[transform,box-shadow,background-color,border-color,opacity] duration-[180ms] ease-out hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ws-focus-ring)]',
             isOpen
               ? 'border-[var(--ws-border)] bg-[var(--ws-surface)] text-[var(--ws-text)] hover:bg-[var(--ws-surface-subtle)]'
               : 'border-[var(--ws-accent)] bg-gradient-to-r from-[var(--ws-navy-900)] to-[var(--ws-accent)] text-[var(--ws-accent-contrast)] hover:opacity-95'

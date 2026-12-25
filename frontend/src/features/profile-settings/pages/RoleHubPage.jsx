@@ -46,7 +46,7 @@ export function RoleHubPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <div className="mx-auto max-w-xl text-center">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--ws-text)] sm:text-3xl">
+        <h1 className="ws-heading-display text-2xl font-bold text-[var(--ws-text)] sm:text-3xl">
           {t('hub.chooseWorkspaceTitle', 'Choose Your Workspace')}
         </h1>
         <p className="mt-2 text-sm text-[var(--ws-text-muted)]">
