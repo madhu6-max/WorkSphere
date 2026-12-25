@@ -592,7 +592,10 @@ export const ta = {
     "privateContactProtected": "தனிப்பட்ட தொடர்பு விவரங்கள் தளத்தில் பாதுகாப்பாக இருக்கும்",
     "requiredEvidenceTitle": "சரிபார்ப்பு & வேலை சான்றுகள்",
     "readyToPublish": "தயார்",
-    "checksNeeded": "சரிபார்ப்புகள் தேவை"
+    "checksNeeded": "சரிபார்ப்புகள் தேவை",
+    "searchSkillsPlaceholder": "தொழில், ஓட்டுநர், சுகாதாரம், IT போன்ற திறன்களைத் தேடுங்கள்...",
+    "searchSkillsAria": "வேலை திறன்களைத் தேடு",
+    "selectedSkillLevels": "தேர்ந்தெடுக்கப்பட்ட திறன் நிலைகள்"
   },
   "jobDetail": {
     "allJobs": "அனைத்து வேலைகள்",
@@ -770,7 +773,13 @@ export const ta = {
     "avatarUploadErr": "சுயவிவரப் படத்தை பதிவேற்ற முடியவில்லை.",
     "avatarRemoved": "சுயவிவரப் படம் அகற்றப்பட்டது.",
     "avatarRemoveErr": "சுயவிவரப் படத்தை அகற்ற முடியவில்லை.",
-    "interestsSection": "பணி ஆர்வங்கள்"
+    "interestsSection": "பணி ஆர்வங்கள்",
+    "searchCategoriesPlaceholder": "வேலை வகைகளைத் தேடுங்கள்...",
+    "searchCategoriesAria": "விரும்பும் வேலை வகைகளைத் தேடு",
+    "searchSkillsPlaceholder": "திறன்களைத் தேடுங்கள்...",
+    "searchSkillsAria": "திறன்களைத் தேடு",
+    "searchInterestsPlaceholder": "ஆர்வங்களைத் தேடுங்கள்...",
+    "searchInterestsAria": "ஆர்வங்களைத் தேடு"
   },
   "settings": {
     "pageTitle": "அமைப்புகள்",
@@ -2682,7 +2691,13 @@ export const ta = {
     "resubmitApplicationBtn": "சரிபார்ப்பிற்கு மீண்டும் சமர்ப்பி",
     "awaitingReviewHint": "விண்ணப்பம் சமர்ப்பிக்கப்பட்டு நிர்வாகி மதிப்பாய்விற்காகக் காத்திருக்கிறது.",
     "allThreeReviewedHint": "மூன்று சரிபார்ப்புப் பிரிவுகளும் ஒன்றாக மதிப்பாய்வு செய்யப்படும்.",
-    "recruiterVerifStatus": "ஆட்சேர்ப்பாளர் சரிபார்ப்பு நிலை:"
+    "recruiterVerifStatus": "ஆட்சேர்ப்பாளர் சரிபார்ப்பு நிலை:",
+    "ratedOutOfFive": "5க்கு {rating} மதிப்பீடு",
+    "reviewSingular": "மதிப்பாய்வு",
+    "reviewPlural": "மதிப்பாய்வுகள்",
+    "starRatingAria": "நட்சத்திர மதிப்பீடு",
+    "starSingularAria": "{count} நட்சத்திரம்",
+    "starPluralAria": "{count} நட்சத்திரங்கள்"
   },
   "dashboardExtra": {
     "workerDesc": "விண்ணப்பங்கள், சேமித்த வேலைகள் மற்றும் பொருந்தும் வாய்ப்புகளைக் கண்காணிக்கவும்.",
@@ -3335,5 +3350,17 @@ export const ta = {
     "verifyToPublish": "வெளியிட சரிபார்ப்பை முடிக்கவும்",
     "editJobTitle": "வேலையைத் திருத்து",
     "jobTranslationsTitle": "வேலை மொழிபெயர்ப்புகள்"
+  },
+  "verifForm": {
+    "fullNameAsOnId": "முழுப் பெயர் (அடையாள அட்டையில் உள்ளவாறு)",
+    "companyBusinessName": "நிறுவனம் / வணிகப் பெயர்",
+    "officialWebsite": "அதிகாரப்பூர்வ இணையதளம்",
+    "officialCompanyEmail": "அதிகாரப்பூர்வ நிறுவன மின்னஞ்சல்",
+    "registeredCompanyAddress": "பதிவு செய்யப்பட்ட நிறுவன முகவரி",
+    "yourAssociation": "உங்கள் தொடர்பு / பதவி",
+    "businessAddress": "வணிக முகவரி",
+    "city": "நகரம்",
+    "stateRegion": "மாநிலம் / பகுதி",
+    "postalCode": "அஞ்சல் குறியீடு"
   }
 };

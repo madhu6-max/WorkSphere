@@ -592,7 +592,10 @@ export const ml = {
     "privateContactProtected": "സ്വകാര്യ കോൺടാക്റ്റ് വിവരങ്ങൾ പ്ലാറ്റ്‌ഫോമിൽ സുരക്ഷിതമായിരിക്കും",
     "requiredEvidenceTitle": "സ്ഥിരീകരണവും ജോലി തെളിവുകളും",
     "readyToPublish": "തയ്യാർ",
-    "checksNeeded": "പരിശോധനകൾ ആവശ്യമാണ്"
+    "checksNeeded": "പരിശോധനകൾ ആവശ്യമാണ്",
+    "searchSkillsPlaceholder": "ട്രേഡ്, ഡ്രൈവിംഗ്, ആരോഗ്യം, IT തുടങ്ങിയവയിൽ കഴിവുകൾ തിരയുക...",
+    "searchSkillsAria": "ജോലി കഴിവുകൾ തിരയുക",
+    "selectedSkillLevels": "തിരഞ്ഞെടുത്ത നൈപുണ്യ നിലകൾ"
   },
   "jobDetail": {
     "allJobs": "എല്ലാ ജോലികളും",
@@ -770,7 +773,13 @@ export const ml = {
     "avatarUploadErr": "പ്രൊഫൈൽ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
     "avatarRemoved": "പ്രൊഫൈൽ ഫോട്ടോ നീക്കം ചെയ്തു.",
     "avatarRemoveErr": "പ്രൊഫൈൽ ഫോട്ടോ നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല.",
-    "interestsSection": "ജോലി താൽപ്പര്യങ്ങൾ"
+    "interestsSection": "ജോലി താൽപ്പര്യങ്ങൾ",
+    "searchCategoriesPlaceholder": "ജോലി വിഭാഗങ്ങൾ തിരയുക...",
+    "searchCategoriesAria": "താൽപ്പര്യമുള്ള ജോലി വിഭാഗങ്ങൾ തിരയുക",
+    "searchSkillsPlaceholder": "കഴിവുകൾ തിരയുക...",
+    "searchSkillsAria": "കഴിവുകൾ തിരയുക",
+    "searchInterestsPlaceholder": "താൽപ്പര്യങ്ങൾ തിരയുക...",
+    "searchInterestsAria": "താൽപ്പര്യങ്ങൾ തിരയുക"
   },
   "settings": {
     "pageTitle": "ക്രമീകരണങ്ങൾ",
@@ -2682,7 +2691,13 @@ export const ml = {
     "resubmitApplicationBtn": "സ്ഥിരീകരണത്തിനായി വീണ്ടും സമർപ്പിക്കുക",
     "awaitingReviewHint": "അപേക്ഷ സമർപ്പിച്ചു; അഡ്മിൻ അവലോകനത്തിനായി കാത്തിരിക്കുന്നു.",
     "allThreeReviewedHint": "മൂന്ന് സ്ഥിരീകരണ വിഭാഗങ്ങളും ഒരുമിച്ച് അവലോകനം ചെയ്യും.",
-    "recruiterVerifStatus": "റിക്രൂട്ടർ സ്ഥിരീകരണ നില:"
+    "recruiterVerifStatus": "റിക്രൂട്ടർ സ്ഥിരീകരണ നില:",
+    "ratedOutOfFive": "5-ൽ {rating} റേറ്റിംഗ്",
+    "reviewSingular": "അവലോകനം",
+    "reviewPlural": "അവലോകനങ്ങൾ",
+    "starRatingAria": "സ്റ്റാർ റേറ്റിംഗ്",
+    "starSingularAria": "{count} നക്ഷത്രം",
+    "starPluralAria": "{count} നക്ഷത്രങ്ങൾ"
   },
   "dashboardExtra": {
     "workerDesc": "അപേക്ഷകൾ, സംരക്ഷിച്ച ജോലികൾ, അനുയോജ്യമായ അവസരങ്ങൾ എന്നിവ ട്രാക്ക് ചെയ്യുക.",
@@ -3335,5 +3350,17 @@ export const ml = {
     "verifyToPublish": "പ്രസിദ്ധീകരിക്കാൻ സ്ഥിരീകരണം പൂർത്തിയാക്കുക",
     "editJobTitle": "ജോലി തിരുത്തുക",
     "jobTranslationsTitle": "ജോലി വിവർത്തനങ്ങൾ"
+  },
+  "verifForm": {
+    "fullNameAsOnId": "പൂർണ്ണ നാമം (തിരിച്ചറിയൽ കാർഡിലേത് പോലെ)",
+    "companyBusinessName": "കമ്പനി / ബിസിനസ് പേര്",
+    "officialWebsite": "ഔദ്യോഗിക വെബ്സൈറ്റ്",
+    "officialCompanyEmail": "ഔദ്യോഗിക കമ്പനി ഇമെയിൽ",
+    "registeredCompanyAddress": "രജിസ്റ്റർ ചെയ്ത കമ്പനി വിലാസം",
+    "yourAssociation": "നിങ്ങളുടെ ബന്ധം / പദവി",
+    "businessAddress": "ബിസിനസ് വിലാസം",
+    "city": "നഗരം",
+    "stateRegion": "സംസ്ഥാനം / മേഖല",
+    "postalCode": "പിൻ / പോസ്റ്റൽ കോഡ്"
   }
 };

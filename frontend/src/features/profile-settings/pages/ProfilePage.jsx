@@ -975,8 +975,8 @@ export function ProfilePage() {
                 selectedIds={selectedCategoryIds}
                 onToggle={toggleCategory}
                 showCategoryFilter={false}
-                searchPlaceholder="Search job categories..."
-                ariaLabel="Search preferred job categories"
+                searchPlaceholder={t('profile.searchCategoriesPlaceholder', 'Search job categories...')}
+                ariaLabel={t('profile.searchCategoriesAria', 'Search preferred job categories')}
                 maxHeightClass="max-h-48"
               />
             </div>
@@ -1231,8 +1231,8 @@ export function ProfilePage() {
                 items={localizedSkills}
                 selectedIds={selectedSkillIds}
                 onToggle={toggleSkill}
-                searchPlaceholder="Search skills..."
-                ariaLabel="Search skills"
+                searchPlaceholder={t('profile.searchSkillsPlaceholder', 'Search skills...')}
+                ariaLabel={t('profile.searchSkillsAria', 'Search skills')}
               />
 
               {selectedSkills.length > 0 ? (
@@ -1309,8 +1309,8 @@ export function ProfilePage() {
                 items={localizedInterests}
                 selectedIds={selectedInterestIds}
                 onToggle={toggleInterest}
-                searchPlaceholder="Search interests..."
-                ariaLabel="Search interests"
+                searchPlaceholder={t('profile.searchInterestsPlaceholder', 'Search interests...')}
+                ariaLabel={t('profile.searchInterestsAria', 'Search interests')}
               />
             </div>
 

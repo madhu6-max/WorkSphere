@@ -592,7 +592,10 @@ export const kn = {
     "privateContactProtected": "ಖಾಸಗಿ ಸಂಪರ್ಕ ವಿವರಗಳು ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ",
     "requiredEvidenceTitle": "ಪರಿಶೀಲನೆ ಮತ್ತು ಉದ್ಯೋಗ ಪುರಾವೆ",
     "readyToPublish": "ಸಿದ್ಧ",
-    "checksNeeded": "ತಪಾಸಣೆಗಳು ಅಗತ್ಯ"
+    "checksNeeded": "ತಪಾಸಣೆಗಳು ಅಗತ್ಯ",
+    "searchSkillsPlaceholder": "ಟ್ರೇಡ್, ಡ್ರೈವಿಂಗ್, ಆರೋಗ್ಯಸೇವೆ, IT ಇತ್ಯಾದಿಗಳಲ್ಲಿ ಕೌಶಲ್ಯಗಳನ್ನು ಹುಡುಕಿ...",
+    "searchSkillsAria": "ಉದ್ಯೋಗ ಕೌಶಲ್ಯಗಳನ್ನು ಹುಡುಕಿ",
+    "selectedSkillLevels": "ಆಯ್ಕೆಮಾಡಿದ ಕೌಶಲ್ಯ ಮಟ್ಟಗಳು"
   },
   "jobDetail": {
     "allJobs": "ಎಲ್ಲಾ ಉದ್ಯೋಗಗಳು",
@@ -770,7 +773,13 @@ export const kn = {
     "avatarUploadErr": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
     "avatarRemoved": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.",
     "avatarRemoveErr": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
-    "interestsSection": "ಕೆಲಸದ ಆಸಕ್ತಿಗಳು"
+    "interestsSection": "ಕೆಲಸದ ಆಸಕ್ತಿಗಳು",
+    "searchCategoriesPlaceholder": "ಉದ್ಯೋಗ ವಿಭಾಗಗಳನ್ನು ಹುಡುಕಿ...",
+    "searchCategoriesAria": "ಆದ್ಯತೆಯ ಉದ್ಯೋಗ ವಿಭಾಗಗಳನ್ನು ಹುಡುಕಿ",
+    "searchSkillsPlaceholder": "ಕೌಶಲ್ಯಗಳನ್ನು ಹುಡುಕಿ...",
+    "searchSkillsAria": "ಕೌಶಲ್ಯಗಳನ್ನು ಹುಡುಕಿ",
+    "searchInterestsPlaceholder": "ಆಸಕ್ತಿಗಳನ್ನು ಹುಡುಕಿ...",
+    "searchInterestsAria": "ಆಸಕ್ತಿಗಳನ್ನು ಹುಡುಕಿ"
   },
   "settings": {
     "pageTitle": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -2682,7 +2691,13 @@ export const kn = {
     "resubmitApplicationBtn": "ಪರಿಶೀಲನೆಗೆ ಮರುಸಲ್ಲಿಸಿ",
     "awaitingReviewHint": "ಅರ್ಜಿಯನ್ನು ಸಲ್ಲಿಸಲಾಗಿದೆ ಮತ್ತು ನಿರ್ವಾಹಕರ ಪರಿಶೀಲನೆಗಾಗಿ ಕಾಯುತ್ತಿದೆ.",
     "allThreeReviewedHint": "ಎಲ್ಲಾ ಮೂರು ಪರಿಶೀಲನಾ ವಿಭಾಗಗಳನ್ನು ಒಟ್ಟಿಗೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.",
-    "recruiterVerifStatus": "ನೇಮಕಾತಿದಾರ ಪರಿಶೀಲನೆ ಸ್ಥಿತಿ:"
+    "recruiterVerifStatus": "ನೇಮಕಾತಿದಾರ ಪರಿಶೀಲನೆ ಸ್ಥಿತಿ:",
+    "ratedOutOfFive": "5 ರಲ್ಲಿ {rating} ರೇಟಿಂಗ್",
+    "reviewSingular": "ವಿಮರ್ಶೆ",
+    "reviewPlural": "ವಿಮರ್ಶೆಗಳು",
+    "starRatingAria": "ಸ್ಟಾರ್ ರೇಟಿಂಗ್",
+    "starSingularAria": "{count} ನಕ್ಷತ್ರ",
+    "starPluralAria": "{count} ನಕ್ಷತ್ರಗಳು"
   },
   "dashboardExtra": {
     "workerDesc": "ಅರ್ಜಿಗಳು, ಉಳಿಸಿದ ಉದ್ಯೋಗಗಳು ಮತ್ತು ಹೊಂದಾಣಿಕೆಯ ಅವಕಾಶಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.",
@@ -3335,5 +3350,17 @@ export const kn = {
     "verifyToPublish": "ಪ್ರಕಟಿಸಲು ಪರಿಶೀಲನೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",
     "editJobTitle": "ಉದ್ಯೋಗ ಸಂಪಾದಿಸಿ",
     "jobTranslationsTitle": "ಉದ್ಯೋಗ ಅನುವಾದಗಳು"
+  },
+  "verifForm": {
+    "fullNameAsOnId": "ಪೂರ್ಣ ಹೆಸರು (ಗುರುತಿನ ಚೀಟಿಯಂತೆ)",
+    "companyBusinessName": "ಕಂಪನಿ / ವ್ಯಾಪಾರದ ಹೆಸರು",
+    "officialWebsite": "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್",
+    "officialCompanyEmail": "ಅಧಿಕೃತ ಕಂಪನಿ ಇಮೇಲ್",
+    "registeredCompanyAddress": "ನೋಂದಾಯಿತ ಕಂಪನಿ ವಿಳಾಸ",
+    "yourAssociation": "ನಿಮ್ಮ ಸಂಬಂಧ / ಹುದ್ದೆ",
+    "businessAddress": "ವ್ಯಾಪಾರ ವಿಳಾಸ",
+    "city": "ನಗರ",
+    "stateRegion": "ರಾಜ್ಯ / ಪ್ರದೇಶ",
+    "postalCode": "ಅಂಚೆ ಕೋಡ್"
   }
 };

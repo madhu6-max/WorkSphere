@@ -592,7 +592,10 @@ export const en = {
     "privateContactProtected": "Private contact details stay protected in-platform",
     "requiredEvidenceTitle": "Verification & Job Evidence",
     "readyToPublish": "Ready",
-    "checksNeeded": "Checks required"
+    "checksNeeded": "Checks required",
+    "searchSkillsPlaceholder": "Search skills across trades, driving, healthcare, IT...",
+    "searchSkillsAria": "Search job skills",
+    "selectedSkillLevels": "Selected Skill Levels"
   },
   "jobDetail": {
     "allJobs": "All Jobs",
@@ -770,7 +773,13 @@ export const en = {
     "avatarUploadErr": "Unable to upload profile photo.",
     "avatarRemoved": "Profile photo removed.",
     "avatarRemoveErr": "Unable to remove profile photo.",
-    "interestsSection": "Work interests"
+    "interestsSection": "Work interests",
+    "searchCategoriesPlaceholder": "Search job categories...",
+    "searchCategoriesAria": "Search preferred job categories",
+    "searchSkillsPlaceholder": "Search skills...",
+    "searchSkillsAria": "Search skills",
+    "searchInterestsPlaceholder": "Search interests...",
+    "searchInterestsAria": "Search interests"
   },
   "settings": {
     "pageTitle": "Settings",
@@ -2682,7 +2691,13 @@ export const en = {
     "resubmitApplicationBtn": "Resubmit for Verification",
     "awaitingReviewHint": "Application submitted and currently awaiting Administrator review.",
     "allThreeReviewedHint": "All three verification sections will be reviewed together.",
-    "recruiterVerifStatus": "Recruiter Verification Status:"
+    "recruiterVerifStatus": "Recruiter Verification Status:",
+    "ratedOutOfFive": "Rated {rating} out of 5",
+    "reviewSingular": "review",
+    "reviewPlural": "reviews",
+    "starRatingAria": "Star rating",
+    "starSingularAria": "{count} star",
+    "starPluralAria": "{count} stars"
   },
   "dashboardExtra": {
     "workerDesc": "Track applications, saved roles, and matched opportunities.",
@@ -3335,5 +3350,17 @@ export const en = {
     "verifyToPublish": "Complete verification to publish",
     "editJobTitle": "Edit Job",
     "jobTranslationsTitle": "Job Translations"
+  },
+  "verifForm": {
+    "fullNameAsOnId": "Full name (as on ID)",
+    "companyBusinessName": "Company / Business Name",
+    "officialWebsite": "Official Website",
+    "officialCompanyEmail": "Official Company Email",
+    "registeredCompanyAddress": "Registered Company Address",
+    "yourAssociation": "Your Association",
+    "businessAddress": "Business Address",
+    "city": "City",
+    "stateRegion": "State / Region",
+    "postalCode": "Postal Code"
   }
 };

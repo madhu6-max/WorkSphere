@@ -592,7 +592,10 @@ export const te = {
     "privateContactProtected": "వ్యక్తిగత సంప్రదింపు వివరాలు ప్లాట్‌ఫారమ్‌లో సురక్షితంగా ఉంటాయి",
     "requiredEvidenceTitle": "ధృవీకరణ & ఉద్యోగ ఆధారాలు",
     "readyToPublish": "సిద్ధం",
-    "checksNeeded": "తనిఖీలు అవసరం"
+    "checksNeeded": "తనిఖీలు అవసరం",
+    "searchSkillsPlaceholder": "ట్రేడ్‌లు, డ్రైవింగ్, ఆరోగ్యసేవ, IT మొదలైన వాటిలో నైపుణ్యాలను వెతకండి...",
+    "searchSkillsAria": "ఉద్యోగ నైపుణ్యాలను వెతకండి",
+    "selectedSkillLevels": "ఎంచుకున్న నైపుణ్య స్థాయిలు"
   },
   "jobDetail": {
     "allJobs": "అన్ని ఉద్యోగాలు",
@@ -770,7 +773,13 @@ export const te = {
     "avatarUploadErr": "ప్రొఫైల్ ఫోటో అప్‌లోడ్ చేయలేకపోయాము.",
     "avatarRemoved": "ప్రొఫైల్ ఫోటో తొలగించబడింది.",
     "avatarRemoveErr": "ప్రొఫైల్ ఫోటో తొలగించలేకపోయాము.",
-    "interestsSection": "పని ఆసక్తులు"
+    "interestsSection": "పని ఆసక్తులు",
+    "searchCategoriesPlaceholder": "ఉద్యోగ విభాగాలను వెతకండి...",
+    "searchCategoriesAria": "ఇష్టపడే ఉద్యోగ విభాగాలను వెతకండి",
+    "searchSkillsPlaceholder": "నైపుణ్యాలను వెతకండి...",
+    "searchSkillsAria": "నైపుణ్యాలను వెతకండి",
+    "searchInterestsPlaceholder": "ఆసక్తులను వెతకండి...",
+    "searchInterestsAria": "ఆసక్తులను వెతకండి"
   },
   "settings": {
     "pageTitle": "సెట్టింగులు",
@@ -2682,7 +2691,13 @@ export const te = {
     "resubmitApplicationBtn": "ధృవీకరణ కోసం మళ్లీ సమర్పించండి",
     "awaitingReviewHint": "దరఖాస్తు సమర్పించబడింది మరియు అడ్మినిస్ట్రేటర్ సమీక్ష కోసం వేచి ఉంది.",
     "allThreeReviewedHint": "మూడు ధృవీకరణ విభాగాలు కలిపి సమీక్షించబడతాయి.",
-    "recruiterVerifStatus": "రిక్రూటర్ ధృవీకరణ స్థితి:"
+    "recruiterVerifStatus": "రిక్రూటర్ ధృవీకరణ స్థితి:",
+    "ratedOutOfFive": "5లో {rating} రేటింగ్",
+    "reviewSingular": "సమీక్ష",
+    "reviewPlural": "సమీక్షలు",
+    "starRatingAria": "స్టార్ రేటింగ్",
+    "starSingularAria": "{count} నక్షత్రం",
+    "starPluralAria": "{count} నక్షత్రాలు"
   },
   "dashboardExtra": {
     "workerDesc": "దరఖాస్తులు, సేవ్ చేసిన ఉద్యోగాలు మరియు సరిపోయే అవకాశాలను ట్రాక్ చేయండి.",
@@ -3335,5 +3350,17 @@ export const te = {
     "verifyToPublish": "ప్రచురించడానికి ధృవీకరణను పూర్తి చేయండి",
     "editJobTitle": "ఉద్యోగాన్ని సవరించండి",
     "jobTranslationsTitle": "ఉద్యోగ అనువాదాలు"
+  },
+  "verifForm": {
+    "fullNameAsOnId": "పూర్తి పేరు (గుర్తింపు కార్డు ప్రకారం)",
+    "companyBusinessName": "కంపెనీ / వ్యాపారం పేరు",
+    "officialWebsite": "అధికారిక వెబ్‌సైట్",
+    "officialCompanyEmail": "అధికారిక కంపెనీ ఇమెయిల్",
+    "registeredCompanyAddress": "నమోదిత కంపెనీ చిరునామా",
+    "yourAssociation": "మీ అనుబంధం / హోదా",
+    "businessAddress": "వ్యాపార చిరునామా",
+    "city": "నగరం",
+    "stateRegion": "రాష్ట్రం / ప్రాంతం",
+    "postalCode": "పోస్టల్ కోడ్"
   }
 };

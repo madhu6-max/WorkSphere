@@ -524,7 +524,7 @@ export function RecruiterVerificationPage() {
             </div>
 
             <Input
-              label="Full name (as on ID)"
+              label={t('verifForm.fullNameAsOnId', 'Full name (as on ID)')}
               placeholder={t('attrUi.enterFullNamePlaceholder', 'Enter full name')}
               value={fullNameAsPerId}
               onChange={(e) => setFullNameAsPerId(e.target.value)}
@@ -598,7 +598,7 @@ export function RecruiterVerificationPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Input
-                label="Company / Business Name"
+                label={t('verifForm.companyBusinessName', 'Company / Business Name')}
                 placeholder={t('attrUi.orgNamePlaceholder', 'e.g., Aurora Systems')}
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
@@ -618,28 +618,28 @@ export function RecruiterVerificationPage() {
                 required
               />
               <Input
-                label="Official Website"
+                label={t('verifForm.officialWebsite', 'Official Website')}
                 placeholder="https://example.com"
                 value={officialWebsite}
                 onChange={(e) => setOfficialWebsite(e.target.value)}
                 disabled={isReadOnly}
               />
               <Input
-                label="Official Company Email"
+                label={t('verifForm.officialCompanyEmail', 'Official Company Email')}
                 placeholder={t('attrUi.companyEmailPlaceholder', 'hr@company.com')}
                 value={officialCompanyEmail}
                 onChange={(e) => setOfficialCompanyEmail(e.target.value)}
                 disabled={isReadOnly}
               />
               <Input
-                label="Registered Company Address"
+                label={t('verifForm.registeredCompanyAddress', 'Registered Company Address')}
                 placeholder={t('attrUi.companyAddressPlaceholder', 'Street, City, State')}
                 value={companyAddress}
                 onChange={(e) => setCompanyAddress(e.target.value)}
                 disabled={isReadOnly}
               />
               <Select
-                label="Your Association"
+                label={t('verifForm.yourAssociation', 'Your Association')}
                 value={recruiterAssociation}
                 onChange={(e) => setRecruiterAssociation(e.target.value)}
                 disabled={isReadOnly}
@@ -701,7 +701,7 @@ export function RecruiterVerificationPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <Input
-                  label="Business Address"
+                  label={t('verifForm.businessAddress', 'Business Address')}
                   placeholder={t('attrUi.buildingStreetPlaceholder', 'Building name, street, landmark')}
                   value={businessAddress}
                   onChange={(e) => setBusinessAddress(e.target.value)}
@@ -710,7 +710,7 @@ export function RecruiterVerificationPage() {
                 />
               </div>
               <Input
-                label="City"
+                label={t('verifForm.city', 'City')}
                 placeholder={t('attrUi.cityExamplePlaceholder', 'e.g., Hyderabad')}
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
@@ -718,14 +718,14 @@ export function RecruiterVerificationPage() {
                 required
               />
               <Input
-                label="State / Region"
+                label={t('verifForm.stateRegion', 'State / Region')}
                 placeholder={t('attrUi.stateExamplePlaceholder', 'e.g., Telangana')}
                 value={stateRegion}
                 onChange={(e) => setStateRegion(e.target.value)}
                 disabled={isReadOnly}
               />
               <Input
-                label="Postal Code"
+                label={t('verifForm.postalCode', 'Postal Code')}
                 placeholder={t('attrUi.postalExamplePlaceholder', 'e.g., 500081')}
                 value={postalCode}
                 onChange={(e) => setPostalCode(e.target.value)}

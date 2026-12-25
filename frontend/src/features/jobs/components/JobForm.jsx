@@ -739,14 +739,14 @@ export function JobForm({
               items={localizedSkills}
               selectedIds={selectedSkillIds}
               onToggle={toggleSkill}
-              searchPlaceholder="Search skills across trades, driving, healthcare, IT..."
-              ariaLabel="Search job skills"
+              searchPlaceholder={t('jobs.searchSkillsPlaceholder', 'Search skills across trades, driving, healthcare, IT...')}
+              ariaLabel={t('jobs.searchSkillsAria', 'Search job skills')}
             />
 
             {skillItems.length > 0 ? (
               <div className="space-y-2 rounded-lg border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] p-3">
                 <p className="text-xs font-semibold text-[var(--ws-text-secondary)]">
-                  Selected Skill Levels
+                  {t('jobs.selectedSkillLevels', 'Selected Skill Levels')}
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {skillItems.map((item) => {

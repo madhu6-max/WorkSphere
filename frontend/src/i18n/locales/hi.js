@@ -592,7 +592,10 @@ export const hi = {
     "privateContactProtected": "निजी संपर्क विवरण प्लेटफ़ॉर्म पर सुरक्षित रहते हैं",
     "requiredEvidenceTitle": "सत्यापन और नौकरी प्रमाण",
     "readyToPublish": "तैयार",
-    "checksNeeded": "जांच आवश्यक"
+    "checksNeeded": "जांच आवश्यक",
+    "searchSkillsPlaceholder": "ट्रेड, ड्राइविंग, स्वास्थ्य सेवा, IT आदि में कौशल खोजें...",
+    "searchSkillsAria": "नौकरी कौशल खोजें",
+    "selectedSkillLevels": "चयनित कौशल स्तर"
   },
   "jobDetail": {
     "allJobs": "सभी नौकरियां",
@@ -770,7 +773,13 @@ export const hi = {
     "avatarUploadErr": "प्रोफ़ाइल फ़ोटो अपलोड करने में असमर्थ।",
     "avatarRemoved": "प्रोफ़ाइल फ़ोटो हटा दी गई।",
     "avatarRemoveErr": "प्रोफ़ाइल फ़ोटो हटाने में असमर्थ।",
-    "interestsSection": "कार्य रुचियां"
+    "interestsSection": "कार्य रुचियां",
+    "searchCategoriesPlaceholder": "नौकरी श्रेणियां खोजें...",
+    "searchCategoriesAria": "पसंदीदा नौकरी श्रेणियां खोजें",
+    "searchSkillsPlaceholder": "कौशल खोजें...",
+    "searchSkillsAria": "कौशल खोजें",
+    "searchInterestsPlaceholder": "रुचियां खोजें...",
+    "searchInterestsAria": "रुचियां खोजें"
   },
   "settings": {
     "pageTitle": "सेटिंग्स",
@@ -2682,7 +2691,13 @@ export const hi = {
     "resubmitApplicationBtn": "सत्यापन के लिए पुनः भेजें",
     "awaitingReviewHint": "आवेदन जमा हो गया है और व्यवस्थापक समीक्षा की प्रतीक्षा में है।",
     "allThreeReviewedHint": "सत्यापन के तीनों अनुभागों की एक साथ समीक्षा की जाएगी।",
-    "recruiterVerifStatus": "नियोक्ता सत्यापन स्थिति:"
+    "recruiterVerifStatus": "नियोक्ता सत्यापन स्थिति:",
+    "ratedOutOfFive": "5 में से {rating} रेटिंग",
+    "reviewSingular": "समीक्षा",
+    "reviewPlural": "समीक्षाएं",
+    "starRatingAria": "स्टार रेटिंग",
+    "starSingularAria": "{count} स्टार",
+    "starPluralAria": "{count} स्टार"
   },
   "dashboardExtra": {
     "workerDesc": "आवेदन, सहेजी गई नौकरियां और मेल खाने वाले अवसर ट्रैक करें।",
@@ -3335,5 +3350,17 @@ export const hi = {
     "verifyToPublish": "प्रकाशित करने के लिए सत्यापन पूरा करें",
     "editJobTitle": "नौकरी संपादित करें",
     "jobTranslationsTitle": "नौकरी अनुवाद"
+  },
+  "verifForm": {
+    "fullNameAsOnId": "पूरा नाम (पहचान पत्र के अनुसार)",
+    "companyBusinessName": "कंपनी / व्यवसाय का नाम",
+    "officialWebsite": "आधिकारिक वेबसाइट",
+    "officialCompanyEmail": "आधिकारिक कंपनी ईमेल",
+    "registeredCompanyAddress": "पंजीकृत कंपनी पता",
+    "yourAssociation": "आपका संबंध / भूमिका",
+    "businessAddress": "व्यवसाय का पता",
+    "city": "शहर",
+    "stateRegion": "राज्य / क्षेत्र",
+    "postalCode": "पिन / डाक कोड"
   }
 };
