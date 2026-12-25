@@ -25,6 +25,7 @@ import {
   findNearbyJobs,
 } from '../../recruitment-contact/services/recruitmentContactService';
 import { reverseGeocodeGeoapify } from '../services/geoapifyService';
+import { createJobsRealtimeSubscription } from '../../jobs/services/jobsRealtimeService';
 import { formatEnumLabel, formatSalaryRange } from '../../../shared/utils/formatters';
 import { cn } from '../../../shared/utils/cn';
 import { Badge } from '../../../shared/components/common/Badge';
@@ -87,6 +88,7 @@ export function NearbyJobsPage() {
   const [loadedWorkFilter, setLoadedWorkFilter] = useState('ALL');
   const [loadedTypeFilter, setLoadedTypeFilter] = useState('ALL');
   const generationRef = useRef(0);
+  const liveSearchStateRef = useRef({ latitude: '', longitude: '', radius: DEFAULT_NEARBY_RADIUS_KM, runSearch: null });
 
   useEffect(() => {
     let active = true;
@@ -108,8 +110,21 @@ export function NearbyJobsPage() {
     []
   );
 
+  // Real-time updates: silently refresh active Nearby Jobs search without resetting marker/radius
+  useEffect(() => {
+    return createJobsRealtimeSubscription({
+      channelName: `worksphere-nearby-jobs-sync-${userId || 'guest'}`,
+      onJobsChanged: () => {
+        const cur = liveSearchStateRef.current;
+        if (cur.latitude !== '' && cur.longitude !== '' && cur.runSearch) {
+          cur.runSearch(cur.latitude, cur.longitude, cur.radius, 1, { append: false, silent: true });
+        }
+      },
+    });
+  }, [userId]);
+
   const runSearch = useCallback(
-    async (latVal, lngVal, radiusVal, nextPage = 1, { append = false } = {}) => {
+    async (latVal, lngVal, radiusVal, nextPage = 1, { append = false, silent = false } = {}) => {
       if (
         latVal === '' ||
         lngVal === '' ||
@@ -130,7 +145,7 @@ export function NearbyJobsPage() {
       const currentGen = ++generationRef.current;
       if (append) {
         setLoadingMore(true);
-      } else {
+      } else if (!silent) {
         setBusy(true);
         setLoadedWorkFilter('ALL');
         setLoadedTypeFilter('ALL');
@@ -173,6 +188,10 @@ export function NearbyJobsPage() {
     },
     [t]
   );
+
+  useEffect(() => {
+    liveSearchStateRef.current = { latitude, longitude, radius, runSearch };
+  }, [latitude, longitude, radius, runSearch]);
 
   const handleLocationChanged = useCallback(
     ({ latitude: nextLat, longitude: nextLng, formatted, source }) => {

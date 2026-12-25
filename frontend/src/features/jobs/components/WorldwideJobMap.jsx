@@ -37,6 +37,7 @@ import {
   getAggregationLevelForZoom,
   getNextZoomForLevel,
 } from '../services/worldwideMapService';
+import { createJobsRealtimeSubscription } from '../services/jobsRealtimeService';
 
 const WORLD_CENTER = [20, 10];
 const WORLD_ZOOM = 2;
@@ -124,8 +125,10 @@ export function WorldwideJobMap({
   const debounceRef = useRef(null);
   const generationRef = useRef(0);
   const onToggleSaveRef = useRef(onToggleSaveJob);
+  const loadForCurrentViewRef = useRef(null);
 
   const [mapReady, setMapReady] = useState(false);
+  const [realtimeStatus, setRealtimeStatus] = useState('INITIAL');
   const [tileWarning, setTileWarning] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
@@ -170,7 +173,7 @@ export function WorldwideJobMap({
   const filtersSignature = useMemo(() => JSON.stringify(filters || {}), [filters]);
 
   const loadForCurrentView = useCallback(
-    async ({ overrideBounds, overrideLevel, overrideFilters } = {}) => {
+    async ({ overrideBounds, overrideLevel, overrideFilters, silent = false } = {}) => {
       const map = mapRef.current;
       const zoom = map ? map.getZoom() : WORLD_ZOOM;
       const level = overrideLevel || getAggregationLevelForZoom(zoom);
@@ -188,7 +191,7 @@ export function WorldwideJobMap({
       }
 
       const gen = ++generationRef.current;
-      setLoading(true);
+      if (!silent) setLoading(true);
       setError('');
       setMigrationMissing(false);
       setPendingArea(false);
@@ -313,6 +316,23 @@ export function WorldwideJobMap({
     nextTiles.bringToBack();
     tileLayerRef.current = nextTiles;
   }, [resolvedTheme, mapReady, hasApiKey]);
+
+  // Keep latest viewport loader accessible to the persistent Realtime subscription
+  useEffect(() => {
+    loadForCurrentViewRef.current = loadForCurrentView;
+  }, [loadForCurrentView]);
+
+  // Real-time synchronization: invalidates cache and refreshes current zoom/bounds/filters silently
+  useEffect(() => {
+    if (!mapReady) return undefined;
+    return createJobsRealtimeSubscription({
+      channelName: 'worksphere-world-map-jobs-sync',
+      onStatus: (status) => setRealtimeStatus(status),
+      onJobsChanged: () => {
+        loadForCurrentViewRef.current?.({ silent: true });
+      },
+    });
+  }, [mapReady]);
 
   // Initial load & reload whenever Find Jobs filters change
   useEffect(() => {
@@ -473,6 +493,26 @@ export function WorldwideJobMap({
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ws-text)]">
             <Globe2 className="h-4 w-4 text-[var(--ws-accent-text)]" aria-hidden="true" />
             {t('worldMap.title', 'Worldwide Job Discovery Map')}
+          </span>
+          <span
+            data-world-realtime-status={realtimeStatus}
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold',
+              realtimeStatus === 'SUBSCRIBED'
+                ? 'border-[var(--ws-success-border)] bg-[var(--ws-success-bg)] text-[var(--ws-success-text)]'
+                : 'border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] text-[var(--ws-text-muted)]'
+            )}
+          >
+            <span
+              className={cn(
+                'h-1.5 w-1.5 rounded-full',
+                realtimeStatus === 'SUBSCRIBED' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'
+              )}
+              aria-hidden="true"
+            />
+            {realtimeStatus === 'SUBSCRIBED'
+              ? t('jobsRealtime.live', 'Live updates')
+              : t('jobsRealtime.reconnecting', 'Auto-sync')}
           </span>
           <Badge variant="info" data-world-jobs-in-view>
             {t('worldMap.jobsInView', '{count} jobs in view', {

@@ -3452,5 +3452,10 @@ export const en = {
     "districtNote": "Administrative drilldown uses verified Country → State → City → Locality → Job coordinates (district column not yet in schema).",
     "nonMappableNotice": "{count} jobs without exact coordinates are tracked separately.",
     "truncatedNotice": "Showing top {returned} of {total} locations/pins. Zoom in to explore more."
+  },
+  "jobsRealtime": {
+    "live": "Live updates",
+    "reconnecting": "Auto-sync",
+    "syncing": "Syncing..."
   }
 };

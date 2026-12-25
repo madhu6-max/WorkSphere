@@ -30,6 +30,7 @@ import { ContextualHelp } from '../../help-support/components/ContextualHelp';
 import { JobSearchForm } from '../components/JobSearchForm';
 import { JobCard } from '../components/JobCard';
 import { clearWorldwideMapCache } from '../services/worldwideMapService';
+import { createJobsRealtimeSubscription } from '../services/jobsRealtimeService';
 import { useAuth } from '../../auth/hooks/useAuth';
 
 const LazyWorldwideJobMap = lazy(() =>
@@ -147,6 +148,16 @@ export function JobsPage() {
   // Clear worldwide map aggregate cache whenever user changes (prevents cross-account reuse)
   useEffect(() => {
     clearWorldwideMapCache();
+  }, [userId]);
+
+  // Real-time job updates: refresh Find Jobs results automatically while preserving filters/page
+  useEffect(() => {
+    return createJobsRealtimeSubscription({
+      channelName: `worksphere-jobs-list-sync-${userId || 'guest'}`,
+      onJobsChanged: () => {
+        setReloadTick((n) => n + 1);
+      },
+    });
   }, [userId]);
 
   // Load catalogues, saved jobs, comparisons, matching context, and urgent jobs

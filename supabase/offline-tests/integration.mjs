@@ -511,5 +511,70 @@ try {
    const usdYearly=(await q("SELECT public.get_worldwide_job_map('country',-90,-180,90,180,$1::jsonb,50) AS res",[JSON.stringify({currencyCode:'USD',paymentFrequency:'YEARLY',disclosedSalaryOnly:true})])).rows[0].res;
    assert.equal(usdYearly.total_jobs,5,'USD YEARLY must count exactly 5');
  });
+ await check('two-session real-time job lifecycle: publication membership, publish, relocate, fill, close, unpublish & delete reflect immediately for job seeker',async()=>{
+   // 1. Confirm migration 033 registered public.jobs in supabase_realtime
+   await db.exec('RESET ROLE');
+   const pubRows=(await q("SELECT tablename FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='jobs'")).rows;
+   assert.equal(pubRows.length,1,'public.jobs must be included in supabase_realtime publication');
+
+   const recId=A;
+   const seekerId='f2222222-2222-4222-8222-222222222222';
+   const liveJobId='f3333333-3333-4333-8333-333333333333';
+
+   // Session 2 (Job Seeker) baseline in Pune/Mumbai region
+   await as('authenticated',seekerId);
+   const baselinePune=(await q("SELECT public.get_worldwide_job_map('jobs',18.2,73.5,18.9,74.2,'{}'::jsonb,50) AS res")).rows[0].res;
+   assert.equal(baselinePune.total_in_view,0);
+
+   // Session 1 (Recruiter) publishes authorized job in Pune
+   await db.exec('RESET ROLE');
+   await db.exec('ALTER TABLE public.jobs DISABLE TRIGGER USER');
+   try {
+     await q(`INSERT INTO public.jobs(id,recruiter_id,title,description,custom_category,work_mode,employment_type,country_code,state_region,city,locality,latitude,longitude,status,vacancies,filled_vacancies)
+       VALUES($1,$2,'Pune Solar Tech','Live sync test','Software','ONSITE','FULL_TIME','IN','Maharashtra','Pune','Hinjewadi',18.5913,73.7389,'PUBLISHED',1,0)`,[liveJobId,recId]);
+   } finally { await db.exec('ALTER TABLE public.jobs ENABLE TRIGGER USER'); }
+
+   // Job Seeker sees Pune pin & updated city count
+   await as('authenticated',seekerId);
+   const afterPub=(await q("SELECT public.get_worldwide_job_map('jobs',18.2,73.5,18.9,74.2,'{}'::jsonb,50) AS res")).rows[0].res;
+   assert.equal(afterPub.total_in_view,1);
+   assert.equal(afterPub.jobs[0].id,liveJobId);
+
+   // Recruiter edits job location -> Mumbai
+   await db.exec('RESET ROLE');
+   await db.exec('ALTER TABLE public.jobs DISABLE TRIGGER USER');
+   try {
+     await q("UPDATE public.jobs SET city='Mumbai',locality='Andheri',latitude=19.1136,longitude=72.8697 WHERE id=$1",[liveJobId]);
+   } finally { await db.exec('ALTER TABLE public.jobs ENABLE TRIGGER USER'); }
+
+   // Job Seeker sees Pune cleared (0) and Mumbai updated (1)
+   await as('authenticated',seekerId);
+   assert.equal((await q("SELECT public.get_worldwide_job_map('jobs',18.2,73.5,18.9,74.2,'{}'::jsonb,50) AS res")).rows[0].res.total_in_view,0);
+   assert.equal((await q("SELECT public.get_worldwide_job_map('jobs',18.9,72.6,19.3,73.1,'{}'::jsonb,50) AS res")).rows[0].res.total_in_view,1);
+
+   // Recruiter marks job FILLED -> disappears for Job Seeker
+   await db.exec('RESET ROLE');
+   await q("UPDATE public.jobs SET filled_vacancies=1 WHERE id=$1",[liveJobId]);
+   await as('authenticated',seekerId);
+   assert.equal((await q("SELECT public.get_worldwide_job_map('jobs',18.9,72.6,19.3,73.1,'{}'::jsonb,50) AS res")).rows[0].res.total_in_view,0);
+
+   // Recruiter reopens & marks CLOSED -> disappears
+   await db.exec('RESET ROLE');
+   await q("UPDATE public.jobs SET filled_vacancies=0,status='CLOSED' WHERE id=$1",[liveJobId]);
+   await as('authenticated',seekerId);
+   assert.equal((await q("SELECT public.get_worldwide_job_map('jobs',18.9,72.6,19.3,73.1,'{}'::jsonb,50) AS res")).rows[0].res.total_in_view,0);
+
+   // Recruiter marks DRAFT (unpublished) -> disappears
+   await db.exec('RESET ROLE');
+   await q("UPDATE public.jobs SET status='DRAFT' WHERE id=$1",[liveJobId]);
+   await as('authenticated',seekerId);
+   assert.equal((await q("SELECT public.get_worldwide_job_map('jobs',18.9,72.6,19.3,73.1,'{}'::jsonb,50) AS res")).rows[0].res.total_in_view,0);
+
+   // Recruiter deletes job -> gone
+   await db.exec('RESET ROLE');
+   await q("DELETE FROM public.jobs WHERE id=$1",[liveJobId]);
+   await as('authenticated',seekerId);
+   assert.equal((await q("SELECT public.get_worldwide_job_map('jobs',18.9,72.6,19.3,73.1,'{}'::jsonb,50) AS res")).rows[0].res.total_in_view,0);
+ });
  console.log('Offline SQL/RLS checks passed:',checks);
 } finally { await db.close(); }
