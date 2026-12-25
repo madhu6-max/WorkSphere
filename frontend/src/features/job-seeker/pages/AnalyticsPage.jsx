@@ -297,7 +297,10 @@ export function AnalyticsPage() {
             <EmptyState
               icon={BarChart3}
               title={t('attrUi.noAnalyticsTitle', 'No analytics available')}
-              description="Refresh or choose a wider date range to inspect platform metrics."
+              description={t(
+                'attrUi.noAnalyticsDesc',
+                'Refresh or choose a wider date range to inspect platform metrics.'
+              )}
             />
           ) : null}
         </>

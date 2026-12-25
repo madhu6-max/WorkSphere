@@ -37,6 +37,7 @@ export function LanguageProvider({ children }) {
   const [isSavingLanguage, setIsSavingLanguage] = useState(false);
   const [localeTick, setLocaleTick] = useState(0);
   const syncedPreAuthUserRef = useRef(null);
+  const latestRequestedLangRef = useRef('');
 
   const rawProfileLang = profile?.preferred_language || '';
   const profileLang =
@@ -76,8 +77,12 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     if (!language || language === 'en') return undefined;
     let active = true;
-    Promise.all([loadLocale(language), loadCatalogue(language)]).then(() => {
-      if (active) setLocaleTick((v) => v + 1);
+    const targetLang = language;
+    latestRequestedLangRef.current = targetLang;
+    Promise.all([loadLocale(targetLang), loadCatalogue(targetLang)]).then(() => {
+      if (active && latestRequestedLangRef.current === targetLang) {
+        setLocaleTick((v) => v + 1);
+      }
     });
     return () => {
       active = false;

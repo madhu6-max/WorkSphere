@@ -52,7 +52,16 @@ export const ml = {
     "footerPlatform": "പ്ലാറ്റ്‌ഫോമും അക്കൗണ്ടും",
     "trustSafety": "വിശ്വാസവും സുരക്ഷയും",
     "footerCopyright": "സാർവത്രിക തൊഴിൽ സൃഷ്ടി & കണ്ടെത്തൽ പ്ലാറ്റ്‌ഫോം.",
-    "footerResponsiveNote": "ഡെസ്ക്ടോപ്പ്, ടാബ്‌ലെറ്റ്, മൊബൈൽ എന്നിവയ്ക്കായി നിർമ്മിച്ചത്."
+    "footerResponsiveNote": "ഡെസ്ക്ടോപ്പ്, ടാബ്‌ലെറ്റ്, മൊബൈൽ എന്നിവയ്ക്കായി നിർമ്മിച്ചത്.",
+    "jobSeekerShort": "തൊഴിലന്വേഷകൻ",
+    "companyRecruiterProfile": "കമ്പനി / റിക്രൂട്ടർ പ്രൊഫൈൽ",
+    "verification": "സ്ഥിരീകരണം",
+    "help": "സഹായം",
+    "myProfile": "എന്റെ പ്രൊഫൈൽ",
+    "compare": "ജോലി താരതമ്യം",
+    "adminDashboard": "അഡ്മിൻ ഡാഷ്‌ബോർഡ്",
+    "recruiterVerification": "റിക്രൂട്ടർ സ്ഥിരീകരണം",
+    "reports": "റിപ്പോർട്ടുകൾ"
   },
   "buttons": {
     "publishing": "പ്രസിദ്ധീകരിക്കുന്നു...",
@@ -97,7 +106,9 @@ export const ml = {
     "closeJob": "അടയ്ക്കുക",
     "view": "കാണുക",
     "resetFilters": "ഫിൽട്ടറുകൾ പുനഃസജ്ജമാക്കുക",
-    "backHome": "ഹോമിലേക്ക് മടങ്ങുക"
+    "backHome": "ഹോമിലേക്ക് മടങ്ങുക",
+    "remove": "നീക്കംചെയ്യുക",
+    "openVerification": "സ്ഥിരീകരണം തുറക്കുക"
   },
   "common": {
     "languageSelectorLabel": "ഇന്റർഫേസ് ഭാഷ",
@@ -134,7 +145,11 @@ export const ml = {
     "fromAmount": "{amount} മുതൽ",
     "upToAmount": "{amount} വരെ",
     "locationNotSpecified": "സ്ഥലം വ്യക്തമാക്കിയിട്ടില്ല",
-    "exitAdminConsole": "അഡ്മിൻ കൺസോളിൽ നിന്ന് പുറത്തുകടക്കുക"
+    "exitAdminConsole": "അഡ്മിൻ കൺസോളിൽ നിന്ന് പുറത്തുകടക്കുക",
+    "cancel": "റദ്ദാക്കുക",
+    "restoringSession": "സെഷൻ പുനഃസ്ഥാപിക്കുന്നു...",
+    "loadingApp": "WORKSPHERE ലോഡ് ചെയ്യുന്നു...",
+    "closeModal": "വിൻഡോ അടയ്ക്കുക"
   },
   "enums": {
     "FULL_TIME": "മുഴുവൻ സമയം",
@@ -445,7 +460,8 @@ export const ml = {
     "findWorkersDesc": "സ്വകാര്യതാ നിയമങ്ങൾ പ്രകാരം അപേക്ഷകളിലൂടെ പ്രൊഫൈലുകൾ കാണാനാകും.",
     "matchSuffix": "മാച്ച്",
     "availabilityLabel": "ലഭ്യത",
-    "neutralLabel": "നിഷ്പക്ഷം"
+    "neutralLabel": "നിഷ്പക്ഷം",
+    "loadingDashboard": "നിങ്ങളുടെ ഡാഷ്‌ബോർഡ് ലോഡ് ചെയ്യുന്നു..."
   },
   "jobs": {
     "scheduleSavedHint": "ഷിഫ്റ്റ് സമയവും ലഭ്യത പൊരുത്തവും വ്യക്തമാക്കാൻ ജോബ് ഷെഡ്യൂളുകളിൽ സംരക്ഷിച്ചു.",
@@ -568,7 +584,15 @@ export const ml = {
     "urgentBadge": "അടിയന്തരം",
     "browseJobsBtn": "ലഭ്യമായ ജോലികൾ കാണുക",
     "coverMessageLabel": "ആമുഖ സന്ദേശം",
-    "coverMessagePlaceholder": "നിങ്ങളെ പരിചയപ്പെടുത്തുക, പ്രസക്തമായ നൈപുണ്യങ്ങൾ, സമയ ലഭ്യത, ഈ ജോലിക്ക് നിങ്ങൾ എന്തുകൊണ്ട് അനുയോജ്യനാണ് എന്നിവ എഴുതുക."
+    "coverMessagePlaceholder": "നിങ്ങളെ പരിചയപ്പെടുത്തുക, പ്രസക്തമായ നൈപുണ്യങ്ങൾ, സമയ ലഭ്യത, ഈ ജോലിക്ക് നിങ്ങൾ എന്തുകൊണ്ട് അനുയോജ്യനാണ് എന്നിവ എഴുതുക.",
+    "demoBadge": "ഡെമോ",
+    "scheduleOptionalTitle": "ജോലി സമയം, അവധികൾ & ഷിഫ്റ്റ് ഷെഡ്യൂൾ (ഐച്ഛികം)",
+    "locationExtrasTitle": "പിൻകോഡ്, കോർഡിനേറ്റുകൾ & സഹായ ആനുകൂല്യങ്ങൾ (ഐച്ഛികം)",
+    "secInterviewTitle": "6. അഭിമുഖവും റിക്രൂട്ടർ വിവരങ്ങളും",
+    "privateContactProtected": "സ്വകാര്യ കോൺടാക്റ്റ് വിവരങ്ങൾ പ്ലാറ്റ്‌ഫോമിൽ സുരക്ഷിതമായിരിക്കും",
+    "requiredEvidenceTitle": "സ്ഥിരീകരണവും ജോലി തെളിവുകളും",
+    "readyToPublish": "തയ്യാർ",
+    "checksNeeded": "പരിശോധനകൾ ആവശ്യമാണ്"
   },
   "jobDetail": {
     "allJobs": "എല്ലാ ജോലികളും",
@@ -745,7 +769,8 @@ export const ml = {
     "avatarUpdated": "പ്രൊഫൈൽ ഫോട്ടോ പുതുക്കി.",
     "avatarUploadErr": "പ്രൊഫൈൽ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
     "avatarRemoved": "പ്രൊഫൈൽ ഫോട്ടോ നീക്കം ചെയ്തു.",
-    "avatarRemoveErr": "പ്രൊഫൈൽ ഫോട്ടോ നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല."
+    "avatarRemoveErr": "പ്രൊഫൈൽ ഫോട്ടോ നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല.",
+    "interestsSection": "ജോലി താൽപ്പര്യങ്ങൾ"
   },
   "settings": {
     "pageTitle": "ക്രമീകരണങ്ങൾ",
@@ -780,7 +805,8 @@ export const ml = {
     "prefPushDesc": "തത്സമയ ഇൻ-ആപ്പ് അറിയിപ്പുകളും സെർവർ VAPID സജ്ജീകരിക്കുമ്പോൾ പുഷ് അനുമതിയും സജീവമാക്കുക.",
     "prefFrequencyLabel": "ഡെലിവറി ആവൃത്തി",
     "digestPendingNotice": "പ്രതിദിന, പ്രതിവാര സംഗ്രഹങ്ങൾക്ക് ഷെഡ്യൂൾ ചെയ്ത ക്രോൺ വർക്കറും സെർവർ ഇമെയിലും ആവശ്യമാണ്; ഇമെയിൽ സജ്ജീകരിക്കുന്നത് വരെ മുൻഗണന പെൻഡിംഗിൽ തുടരും.",
-    "deliveryStatusNote": "Supabase വഴി ഇൻ-ആപ്പ് തത്സമയ അറിയിപ്പുകൾ ലഭ്യമാണ്. ബാഹ്യ ഇമെയിൽ, വെബ് പുഷ് എന്നിവയ്ക്ക് സെർവർ പ്രൊവൈഡർ ക്രെഡൻഷ്യലുകൾ ആവശ്യമാണ്."
+    "deliveryStatusNote": "Supabase വഴി ഇൻ-ആപ്പ് തത്സമയ അറിയിപ്പുകൾ ലഭ്യമാണ്. ബാഹ്യ ഇമെയിൽ, വെബ് പുഷ് എന്നിവയ്ക്ക് സെർവർ പ്രൊവൈഡർ ക്രെഡൻഷ്യലുകൾ ആവശ്യമാണ്.",
+    "digestUnimplementedNotice": "ഈ പ്രാദേശിക പരിതസ്ഥിതിയിൽ ഷെഡ്യൂൾ ചെയ്ത ഇമെയിൽ ഡൈജസ്റ്റ് സജീവമല്ല."
   },
   "analytics": {
     "pageTitle": "പ്ലാറ്റ്‌ഫോം അനലിറ്റിക്സും ഉൾക്കാഴ്ചകളും",
@@ -1249,7 +1275,9 @@ export const ml = {
     "ticketStatusLabel": "ടിക്കറ്റ് നില",
     "ticketNotesLabel": "ആഭ്യന്തര അഡ്മിൻ കുറിപ്പുകൾ",
     "ticketNotesPlaceholder": "ആഭ്യന്തര പരിഹാര സംഗ്രഹം...",
-    "saveTicketBtn": "തീരുമാനം സേവ് ചെയ്യുക"
+    "saveTicketBtn": "തീരുമാനം സേവ് ചെയ്യുക",
+    "level1SimulatedWarningTitle": "മോക്ക് / സിമുലേറ്റഡ് ലെവൽ 1 അറിയിപ്പ്",
+    "level1SimulatedWarningBody": "ഈ പരിതസ്ഥിതിയിൽ ലെവൽ 1 തിരിച്ചറിയൽ പരിശോധനകൾ ലൈവ് സർക്കാർ e-KYC API-ന് പകരം സിമുലേറ്റഡ് സ്ഥിരീകരണം ഉപയോഗിക്കുന്നു."
   },
   "help": {
     "pageTitle": "സഹായ കേന്ദ്രവും ഇന്ററാക്ടീവ് ട്യൂട്ടോറിയലുകളും",
@@ -2045,7 +2073,8 @@ export const ml = {
     "userReason_2": "മുൻകൂർ ഫീസോ പ്ലാറ്റ്‌ഫോമിന് പുറത്തുള്ള പേയ്‌മെന്റോ ആവശ്യപ്പെടൽ",
     "userReason_3": "തട്ടിപ്പ് അല്ലെങ്കിൽ തെറ്റിദ്ധരിപ്പിക്കുന്ന അവകാശവാദങ്ങൾ",
     "userReason_4": "സ്പാം അല്ലെങ്കിൽ അനാവശ്യ ശല്യം",
-    "userReason_5": "മറ്റുള്ളവ"
+    "userReason_5": "മറ്റുള്ളവ",
+    "platformReviewedVerifNote": "WORKSPHERE ബഹുതല പ്ലാറ്റ്‌ഫോം, അഡ്മിൻ അവലോകനത്തിലൂടെ സ്ഥിരീകരിച്ചത് (ബാഹ്യ സർക്കാർ e-KYC API സംയോജിപ്പിച്ചിട്ടില്ല)."
   },
   "location": {
     "selectCountryPlaceholder": "ISO രാജ്യം തിരഞ്ഞെടുക്കുക...",
@@ -2484,6 +2513,24 @@ export const ml = {
       "payRangeInvalid": "പ്രതീക്ഷിക്കുന്ന കുറഞ്ഞ ശമ്പളം പരമാവധി ശമ്പളത്തേക്കാൾ കൂടാൻ പാടില്ല.",
       "verifyFailed": "പ്രൊഫൈൽ പൂർത്തീകരണം സ്ഥിരീകരിക്കാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
       "saveFailed": "പ്രൊഫൈൽ ഓൺബോർഡിംഗ് സംരക്ഷിക്കാനായില്ല."
+    },
+    "fields": {
+      "fullName": "പൂർണ്ണ നാമം",
+      "dob": "ജനനത്തീയതി",
+      "phone": "ഫോൺ നമ്പർ",
+      "gender": "ലിംഗഭേദം (ഐച്ഛികം)",
+      "state": "സംസ്ഥാനം / പ്രവിശ്യ",
+      "city": "നഗരം / പട്ടണം",
+      "educationLevel": "ഉയർന്ന വിദ്യാഭ്യാസം",
+      "institution": "സ്കൂൾ / കോളേജ് / കേന്ദ്രം",
+      "fieldOfStudy": "മേഖല / ട്രേഡ്",
+      "experienceBand": "പരിചയ നില",
+      "bio": "ഹ്രസ്വ പ്രൊഫഷണൽ പരിചയം",
+      "workTypes": "താൽപ്പര്യമുള്ള ജോലി തരങ്ങൾ"
+    },
+    "steps": {
+      "skills": "കഴിവുകൾ",
+      "review": "അവലോകനം"
     }
   },
   "aiAgent": {
@@ -2634,7 +2681,8 @@ export const ml = {
     "submitApplicationBtn": "സ്ഥിരീകരണത്തിനായി സമർപ്പിക്കുക",
     "resubmitApplicationBtn": "സ്ഥിരീകരണത്തിനായി വീണ്ടും സമർപ്പിക്കുക",
     "awaitingReviewHint": "അപേക്ഷ സമർപ്പിച്ചു; അഡ്മിൻ അവലോകനത്തിനായി കാത്തിരിക്കുന്നു.",
-    "allThreeReviewedHint": "മൂന്ന് സ്ഥിരീകരണ വിഭാഗങ്ങളും ഒരുമിച്ച് അവലോകനം ചെയ്യും."
+    "allThreeReviewedHint": "മൂന്ന് സ്ഥിരീകരണ വിഭാഗങ്ങളും ഒരുമിച്ച് അവലോകനം ചെയ്യും.",
+    "recruiterVerifStatus": "റിക്രൂട്ടർ സ്ഥിരീകരണ നില:"
   },
   "dashboardExtra": {
     "workerDesc": "അപേക്ഷകൾ, സംരക്ഷിച്ച ജോലികൾ, അനുയോജ്യമായ അവസരങ്ങൾ എന്നിവ ട്രാക്ക് ചെയ്യുക.",
@@ -2909,7 +2957,8 @@ export const ml = {
     "portfolioLink": "വ്യക്തിഗത / പോർട്ട്‌ഫോളിയോ ലിങ്ക് (ഐച്ഛികം)",
     "contactNameLabel": "റിക്രൂട്ടർ / കോൺടാക്ട് പേര്",
     "contactPhoneLabel": "കോൺടാക്ട് ഫോൺ നമ്പർ",
-    "cityLocationLabel": "നഗരം / സ്ഥലം"
+    "cityLocationLabel": "നഗരം / സ്ഥലം",
+    "currencyLabel": "കറൻസി"
   },
   "jobsUi": {
     "targetLanguage": "ലക്ഷ്യ ഭാഷ",
@@ -3071,7 +3120,8 @@ export const ml = {
       "p1": "റിക്രൂട്ടർ സ്ഥിരീകരണ നിയമങ്ങൾ വിശദീകരിക്കുക",
       "p2": "എന്റെ അറിയിപ്പുകൾ പരിശോധിക്കുക",
       "p3": "ജോലി മോഡറേഷൻ എങ്ങനെ പ്രവർത്തിക്കുന്നു?"
-    }
+    },
+    "speakingViaAi": "Gemini AI ശബ്ദത്തിൽ സംസാരിക്കുന്നു..."
   },
   "attrUi": {
     "adminSectionViewsAria": "അഡ്മിൻ വിഭാഗ കാഴ്ചകൾ",
@@ -3097,7 +3147,8 @@ export const ml = {
     "cityExamplePlaceholder": "ഉദാ., ഹൈദരാബാദ്",
     "stateExamplePlaceholder": "ഉദാ., തെലങ്കാന",
     "postalExamplePlaceholder": "ഉദാ., 500081",
-    "selectedItemsAria": "തിരഞ്ഞെടുത്ത ഇനങ്ങൾ"
+    "selectedItemsAria": "തിരഞ്ഞെടുത്ത ഇനങ്ങൾ",
+    "noAnalyticsDesc": "പ്ലാറ്റ്‌ഫോം കണക്കുകൾ കാണാൻ റിഫ്രെഷ് ചെയ്യുകയോ കൂടുതൽ തീയതി പരിധി തിരഞ്ഞെടുക്കുകയോ ചെയ്യുക."
   },
   "marketplace": {
     "searchTitlePlaceholder": "ജോലി പേര്, നൈപുണ്യം അല്ലെങ്കിൽ റോൾ",
@@ -3224,7 +3275,8 @@ export const ml = {
       "temporary": "താൽക്കാലികം",
       "dailyWage": "ദിവസവേതനം",
       "urgent": "അടിയന്തര നിയമനം"
-    }
+    },
+    "cityExamplePlaceholder": "ഉദാ., ഹൈദരാബാദ്"
   },
   "exploreJobs": {
     "heading": "ജോലികൾ പര്യവേക്ഷണം ചെയ്യുക",
@@ -3259,5 +3311,29 @@ export const ml = {
       "freelance": "പ്രൊജക്റ്റ് അടിസ്ഥാനത്തിലുള്ള ജോലി",
       "contract": "നിശ്ചಿತ കാലയളവ് തസ്തികകൾ"
     }
+  },
+  "navGroups": {
+    "work": "ജോലി",
+    "inbox": "ഇൻബോക്സ്",
+    "profileTools": "പ്രൊഫൈലും ഉപകരണങ്ങളും",
+    "hiring": "നിയമനം",
+    "companyTools": "കമ്പനിയും ഉപകരണങ്ങളും",
+    "administration": "ഭരണം",
+    "safetyModeration": "സുരക്ഷയും മോഡറേഷനും",
+    "operations": "പ്രവർത്തനങ്ങൾ"
+  },
+  "recruiterJobs": {
+    "emptyTitle": "ഇതുവരെ ജോലി പരസ്യങ്ങളൊന്നുമില്ല",
+    "emptyDesc": "വിദഗ്ധ തൊഴിലാളികളിൽ നിന്ന് അപേക്ഷകൾ ലഭിക്കാൻ നിങ്ങളുടെ ആദ്യ ജോലി പരസ്യം സൃഷ്ടിക്കുക.",
+    "emptyStatusTitle": "{status} ജോലികളില്ല",
+    "emptyStatusDesc": "മുകളിലുള്ള സ്റ്റാറ്റസ് ടാബുകൾ മാറ്റുകയോ പുതിയ ജോലി പരസ്യം സൃഷ്ടിക്കുകയോ ചെയ്യുക.",
+    "vacanciesFilled": "ഒഴിവുകൾ: {filled}/{total} നികത്തി",
+    "applicationSingular": "അപേക്ഷ",
+    "applicationPlural": "അപേക്ഷകൾ",
+    "moreActions": "കൂടുതൽ",
+    "markFilled": "നികത്തിയതായി അടയാളപ്പെടുത്തുക",
+    "verifyToPublish": "പ്രസിദ്ധീകരിക്കാൻ സ്ഥിരീകരണം പൂർത്തിയാക്കുക",
+    "editJobTitle": "ജോലി തിരുത്തുക",
+    "jobTranslationsTitle": "ജോലി വിവർത്തനങ്ങൾ"
   }
 };

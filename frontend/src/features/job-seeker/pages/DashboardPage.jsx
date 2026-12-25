@@ -151,7 +151,7 @@ export function DashboardPage() {
   };
 
   if (isLoading) {
-    return <LoadingState fullHeight label="Loading your dashboard..." />;
+    return <LoadingState fullHeight label={t('dashboard.loadingDashboard', 'Loading your dashboard...')} />;
   }
 
   const displayName = profile?.full_name || user?.email || '';

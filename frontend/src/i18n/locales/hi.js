@@ -52,7 +52,16 @@ export const hi = {
     "footerPlatform": "मंच और खाता",
     "trustSafety": "विश्वास और सुरक्षा",
     "footerCopyright": "सार्वभौमिक रोज़गार सृजन एवं खोज मंच।",
-    "footerResponsiveNote": "डेस्कटॉप, टैबलेट और मोबाइल पर सुलभ उपयोग के लिए निर्मित।"
+    "footerResponsiveNote": "डेस्कटॉप, टैबलेट और मोबाइल पर सुलभ उपयोग के लिए निर्मित।",
+    "jobSeekerShort": "नौकरी खोजक",
+    "companyRecruiterProfile": "कंपनी / नियोक्ता प्रोफ़ाइल",
+    "verification": "सत्यापन",
+    "help": "सहायता",
+    "myProfile": "मेरी प्रोफ़ाइल",
+    "compare": "नौकरियों की तुलना",
+    "adminDashboard": "एडमिन डैशबोर्ड",
+    "recruiterVerification": "नियोक्ता सत्यापन",
+    "reports": "रिपोर्ट"
   },
   "buttons": {
     "publishing": "प्रकाशित हो रहा है...",
@@ -97,7 +106,9 @@ export const hi = {
     "closeJob": "बंद करें",
     "view": "देखें",
     "resetFilters": "फ़िल्टर रीसेट करें",
-    "backHome": "होम पर वापस जाएं"
+    "backHome": "होम पर वापस जाएं",
+    "remove": "हटाएं",
+    "openVerification": "सत्यापन खोलें"
   },
   "common": {
     "languageSelectorLabel": "इंटरफ़ेस भाषा",
@@ -134,7 +145,11 @@ export const hi = {
     "fromAmount": "{amount} से",
     "upToAmount": "{amount} तक",
     "locationNotSpecified": "स्थान निर्दिष्ट नहीं है",
-    "exitAdminConsole": "एडमिन कंसोल से बाहर निकलें"
+    "exitAdminConsole": "एडमिन कंसोल से बाहर निकलें",
+    "cancel": "रद्द करें",
+    "restoringSession": "सत्र बहाल हो रहा है...",
+    "loadingApp": "WORKSPHERE लोड हो रहा है...",
+    "closeModal": "मॉडल बंद करें"
   },
   "enums": {
     "FULL_TIME": "पूर्णकालिक",
@@ -445,7 +460,8 @@ export const hi = {
     "findWorkersDesc": "गोपनीयता नीतियों के तहत आवेदनों के माध्यम से उम्मीदवारों की प्रोफ़ाइल दिखती हैं।",
     "matchSuffix": "मैच",
     "availabilityLabel": "उपलब्धता",
-    "neutralLabel": "तटस्थ"
+    "neutralLabel": "तटस्थ",
+    "loadingDashboard": "आपका डैशबोर्ड लोड हो रहा है..."
   },
   "jobs": {
     "scheduleSavedHint": "शिफ्ट समय और उपलब्धता मिलान स्पष्ट करने के लिए जॉब शेड्यूल में सहेजा गया।",
@@ -568,7 +584,15 @@ export const hi = {
     "urgentBadge": "तत्काल",
     "browseJobsBtn": "उपलब्ध नौकरियां देखें",
     "coverMessageLabel": "परिचय संदेश",
-    "coverMessagePlaceholder": "अपना परिचय दें, संबंधित कौशल, समय की उपलब्धता और इस भूमिका के लिए अपनी उपयुक्तता लिखें।"
+    "coverMessagePlaceholder": "अपना परिचय दें, संबंधित कौशल, समय की उपलब्धता और इस भूमिका के लिए अपनी उपयुक्तता लिखें।",
+    "demoBadge": "डेमो",
+    "scheduleOptionalTitle": "काम के घंटे, छुट्टियां और शिफ्ट समय (वैकल्पिक)",
+    "locationExtrasTitle": "पिनकोड, निर्देशांक और सहायता सुविधाएं (वैकल्पिक)",
+    "secInterviewTitle": "6. साक्षात्कार और नियोक्ता विवरण",
+    "privateContactProtected": "निजी संपर्क विवरण प्लेटफ़ॉर्म पर सुरक्षित रहते हैं",
+    "requiredEvidenceTitle": "सत्यापन और नौकरी प्रमाण",
+    "readyToPublish": "तैयार",
+    "checksNeeded": "जांच आवश्यक"
   },
   "jobDetail": {
     "allJobs": "सभी नौकरियां",
@@ -745,7 +769,8 @@ export const hi = {
     "avatarUpdated": "प्रोफ़ाइल फ़ोटो अपडेट की गई।",
     "avatarUploadErr": "प्रोफ़ाइल फ़ोटो अपलोड करने में असमर्थ।",
     "avatarRemoved": "प्रोफ़ाइल फ़ोटो हटा दी गई।",
-    "avatarRemoveErr": "प्रोफ़ाइल फ़ोटो हटाने में असमर्थ।"
+    "avatarRemoveErr": "प्रोफ़ाइल फ़ोटो हटाने में असमर्थ।",
+    "interestsSection": "कार्य रुचियां"
   },
   "settings": {
     "pageTitle": "सेटिंग्स",
@@ -780,7 +805,8 @@ export const hi = {
     "prefPushDesc": "रीयल-टाइम इन-ऐप सूचनाएं और सर्वर VAPID कॉन्फ़िगर होने पर पुश सहमति सक्षम करें।",
     "prefFrequencyLabel": "डिलीवरी आवृत्ति",
     "digestPendingNotice": "दैनिक और साप्ताहिक सारांश के लिए निर्धारित वर्कर और सर्वर ईमेल आवश्यक है; ईमेल सेवा सक्रिय होने तक प्राथमिकता लंबित रहेगी।",
-    "deliveryStatusNote": "Supabase के माध्यम से इन-ऐप रीयल-टाइम सूचनाएं सक्रिय हैं। बाहरी ईमेल और वेब पुश वितरण के लिए सर्वर प्रदाता क्रेडेंशियल आवश्यक हैं।"
+    "deliveryStatusNote": "Supabase के माध्यम से इन-ऐप रीयल-टाइम सूचनाएं सक्रिय हैं। बाहरी ईमेल और वेब पुश वितरण के लिए सर्वर प्रदाता क्रेडेंशियल आवश्यक हैं।",
+    "digestUnimplementedNotice": "इस स्थानीय वातावरण में निर्धारित ईमेल डाइजेस्ट सक्रिय नहीं है।"
   },
   "analytics": {
     "pageTitle": "प्लेटफ़ॉर्म एनालिटिक्स और अंतर्दृष्टि",
@@ -1249,7 +1275,9 @@ export const hi = {
     "ticketStatusLabel": "टिकट स्थिति",
     "ticketNotesLabel": "आंतरिक एडमिन नोट्स",
     "ticketNotesPlaceholder": "आंतरिक समाधान विवरण...",
-    "saveTicketBtn": "निर्णय सहेजें"
+    "saveTicketBtn": "निर्णय सहेजें",
+    "level1SimulatedWarningTitle": "मॉक / सिम्युलेटेड स्तर 1 प्रदाता सूचना",
+    "level1SimulatedWarningBody": "इस वातावरण में स्तर 1 पहचान जांच लाइव सरकारी e-KYC API के बजाय सिम्युलेटेड सत्यापन का उपयोग करती है।"
   },
   "help": {
     "pageTitle": "सहायता केंद्र और इंटरैक्टिव ट्यूटोरियल",
@@ -2045,7 +2073,8 @@ export const hi = {
     "userReason_2": "अग्रिम शुल्क या प्लेटफॉर्म के बाहर भुगतान मांगना",
     "userReason_3": "संदिग्ध धोखाधड़ी या झूठे दावे",
     "userReason_4": "स्पैम या अनचाही याचना",
-    "userReason_5": "अन्य"
+    "userReason_5": "अन्य",
+    "platformReviewedVerifNote": "WORKSPHERE बहु-स्तरीय प्लेटफ़ॉर्म और एडमिन समीक्षा के माध्यम से सत्यापित (बाहरी सरकारी e-KYC API जुड़ा नहीं है)।"
   },
   "location": {
     "selectCountryPlaceholder": "ISO देश चुनें...",
@@ -2484,6 +2513,24 @@ export const hi = {
       "payRangeInvalid": "अपेक्षित न्यूनतम वेतन अधिकतम वेतन से अधिक नहीं हो सकता।",
       "verifyFailed": "प्रोफ़ाइल पूर्णता सत्यापित नहीं हो सकी। कृपया पुनः प्रयास करें।",
       "saveFailed": "प्रोफ़ाइल ऑनबोर्डिंग सहेजी नहीं जा सकी।"
+    },
+    "fields": {
+      "fullName": "पूरा नाम",
+      "dob": "जन्म तिथि",
+      "phone": "फ़ोन नंबर",
+      "gender": "लिंग (वैकल्पिक)",
+      "state": "राज्य / प्रांत",
+      "city": "शहर / कस्बा",
+      "educationLevel": "उच्चतम शिक्षा",
+      "institution": "स्कूल / कॉलेज / केंद्र",
+      "fieldOfStudy": "क्षेत्र / ट्रेड",
+      "experienceBand": "अनुभव स्तर",
+      "bio": "संक्षिप्त पेशेवर परिचय",
+      "workTypes": "पसंदीदा कार्य प्रकार"
+    },
+    "steps": {
+      "skills": "कौशल",
+      "review": "समीक्षा"
     }
   },
   "aiAgent": {
@@ -2634,7 +2681,8 @@ export const hi = {
     "submitApplicationBtn": "सत्यापन के लिए भेजें",
     "resubmitApplicationBtn": "सत्यापन के लिए पुनः भेजें",
     "awaitingReviewHint": "आवेदन जमा हो गया है और व्यवस्थापक समीक्षा की प्रतीक्षा में है।",
-    "allThreeReviewedHint": "सत्यापन के तीनों अनुभागों की एक साथ समीक्षा की जाएगी।"
+    "allThreeReviewedHint": "सत्यापन के तीनों अनुभागों की एक साथ समीक्षा की जाएगी।",
+    "recruiterVerifStatus": "नियोक्ता सत्यापन स्थिति:"
   },
   "dashboardExtra": {
     "workerDesc": "आवेदन, सहेजी गई नौकरियां और मेल खाने वाले अवसर ट्रैक करें।",
@@ -2909,7 +2957,8 @@ export const hi = {
     "portfolioLink": "व्यक्तिगत / पोर्टफोलियो लिंक (वैकल्पिक)",
     "contactNameLabel": "रिक्रूटर / संपर्क नाम",
     "contactPhoneLabel": "संपर्क फ़ोन नंबर",
-    "cityLocationLabel": "शहर / स्थान"
+    "cityLocationLabel": "शहर / स्थान",
+    "currencyLabel": "मुद्रा"
   },
   "jobsUi": {
     "targetLanguage": "लक्षित भाषा",
@@ -3071,7 +3120,8 @@ export const hi = {
       "p1": "नियोक्ता सत्यापन नियम समझाएं",
       "p2": "मेरी सूचनाएं जांचें",
       "p3": "जॉब मॉडरेशन कैसे काम करता है?"
-    }
+    },
+    "speakingViaAi": "Gemini AI आवाज़ के माध्यम से बोल रहे हैं..."
   },
   "attrUi": {
     "adminSectionViewsAria": "एडमिन अनुभाग दृश्य",
@@ -3097,7 +3147,8 @@ export const hi = {
     "cityExamplePlaceholder": "उदा., हैदराबाद",
     "stateExamplePlaceholder": "उदा., तेलंगाना",
     "postalExamplePlaceholder": "उदा., 500081",
-    "selectedItemsAria": "चयनित आइटम"
+    "selectedItemsAria": "चयनित आइटम",
+    "noAnalyticsDesc": "प्लेटफ़ॉर्म आंकड़े देखने के लिए रीफ़्रेश करें या बड़ी समय अवधि चुनें।"
   },
   "marketplace": {
     "searchTitlePlaceholder": "पद का नाम, कौशल या भूमिका",
@@ -3224,7 +3275,8 @@ export const hi = {
       "temporary": "अस्थायी",
       "dailyWage": "दैनिक वेतन",
       "urgent": "तत्काल भर्ती"
-    }
+    },
+    "cityExamplePlaceholder": "उदा., हैदराबाद"
   },
   "exploreJobs": {
     "heading": "नौकरियां खोजें",
@@ -3259,5 +3311,29 @@ export const hi = {
       "freelance": "प्रोजेक्ट-आधारित कार्य",
       "contract": "निश्चित अवधि की भूमिकाएं"
     }
+  },
+  "navGroups": {
+    "work": "काम",
+    "inbox": "इनबॉक्स",
+    "profileTools": "प्रोफ़ाइल और टूल",
+    "hiring": "भर्ती",
+    "companyTools": "कंपनी और टूल",
+    "administration": "प्रशासन",
+    "safetyModeration": "सुरक्षा और मॉडरेशन",
+    "operations": "संचालन"
+  },
+  "recruiterJobs": {
+    "emptyTitle": "अभी कोई नौकरी पोस्टिंग नहीं है",
+    "emptyDesc": "कुशल कामगारों से आवेदन प्राप्त करने के लिए अपनी पहली नौकरी पोस्ट करें।",
+    "emptyStatusTitle": "कोई {status} नौकरी नहीं है",
+    "emptyStatusDesc": "ऊपर स्थिति टैब बदलें या नई नौकरी पोस्ट करें।",
+    "vacanciesFilled": "रिक्तियां: {filled}/{total} भरी गईं",
+    "applicationSingular": "आवेदन",
+    "applicationPlural": "आवेदन",
+    "moreActions": "अधिक",
+    "markFilled": "भरी हुई चिह्नित करें",
+    "verifyToPublish": "प्रकाशित करने के लिए सत्यापन पूरा करें",
+    "editJobTitle": "नौकरी संपादित करें",
+    "jobTranslationsTitle": "नौकरी अनुवाद"
   }
 };

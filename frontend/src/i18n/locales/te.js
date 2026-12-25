@@ -52,7 +52,16 @@ export const te = {
     "footerPlatform": "వేదిక & ఖాతా",
     "trustSafety": "భద్రత & ధృవీకరణ",
     "footerCopyright": "సార్వత్రిక ఉపాధి సృష్టి & ఆవిష్కరణ వేదిక.",
-    "footerResponsiveNote": "డెస్క్‌టాప్, టాబ్లెట్ మరియు మొబైల్‌లో అందుబాటులో ఉండేలా రూపొందించబడింది."
+    "footerResponsiveNote": "డెస్క్‌టాప్, టాబ్లెట్ మరియు మొబైల్‌లో అందుబాటులో ఉండేలా రూపొందించబడింది.",
+    "jobSeekerShort": "ఉద్యోగ అన్వేషకుడు",
+    "companyRecruiterProfile": "కంపెనీ / రిక్రూటర్ ప్రొఫైల్",
+    "verification": "ధృవీకరణ",
+    "help": "సహాయం",
+    "myProfile": "నా ప్రొఫైల్",
+    "compare": "ఉద్యోగాల పోలిక",
+    "adminDashboard": "అడ్మిన్ డ్యాష్‌బోర్డ్",
+    "recruiterVerification": "రిక్రూటర్ ధృవీకరణ",
+    "reports": "నివేదికలు"
   },
   "buttons": {
     "publishing": "ప్రచురిస్తోంది...",
@@ -97,7 +106,9 @@ export const te = {
     "closeJob": "మూసివేయండి",
     "view": "చూడండి",
     "resetFilters": "ఫిల్టర్లను రీసెట్ చేయండి",
-    "backHome": "హోమ్‌కు తిరిగి వెళ్ళండి"
+    "backHome": "హోమ్‌కు తిరిగి వెళ్ళండి",
+    "remove": "తొలగించండి",
+    "openVerification": "ధృవీకరణ తెరవండి"
   },
   "common": {
     "languageSelectorLabel": "ఇంటర్‌ఫేస్ భాష",
@@ -134,7 +145,11 @@ export const te = {
     "fromAmount": "{amount} నుండి",
     "upToAmount": "{amount} వరకు",
     "locationNotSpecified": "స్థానం పేర్కొనబడలేదు",
-    "exitAdminConsole": "అడ్మిన్ కన్సోల్ నుండి నిష్క్రమించండి"
+    "exitAdminConsole": "అడ్మిన్ కన్సోల్ నుండి నిష్క్రమించండి",
+    "cancel": "రద్దు చేయండి",
+    "restoringSession": "సెషన్ పునరుద్ధరిస్తోంది...",
+    "loadingApp": "WORKSPHERE లోడ్ అవుతోంది...",
+    "closeModal": "విండో మూసివేయండి"
   },
   "enums": {
     "FULL_TIME": "పూర్తి సమయం",
@@ -445,7 +460,8 @@ export const te = {
     "findWorkersDesc": "గోప్యతా నియమాల ప్రకారం దరఖాస్తుల ద్వారా కార్మిక ప్రొఫైల్‌లు కనిపిస్తాయి.",
     "matchSuffix": "మ్యాచ్",
     "availabilityLabel": "లభ్యత",
-    "neutralLabel": "తటస్థం"
+    "neutralLabel": "తటస్థం",
+    "loadingDashboard": "మీ డ్యాష్‌బోర్డ్ లోడ్ అవుతోంది..."
   },
   "jobs": {
     "scheduleSavedHint": "షిఫ్ట్ సమయాలు మరియు లభ్యత సరిపోలిక కోసం ఉద్యోగ షెడ్యూల్‌లలో సేవ్ చేయబడుతుంది.",
@@ -568,7 +584,15 @@ export const te = {
     "urgentBadge": "తక్షణం",
     "browseJobsBtn": "అందుబాటులో ఉన్న ఉద్యోగాలు చూడండి",
     "coverMessageLabel": "పరిచయ సందేశం",
-    "coverMessagePlaceholder": "మిమ్మల్ని పరిచయం చేసుకోండి, సంబంధిత నైపుణ్యాలు, సమయ లభ్యత మరియు మీరు ఈ ఉద్యోగానికి ఎందుకు సరిపోతారో వ్రాయండి."
+    "coverMessagePlaceholder": "మిమ్మల్ని పరిచయం చేసుకోండి, సంబంధిత నైపుణ్యాలు, సమయ లభ్యత మరియు మీరు ఈ ఉద్యోగానికి ఎందుకు సరిపోతారో వ్రాయండి.",
+    "demoBadge": "డెమో",
+    "scheduleOptionalTitle": "పని గంటలు, సెలవులు & షిఫ్ట్ సమయం (ఐచ్ఛికం)",
+    "locationExtrasTitle": "పిన్‌కోడ్, కోఆర్డినేట్లు & సహాయ సదుపాయాలు (ఐచ్ఛికం)",
+    "secInterviewTitle": "6. ఇంటర్వ్యూ & రిక్రూటర్ వివరాలు",
+    "privateContactProtected": "వ్యక్తిగత సంప్రదింపు వివరాలు ప్లాట్‌ఫారమ్‌లో సురక్షితంగా ఉంటాయి",
+    "requiredEvidenceTitle": "ధృవీకరణ & ఉద్యోగ ఆధారాలు",
+    "readyToPublish": "సిద్ధం",
+    "checksNeeded": "తనిఖీలు అవసరం"
   },
   "jobDetail": {
     "allJobs": "అన్ని ఉద్యోగాలు",
@@ -745,7 +769,8 @@ export const te = {
     "avatarUpdated": "ప్రొఫైల్ ఫోటో నవీకరించబడింది.",
     "avatarUploadErr": "ప్రొఫైల్ ఫోటో అప్‌లోడ్ చేయలేకపోయాము.",
     "avatarRemoved": "ప్రొఫైల్ ఫోటో తొలగించబడింది.",
-    "avatarRemoveErr": "ప్రొఫైల్ ఫోటో తొలగించలేకపోయాము."
+    "avatarRemoveErr": "ప్రొఫైల్ ఫోటో తొలగించలేకపోయాము.",
+    "interestsSection": "పని ఆసక్తులు"
   },
   "settings": {
     "pageTitle": "సెట్టింగులు",
@@ -780,7 +805,8 @@ export const te = {
     "prefPushDesc": "రియల్-టైమ్ ఇన్-యాప్ అలర్ట్‌లు మరియు సర్వర్ పుష్ కాన్ఫిగర్ చేసినప్పుడు పుష్ అనుమతిని ప్రారంభించండి.",
     "prefFrequencyLabel": "డెలివరీ ఫ్రీక్వెన్సీ",
     "digestPendingNotice": "రోజువారీ మరియు వారపు సారాంశాలకు షెడ్యూల్ చేసిన క్రాన్ వర్కర్ మరియు సర్వర్ ఇమెయిల్ అవసరం; ఇమెయిల్ డెలివరీ ప్రారంభించే వరకు ప్రాధాన్యత పెండింగ్‌లో సేవ్ చేయబడుతుంది.",
-    "deliveryStatusNote": "Supabase ద్వారా ఇన్-యాప్ రియల్-టైమ్ నోటిఫికేషన్లు అందుబాటులో ఉన్నాయి. బాహ్య ఇమెయిల్ మరియు వెబ్ పుష్ పంపడానికి సర్వర్ ప్రొవైడర్ ఆధారాలు అవసరం."
+    "deliveryStatusNote": "Supabase ద్వారా ఇన్-యాప్ రియల్-టైమ్ నోటిఫికేషన్లు అందుబాటులో ఉన్నాయి. బాహ్య ఇమెయిల్ మరియు వెబ్ పుష్ పంపడానికి సర్వర్ ప్రొవైడర్ ఆధారాలు అవసరం.",
+    "digestUnimplementedNotice": "ఈ స్థానిక వాతావరణంలో షెడ్యూల్ చేయబడిన ఇమెయిల్ డైజెస్ట్ సక్రియంగా లేదు."
   },
   "analytics": {
     "pageTitle": "ప్లాట్‌ఫారమ్ విశ్లేషణలు & అంతర్దృష్టులు",
@@ -1249,7 +1275,9 @@ export const te = {
     "ticketStatusLabel": "టికెట్ స్థితి",
     "ticketNotesLabel": "అంతర్గత అడ్మిన్ గమనికలు",
     "ticketNotesPlaceholder": "అంతర్గత పరిష్కార సారాంశం...",
-    "saveTicketBtn": "నిర్ణయాన్ని సేవ్ చేయండి"
+    "saveTicketBtn": "నిర్ణయాన్ని సేవ్ చేయండి",
+    "level1SimulatedWarningTitle": "మాక్ / సిమ్యులేటెడ్ స్థాయి 1 ప్రొవైడర్ గమనిక",
+    "level1SimulatedWarningBody": "ఈ వాతావరణంలో స్థాయి 1 గుర్తింపు తనిఖీలు లైవ్ ప్రభుత్వ e-KYC APIకి బదులుగా సిమ్యులేటెడ్ ధృవీకరణను ఉపయోగిస్తాయి."
   },
   "help": {
     "pageTitle": "సహాయ కేంద్రం & ఇంటరాక్టివ్ ట్యుటోరియల్స్",
@@ -2045,7 +2073,8 @@ export const te = {
     "userReason_2": "ముందస్తు రుసుము లేదా వేదిక బయట చెల్లింపులు అడగడం",
     "userReason_3": "మోసం లేదా తప్పుదారి పట్టించే వాగ్దానాలు",
     "userReason_4": "స్పామ్ లేదా అవాంఛిత సందేశాలు",
-    "userReason_5": "ఇతర"
+    "userReason_5": "ఇతర",
+    "platformReviewedVerifNote": "WORKSPHERE బహుళ-స్థాయి ప్లాట్‌ఫారమ్ & అడ్మిన్ సమీక్ష ద్వారా ధృవీకరించబడింది (బాహ్య ప్రభుత్వ e-KYC API కలపబడలేదు)."
   },
   "location": {
     "selectCountryPlaceholder": "ISO దేశాన్ని ఎంచుకోండి...",
@@ -2484,6 +2513,24 @@ export const te = {
       "payRangeInvalid": "ఆశించిన కనిష్ట వేతనం గరిష్ట వేతనాన్ని మించకూడదు.",
       "verifyFailed": "ప్రొఫైల్ పూర్తి కావడాన్ని ధృవీకరించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
       "saveFailed": "ప్రొఫైల్ ఆన్‌బోర్డింగ్‌ను సేవ్ చేయడం సాధ్యం కాలేదు."
+    },
+    "fields": {
+      "fullName": "పూర్తి పేరు",
+      "dob": "పుట్టిన తేదీ",
+      "phone": "ఫోన్ నంబర్",
+      "gender": "లింగం (ఐచ్ఛికం)",
+      "state": "రాష్ట్రం / ప్రాంతం",
+      "city": "నగరం / పట్టణం",
+      "educationLevel": "ఉన్నత విద్య",
+      "institution": "పాఠశాల / కళాశాల / కేంద్రం",
+      "fieldOfStudy": "విభాగం / ట్రేడ్",
+      "experienceBand": "అనుభవ స్థాయి",
+      "bio": "చిన్న వృత్తిపరమైన పరిచయం",
+      "workTypes": "ఇష్టపడే పని రకాలు"
+    },
+    "steps": {
+      "skills": "నైపుణ్యాలు",
+      "review": "సమీక్ష"
     }
   },
   "aiAgent": {
@@ -2634,7 +2681,8 @@ export const te = {
     "submitApplicationBtn": "ధృవీకరణ కోసం సమర్పించండి",
     "resubmitApplicationBtn": "ధృవీకరణ కోసం మళ్లీ సమర్పించండి",
     "awaitingReviewHint": "దరఖాస్తు సమర్పించబడింది మరియు అడ్మినిస్ట్రేటర్ సమీక్ష కోసం వేచి ఉంది.",
-    "allThreeReviewedHint": "మూడు ధృవీకరణ విభాగాలు కలిపి సమీక్షించబడతాయి."
+    "allThreeReviewedHint": "మూడు ధృవీకరణ విభాగాలు కలిపి సమీక్షించబడతాయి.",
+    "recruiterVerifStatus": "రిక్రూటర్ ధృవీకరణ స్థితి:"
   },
   "dashboardExtra": {
     "workerDesc": "దరఖాస్తులు, సేవ్ చేసిన ఉద్యోగాలు మరియు సరిపోయే అవకాశాలను ట్రాక్ చేయండి.",
@@ -2909,7 +2957,8 @@ export const te = {
     "portfolioLink": "వ్యక్తిగత / పోర్ట్‌ఫోలియో లింక్ (ఐచ్ఛికం)",
     "contactNameLabel": "రిక్రూటర్ / సంప్రదింపు పేరు",
     "contactPhoneLabel": "సంప్రదింపు ఫోన్ నంబర్",
-    "cityLocationLabel": "నగరం / స్థానం"
+    "cityLocationLabel": "నగరం / స్థానం",
+    "currencyLabel": "కరెన్సీ"
   },
   "jobsUi": {
     "targetLanguage": "లక్ష్య భాష",
@@ -3071,7 +3120,8 @@ export const te = {
       "p1": "రిక్రూటర్ ధృవీకరణ నియమాలను వివరించండి",
       "p2": "నా నోటిఫికేషన్లను తనిఖీ చేయండి",
       "p3": "జాబ్ మోడరేషన్ ఎలా పనిచేస్తుంది?"
-    }
+    },
+    "speakingViaAi": "Gemini AI స్వరం ద్వారా మాట్లాడుతోంది..."
   },
   "attrUi": {
     "adminSectionViewsAria": "అడ్మిన్ విభాగ వీక్షణలు",
@@ -3097,7 +3147,8 @@ export const te = {
     "cityExamplePlaceholder": "ఉదా., హైదరాబాద్",
     "stateExamplePlaceholder": "ఉదా., తెలంగాణ",
     "postalExamplePlaceholder": "ఉదా., 500081",
-    "selectedItemsAria": "ఎంచుకున్న అంశాలు"
+    "selectedItemsAria": "ఎంచుకున్న అంశాలు",
+    "noAnalyticsDesc": "ప్లాట్‌ఫారమ్ గణాంకాలను చూడటానికి రిఫ్రెష్ చేయండి లేదా విస్తృత తేదీ పరిధిని ఎంచుకోండి."
   },
   "marketplace": {
     "searchTitlePlaceholder": "ఉద్యోగ శీర్షిక, నైపుణ్యం లేదా పాత్ర",
@@ -3224,7 +3275,8 @@ export const te = {
       "temporary": "తాత్కాలిక",
       "dailyWage": "రోజువారీ వేతనం",
       "urgent": "అత్యవసర నియామకం"
-    }
+    },
+    "cityExamplePlaceholder": "ఉదా., హైదరాబాద్"
   },
   "exploreJobs": {
     "heading": "ఉద్యోగాలను అన్వేషించండి",
@@ -3259,5 +3311,29 @@ export const te = {
       "freelance": "ప్రాజెక్ట్ ఆధారిత పనులు",
       "contract": "నిర్దిష్ట కాలపరిమితి ఉద్యోగాలు"
     }
+  },
+  "navGroups": {
+    "work": "పని",
+    "inbox": "ఇన్‌బాక్స్",
+    "profileTools": "ప్రొఫైల్ & సాధనాలు",
+    "hiring": "నియామకాలు",
+    "companyTools": "కంపెనీ & సాధనాలు",
+    "administration": "పరిపాలన",
+    "safetyModeration": "భద్రత & మోడరేషన్",
+    "operations": "కార్యకలాపాలు"
+  },
+  "recruiterJobs": {
+    "emptyTitle": "ఇంకా ఉద్యోగ ప్రకటనలు లేవు",
+    "emptyDesc": "నైపుణ్యం కలిగిన అభ్యర్థుల నుండి దరఖాస్తులు పొందడానికి మీ మొదటి ఉద్యోగ ప్రకటనను రూపొందించండి.",
+    "emptyStatusTitle": "{status} ఉద్యోగాలు లేవు",
+    "emptyStatusDesc": "పై స్థితి ట్యాబ్‌లను మార్చండి లేదా కొత్త ఉద్యోగ ప్రకటనను రూపొందించండి.",
+    "vacanciesFilled": "ఖాళీలు: {filled}/{total} భర్తీ అయ్యాయి",
+    "applicationSingular": "దరఖాస్తు",
+    "applicationPlural": "దరఖాస్తులు",
+    "moreActions": "మరిన్ని",
+    "markFilled": "భర్తీ అయినట్లు గుర్తించు",
+    "verifyToPublish": "ప్రచురించడానికి ధృవీకరణను పూర్తి చేయండి",
+    "editJobTitle": "ఉద్యోగాన్ని సవరించండి",
+    "jobTranslationsTitle": "ఉద్యోగ అనువాదాలు"
   }
 };

@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { LoadingState } from '../shared/components/common/LoadingState';
+import { useLanguage } from '../shared/hooks/useLanguage';
 import { AuthLayout } from '../shared/layouts/AuthLayout';
 import { DashboardLayout } from '../shared/layouts/DashboardLayout';
 import { HubLayout } from '../shared/layouts/HubLayout';
@@ -83,8 +84,9 @@ const AdminPage = lazyNamed(() => import('../features/admin/pages/AdminPage'), '
  * onboarding, and role-based route protection.
  */
 export function AppRoutes() {
+  const { t } = useLanguage();
   return (
-    <Suspense fallback={<LoadingState fullHeight label="Loading WORKSPHERE..." />}>
+    <Suspense fallback={<LoadingState fullHeight label={t('common.loadingApp', 'Loading WORKSPHERE...')} />}>
       <Routes>
         {/* Public Landing */}
         <Route element={<PublicLayout />}>

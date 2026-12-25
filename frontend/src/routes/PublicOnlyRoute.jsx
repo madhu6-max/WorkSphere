@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { LoadingState } from '../shared/components/common/LoadingState';
 import { useAuth } from '../features/auth/hooks/useAuth';
+import { useLanguage } from '../shared/hooks/useLanguage';
 
 /**
  * Redirects authenticated users away from /login, /register, and /forgot-password:
@@ -11,6 +12,7 @@ import { useAuth } from '../features/auth/hooks/useAuth';
  */
 export function PublicOnlyRoute() {
   const location = useLocation();
+  const { t } = useLanguage();
   const {
     isLoading,
     isProfileLoading,
@@ -24,7 +26,7 @@ export function PublicOnlyRoute() {
   } = useAuth();
 
   if (isLoading || (isAuthenticated && isProfileLoading)) {
-    return <LoadingState fullHeight label="Restoring session..." />;
+    return <LoadingState fullHeight label={t('common.restoringSession', 'Restoring session...')} />;
   }
 
   if (isAuthenticated) {

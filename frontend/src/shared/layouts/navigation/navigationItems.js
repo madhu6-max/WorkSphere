@@ -32,6 +32,7 @@ export const JOB_SEEKER_NAV_GROUPS = [
   {
     id: 'core',
     label: 'Work',
+    i18nKey: 'navGroups.work',
     defaultOpen: true,
     items: [
       { label: 'Dashboard', i18nKey: 'nav.dashboard', to: '/dashboard', icon: LayoutDashboard, end: true },
@@ -43,6 +44,7 @@ export const JOB_SEEKER_NAV_GROUPS = [
   {
     id: 'inbox',
     label: 'Inbox',
+    i18nKey: 'navGroups.inbox',
     defaultOpen: false,
     items: [
       { label: 'Messages', i18nKey: 'nav.messages', to: '/messages', icon: MessageSquare },
@@ -52,6 +54,7 @@ export const JOB_SEEKER_NAV_GROUPS = [
   {
     id: 'more',
     label: 'Profile & Tools',
+    i18nKey: 'navGroups.profileTools',
     defaultOpen: false,
     items: [
       { label: 'My Profile', i18nKey: 'nav.myProfile', to: '/profile', icon: User },
@@ -70,6 +73,7 @@ export const RECRUITER_NAV_GROUPS = [
   {
     id: 'core',
     label: 'Hiring',
+    i18nKey: 'navGroups.hiring',
     defaultOpen: true,
     items: [
       {
@@ -87,6 +91,7 @@ export const RECRUITER_NAV_GROUPS = [
   {
     id: 'inbox',
     label: 'Inbox',
+    i18nKey: 'navGroups.inbox',
     defaultOpen: false,
     items: [
       { label: 'Messages', i18nKey: 'nav.messages', to: '/messages', icon: MessageSquare },
@@ -96,6 +101,7 @@ export const RECRUITER_NAV_GROUPS = [
   {
     id: 'more',
     label: 'Company & Tools',
+    i18nKey: 'navGroups.companyTools',
     defaultOpen: false,
     items: [
       {
@@ -124,6 +130,7 @@ export const ADMIN_NAV_GROUPS = [
   {
     id: 'core',
     label: 'Administration',
+    i18nKey: 'navGroups.administration',
     defaultOpen: true,
     items: [
       { label: 'Admin Dashboard', i18nKey: 'nav.adminDashboard', to: '/admin?tab=overview', icon: LayoutDashboard },
@@ -135,6 +142,7 @@ export const ADMIN_NAV_GROUPS = [
   {
     id: 'moderation',
     label: 'Safety & Moderation',
+    i18nKey: 'navGroups.safetyModeration',
     defaultOpen: false,
     items: [
       { label: 'Reports', i18nKey: 'nav.reports', to: '/admin?tab=reports', icon: FileWarning },
@@ -146,6 +154,7 @@ export const ADMIN_NAV_GROUPS = [
   {
     id: 'operations',
     label: 'Operations',
+    i18nKey: 'navGroups.operations',
     defaultOpen: false,
     items: [
       { label: 'Platform Analytics', i18nKey: 'admin.analyticsTab', to: '/admin?tab=analytics', icon: BarChart3 },

@@ -52,7 +52,16 @@ export const en = {
     "footerPlatform": "Platform & Account",
     "trustSafety": "Trust & Safety",
     "footerCopyright": "Universal Employment Creation & Discovery Platform.",
-    "footerResponsiveNote": "Built for global accessibility across desktop, tablet, and mobile."
+    "footerResponsiveNote": "Built for global accessibility across desktop, tablet, and mobile.",
+    "jobSeekerShort": "Job Seeker",
+    "companyRecruiterProfile": "Company / Recruiter Profile",
+    "verification": "Verification",
+    "help": "Help",
+    "myProfile": "My Profile",
+    "compare": "Compare Jobs",
+    "adminDashboard": "Admin Dashboard",
+    "recruiterVerification": "Recruiter Verification",
+    "reports": "Reports"
   },
   "buttons": {
     "publishing": "Publishing...",
@@ -97,7 +106,9 @@ export const en = {
     "closeJob": "Close",
     "view": "View",
     "resetFilters": "Reset filters",
-    "backHome": "Back to Home"
+    "backHome": "Back to Home",
+    "remove": "Remove",
+    "openVerification": "Open Verification"
   },
   "common": {
     "languageSelectorLabel": "Interface language",
@@ -134,7 +145,11 @@ export const en = {
     "fromAmount": "From {amount}",
     "upToAmount": "Up to {amount}",
     "locationNotSpecified": "Location not specified",
-    "exitAdminConsole": "Exit Admin Console"
+    "exitAdminConsole": "Exit Admin Console",
+    "cancel": "Cancel",
+    "restoringSession": "Restoring session...",
+    "loadingApp": "Loading WORKSPHERE...",
+    "closeModal": "Close modal"
   },
   "enums": {
     "FULL_TIME": "Full-Time",
@@ -445,7 +460,8 @@ export const en = {
     "findWorkersDesc": "Candidate profiles currently appear through job applications under strict privacy controls.",
     "matchSuffix": "Match",
     "availabilityLabel": "Availability",
-    "neutralLabel": "Neutral"
+    "neutralLabel": "Neutral",
+    "loadingDashboard": "Loading your dashboard..."
   },
   "jobs": {
     "scheduleSavedHint": "Saved to job schedules to clarify shift timings and availability matching.",
@@ -568,7 +584,15 @@ export const en = {
     "urgentBadge": "Urgent",
     "browseJobsBtn": "Browse Open Jobs",
     "coverMessageLabel": "Cover message",
-    "coverMessagePlaceholder": "Introduce yourself, mention relevant skills or availability, and why you fit this role."
+    "coverMessagePlaceholder": "Introduce yourself, mention relevant skills or availability, and why you fit this role.",
+    "demoBadge": "Demo",
+    "scheduleOptionalTitle": "Work hours, holidays & shift schedule (optional)",
+    "locationExtrasTitle": "Postal code, coordinates & support benefits (optional)",
+    "secInterviewTitle": "6. Interview & Recruiter Details",
+    "privateContactProtected": "Private contact details stay protected in-platform",
+    "requiredEvidenceTitle": "Verification & Job Evidence",
+    "readyToPublish": "Ready",
+    "checksNeeded": "Checks required"
   },
   "jobDetail": {
     "allJobs": "All Jobs",
@@ -745,7 +769,8 @@ export const en = {
     "avatarUpdated": "Profile photo updated.",
     "avatarUploadErr": "Unable to upload profile photo.",
     "avatarRemoved": "Profile photo removed.",
-    "avatarRemoveErr": "Unable to remove profile photo."
+    "avatarRemoveErr": "Unable to remove profile photo.",
+    "interestsSection": "Work interests"
   },
   "settings": {
     "pageTitle": "Settings",
@@ -780,7 +805,8 @@ export const en = {
     "prefPushDesc": "Enable real-time in-app notification delivery and push consent when server VAPID push is configured.",
     "prefFrequencyLabel": "Delivery frequency",
     "digestPendingNotice": "Daily and Weekly digest batching require a scheduled cron worker and configured server email transport; preference is saved and remains pending until email delivery is enabled.",
-    "deliveryStatusNote": "In-app Realtime notifications are active via Supabase. External email and Web Push transport require server-side provider credentials and stay inactive until configured."
+    "deliveryStatusNote": "In-app Realtime notifications are active via Supabase. External email and Web Push transport require server-side provider credentials and stay inactive until configured.",
+    "digestUnimplementedNotice": "Scheduled email digest delivery is not active in this local environment."
   },
   "analytics": {
     "pageTitle": "Platform Analytics & Insights",
@@ -1249,7 +1275,9 @@ export const en = {
     "ticketStatusLabel": "Ticket Status",
     "ticketNotesLabel": "Internal Admin Notes",
     "ticketNotesPlaceholder": "Internal resolution summary (never exposed to ordinary users)...",
-    "saveTicketBtn": "Save Decision"
+    "saveTicketBtn": "Save Decision",
+    "level1SimulatedWarningTitle": "MOCK / SIMULATED Level 1 Provider Notice",
+    "level1SimulatedWarningBody": "Level 1 identity checks use simulated validation in this environment rather than a live government e-KYC API."
   },
   "help": {
     "pageTitle": "Help Center & Interactive Tutorials",
@@ -2045,7 +2073,8 @@ export const en = {
     "userReason_2": "Demanding upfront fees or off-platform payments",
     "userReason_3": "Suspected scam or misleading claims",
     "userReason_4": "Spam or abusive solicitation",
-    "userReason_5": "Other"
+    "userReason_5": "Other",
+    "platformReviewedVerifNote": "Verified through WORKSPHERE multi-level platform & admin review (external government e-KYC APIs not integrated)."
   },
   "location": {
     "selectCountryPlaceholder": "Select ISO country...",
@@ -2484,6 +2513,24 @@ export const en = {
       "payRangeInvalid": "Expected minimum pay cannot exceed maximum pay.",
       "verifyFailed": "Profile completion could not be verified. Please retry.",
       "saveFailed": "Unable to save profile onboarding."
+    },
+    "fields": {
+      "fullName": "Full name",
+      "dob": "Date of birth",
+      "phone": "Phone number",
+      "gender": "Gender (optional)",
+      "state": "State / Province",
+      "city": "City / Town",
+      "educationLevel": "Highest education",
+      "institution": "School / College / Center",
+      "fieldOfStudy": "Field / Trade",
+      "experienceBand": "Experience level",
+      "bio": "Short professional introduction",
+      "workTypes": "Preferred work types"
+    },
+    "steps": {
+      "skills": "Skills",
+      "review": "Review"
     }
   },
   "aiAgent": {
@@ -2634,7 +2681,8 @@ export const en = {
     "submitApplicationBtn": "Submit for Verification",
     "resubmitApplicationBtn": "Resubmit for Verification",
     "awaitingReviewHint": "Application submitted and currently awaiting Administrator review.",
-    "allThreeReviewedHint": "All three verification sections will be reviewed together."
+    "allThreeReviewedHint": "All three verification sections will be reviewed together.",
+    "recruiterVerifStatus": "Recruiter Verification Status:"
   },
   "dashboardExtra": {
     "workerDesc": "Track applications, saved roles, and matched opportunities.",
@@ -2909,7 +2957,8 @@ export const en = {
     "portfolioLink": "Personal / portfolio link (optional)",
     "contactNameLabel": "Recruiter / contact name",
     "contactPhoneLabel": "Contact phone number",
-    "cityLocationLabel": "City / Location"
+    "cityLocationLabel": "City / Location",
+    "currencyLabel": "Currency"
   },
   "jobsUi": {
     "targetLanguage": "Target language",
@@ -3071,7 +3120,8 @@ export const en = {
       "p1": "Explain recruiter verification rules",
       "p2": "Check my notifications",
       "p3": "How does job moderation work?"
-    }
+    },
+    "speakingViaAi": "Speaking via Gemini AI voice..."
   },
   "attrUi": {
     "adminSectionViewsAria": "Admin section views",
@@ -3097,7 +3147,8 @@ export const en = {
     "cityExamplePlaceholder": "e.g., Hyderabad",
     "stateExamplePlaceholder": "e.g., Telangana",
     "postalExamplePlaceholder": "e.g., 500081",
-    "selectedItemsAria": "Selected items"
+    "selectedItemsAria": "Selected items",
+    "noAnalyticsDesc": "Refresh or choose a wider date range to inspect platform metrics."
   },
   "marketplace": {
     "searchTitlePlaceholder": "Job title, skill, or role",
@@ -3224,7 +3275,8 @@ export const en = {
       "temporary": "Temporary",
       "dailyWage": "Daily-wage",
       "urgent": "Urgent hiring"
-    }
+    },
+    "cityExamplePlaceholder": "e.g., Hyderabad"
   },
   "exploreJobs": {
     "heading": "Explore Jobs",
@@ -3259,5 +3311,29 @@ export const en = {
       "freelance": "Project-based work",
       "contract": "Fixed-term roles"
     }
+  },
+  "navGroups": {
+    "work": "Work",
+    "inbox": "Inbox",
+    "profileTools": "Profile & Tools",
+    "hiring": "Hiring",
+    "companyTools": "Company & Tools",
+    "administration": "Administration",
+    "safetyModeration": "Safety & Moderation",
+    "operations": "Operations"
+  },
+  "recruiterJobs": {
+    "emptyTitle": "No job postings yet",
+    "emptyDesc": "Create your first job listing to start receiving applications from skilled workers.",
+    "emptyStatusTitle": "No {status} jobs",
+    "emptyStatusDesc": "Switch status tabs above or create a new job posting.",
+    "vacanciesFilled": "Vacancies: {filled}/{total} filled",
+    "applicationSingular": "application",
+    "applicationPlural": "applications",
+    "moreActions": "More",
+    "markFilled": "Mark Filled",
+    "verifyToPublish": "Complete verification to publish",
+    "editJobTitle": "Edit Job",
+    "jobTranslationsTitle": "Job Translations"
   }
 };

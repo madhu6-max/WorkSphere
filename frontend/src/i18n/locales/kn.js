@@ -52,7 +52,16 @@ export const kn = {
     "footerPlatform": "ವೇದಿಕೆ & ಖಾತೆ",
     "trustSafety": "ನಂಬಿಕೆ ಮತ್ತು ಸುರಕ್ಷತೆ",
     "footerCopyright": "ಸಾರ್ವತ್ರಿಕ ಉದ್ಯೋಗ ಸೃಷ್ಟಿ ಮತ್ತು ಅನ್ವೇಷಣೆ ವೇದಿಕೆ.",
-    "footerResponsiveNote": "ಡೆಸ್ಕ್‌ಟಾಪ್, ಟ್ಯಾಬ್ಲೆಟ್ ಮತ್ತು ಮೊಬೈಲ್‌ನಲ್ಲಿ ಸುಲಭ ಬಳಕೆಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ."
+    "footerResponsiveNote": "ಡೆಸ್ಕ್‌ಟಾಪ್, ಟ್ಯಾಬ್ಲೆಟ್ ಮತ್ತು ಮೊಬೈಲ್‌ನಲ್ಲಿ ಸುಲಭ ಬಳಕೆಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ.",
+    "jobSeekerShort": "ಉದ್ಯೋಗಾಕಾಂಕ್ಷಿ",
+    "companyRecruiterProfile": "ಕಂಪನಿ / ನೇಮಕಾತಿದಾರ ಪ್ರೊಫೈಲ್",
+    "verification": "ಪರಿಶೀಲನೆ",
+    "help": "ಸಹಾಯ",
+    "myProfile": "ನನ್ನ ಪ್ರೊಫೈಲ್",
+    "compare": "ಉದ್ಯೋಗ ಹೋಲಿಕೆ",
+    "adminDashboard": "ಅಡ್ಮಿನ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "recruiterVerification": "ನೇಮಕಾತಿದಾರ ಪರಿಶೀಲನೆ",
+    "reports": "ವರದಿಗಳು"
   },
   "buttons": {
     "publishing": "ಪ್ರಕಟಿಸಲಾಗುತ್ತಿದೆ...",
@@ -97,7 +106,9 @@ export const kn = {
     "closeJob": "ಮುಚ್ಚಿ",
     "view": "ನೋಡಿ",
     "resetFilters": "ಫಿಲ್ಟರ್ ಮರುಹೊಂದಿಸಿ",
-    "backHome": "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+    "backHome": "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+    "remove": "ತೆಗೆದುಹಾಕಿ",
+    "openVerification": "ಪರಿಶೀಲನೆ ತೆರೆಯಿರಿ"
   },
   "common": {
     "languageSelectorLabel": "ಇಂಟರ್ಫೇಸ್ ಭಾಷೆ",
@@ -134,7 +145,11 @@ export const kn = {
     "fromAmount": "{amount} ರಿಂದ",
     "upToAmount": "{amount} ವರೆಗೆ",
     "locationNotSpecified": "ಸ್ಥಳವನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸಲಾಗಿಲ್ಲ",
-    "exitAdminConsole": "ಅಡ್ಮಿನ್ ಕನ್ಸೋಲ್‌ನಿಂದ ನಿರ್ಗಮಿಸಿ"
+    "exitAdminConsole": "ಅಡ್ಮಿನ್ ಕನ್ಸೋಲ್‌ನಿಂದ ನಿರ್ಗಮಿಸಿ",
+    "cancel": "ರದ್ದುಮಾಡಿ",
+    "restoringSession": "ಸೆಷನ್ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ...",
+    "loadingApp": "WORKSPHERE ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+    "closeModal": "ವಿಂಡೋ ಮುಚ್ಚಿ"
   },
   "enums": {
     "FULL_TIME": "ಪೂರ್ಣಾವಧಿ",
@@ -445,7 +460,8 @@ export const kn = {
     "findWorkersDesc": "ಗೌಪ್ಯತೆ ನಿಯಮಗಳ ಅಡಿಯಲ್ಲಿ ಅರ್ಜಿಗಳ ಮೂಲಕ ಅಭ್ಯರ್ಥಿಗಳ ಪ್ರೊಫೈಲ್‌ಗಳು ಕಾಣಿಸುತ್ತವೆ.",
     "matchSuffix": "ಮ್ಯಾಚ್",
     "availabilityLabel": "ಲಭ್ಯತೆ",
-    "neutralLabel": "ತಟಸ್ಥ"
+    "neutralLabel": "ತಟಸ್ಥ",
+    "loadingDashboard": "ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
   },
   "jobs": {
     "scheduleSavedHint": "ಶಿಫ್ಟ್ ಸಮಯ ಮತ್ತು ಲಭ್ಯತೆ ಹೊಂದಾಣಿಕೆಗಾಗಿ ಉದ್ಯೋಗ ವೇಳಾಪಟ್ಟಿಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.",
@@ -568,7 +584,15 @@ export const kn = {
     "urgentBadge": "ತುರ್ತು",
     "browseJobsBtn": "ಲಭ್ಯವಿರುವ ಉದ್ಯೋಗಗಳನ್ನು ನೋಡಿ",
     "coverMessageLabel": "ಪರಿಚಯ ಸಂದೇಶ",
-    "coverMessagePlaceholder": "ನಿಮ್ಮ ಪರಿಚಯ, ಸಂಬಂಧಿತ ಕೌಶಲ್ಯಗಳು, ಸಮಯದ ಲಭ್ಯತೆ ಮತ್ತು ಈ ಹುದ್ದೆಗೆ ನೀವು ಏಕೆ ಸೂಕ್ತರು ಎಂಬುದನ್ನು ಬರೆಯಿರಿ."
+    "coverMessagePlaceholder": "ನಿಮ್ಮ ಪರಿಚಯ, ಸಂಬಂಧಿತ ಕೌಶಲ್ಯಗಳು, ಸಮಯದ ಲಭ್ಯತೆ ಮತ್ತು ಈ ಹುದ್ದೆಗೆ ನೀವು ಏಕೆ ಸೂಕ್ತರು ಎಂಬುದನ್ನು ಬರೆಯಿರಿ.",
+    "demoBadge": "ಡೆಮೊ",
+    "scheduleOptionalTitle": "ಕೆಲಸದ ಸಮಯ, ರಜೆಗಳು ಮತ್ತು ಶಿಫ್ಟ್ ವೇಳಾಪಟ್ಟಿ (ಐಚ್ಛಿಕ)",
+    "locationExtrasTitle": "ಪಿನ್‌ಕೋಡ್, ನಿರ್ದೇಶಾಂಕಗಳು ಮತ್ತು ಬೆಂಬಲ ಸೌಲಭ್ಯಗಳು (ಐಚ್ಛಿಕ)",
+    "secInterviewTitle": "6. ಸಂದರ್ಶನ ಮತ್ತು ನೇಮಕಾತಿದಾರ ವಿವರಗಳು",
+    "privateContactProtected": "ಖಾಸಗಿ ಸಂಪರ್ಕ ವಿವರಗಳು ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ",
+    "requiredEvidenceTitle": "ಪರಿಶೀಲನೆ ಮತ್ತು ಉದ್ಯೋಗ ಪುರಾವೆ",
+    "readyToPublish": "ಸಿದ್ಧ",
+    "checksNeeded": "ತಪಾಸಣೆಗಳು ಅಗತ್ಯ"
   },
   "jobDetail": {
     "allJobs": "ಎಲ್ಲಾ ಉದ್ಯೋಗಗಳು",
@@ -745,7 +769,8 @@ export const kn = {
     "avatarUpdated": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ ನವೀಕರಿಸಲಾಗಿದೆ.",
     "avatarUploadErr": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
     "avatarRemoved": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.",
-    "avatarRemoveErr": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+    "avatarRemoveErr": "ಪ್ರೊಫೈಲ್ ಫೋಟೋ ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "interestsSection": "ಕೆಲಸದ ಆಸಕ್ತಿಗಳು"
   },
   "settings": {
     "pageTitle": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -780,7 +805,8 @@ export const kn = {
     "prefPushDesc": "ನೈಜ-ಸಮಯದ ಇನ್-ಆಪ್ ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಸರ್ವರ್ VAPID ಸಕ್ರಿಯಗೊಂಡಾಗ ಪುಶ್ ಸಮ್ಮತಿ ಸಕ್ರಿಯಗೊಳಿಸಿ.",
     "prefFrequencyLabel": "ವಿತರಣಾ ಆವರ್ತನ",
     "digestPendingNotice": "ದೈನಂದಿನ ಮತ್ತು ಸಾಪ್ತಾಹಿಕ ಸಾರಾಂಶಗಳಿಗೆ ನಿಗದಿತ ಕಾರ್ಯಕರ್ತ ಮತ್ತು ಸರ್ವರ್ ಇಮೇಲ್ ಅಗತ್ಯವಿದೆ; ಇಮೇಲ್ ಸಕ್ರಿಯಗೊಳ್ಳುವವರೆಗೆ ಆದ್ಯತೆ ಬಾಕಿ ಉಳಿಯುತ್ತದೆ.",
-    "deliveryStatusNote": "Supabase ಮೂಲಕ ಇನ್-ಆಪ್ ನೈಜ-ಸಮಯದ ಅಧಿಸೂಚನೆಗಳು ಲಭ್ಯವಿವೆ. ಬಾಹ್ಯ ಇಮೇಲ್ ಮತ್ತು ವೆಬ್ ಪುಶ್‌ಗಾಗಿ ಸರ್ವರ್-ಸೈಡ್ ರುಜುವಾತುಗಳು ಅಗತ್ಯವಿದೆ."
+    "deliveryStatusNote": "Supabase ಮೂಲಕ ಇನ್-ಆಪ್ ನೈಜ-ಸಮಯದ ಅಧಿಸೂಚನೆಗಳು ಲಭ್ಯವಿವೆ. ಬಾಹ್ಯ ಇಮೇಲ್ ಮತ್ತು ವೆಬ್ ಪುಶ್‌ಗಾಗಿ ಸರ್ವರ್-ಸೈಡ್ ರುಜುವಾತುಗಳು ಅಗತ್ಯವಿದೆ.",
+    "digestUnimplementedNotice": "ಈ ಸ್ಥಳೀಯ ಪರಿಸರದಲ್ಲಿ ನಿಗದಿತ ಇಮೇಲ್ ಡೈಜೆಸ್ಟ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲ."
   },
   "analytics": {
     "pageTitle": "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಒಳನೋಟಗಳು",
@@ -1249,7 +1275,9 @@ export const kn = {
     "ticketStatusLabel": "ಟಿಕೆಟ್ ಸ್ಥಿತಿ",
     "ticketNotesLabel": "ಆಂತರಿಕ ಅಡ್ಮಿನ್ ಟಿಪ್ಪಣಿಗಳು",
     "ticketNotesPlaceholder": "ಆಂತರಿಕ ಪರಿಹಾರ ಸಾರಾಂಶ...",
-    "saveTicketBtn": "ನಿರ್ಧಾರವನ್ನು ಉಳಿಸಿ"
+    "saveTicketBtn": "ನಿರ್ಧಾರವನ್ನು ಉಳಿಸಿ",
+    "level1SimulatedWarningTitle": "ಮಾಕ್ / ಸಿಮ್ಯುಲೇಟೆಡ್ ಹಂತ 1 ಪ್ರೊವೈಡರ್ ಸೂಚನೆ",
+    "level1SimulatedWarningBody": "ಈ ಪರಿಸರದಲ್ಲಿ ಹಂತ 1 ಗುರುತಿನ ತಪಾಸಣೆಗಳು ಲೈವ್ ಸರ್ಕಾರಿ e-KYC API ಬದಲಾಗಿ ಸಿಮ್ಯುಲೇಟೆಡ್ ಪರಿಶೀಲನೆಯನ್ನು ಬಳಸುತ್ತವೆ."
   },
   "help": {
     "pageTitle": "ಸಹಾಯ ಕೇಂದ್ರ ಮತ್ತು ಸಂವಾದಾತ್ಮಕ ಟ್ಯುಟೋರಿಯಲ್‌ಗಳು",
@@ -2045,7 +2073,8 @@ export const kn = {
     "userReason_2": "ಮುಂಗಡ ಶುಲ್ಕ ಅಥವಾ ವೇದಿಕೆ ಹೊರಗೆ ಪಾವತಿ ಕೇಳುವುದು",
     "userReason_3": "ಶಂಕಿತ ವಂಚನೆ ಅಥವಾ ಸುಳ್ಳು ಭರವಸೆಗಳು",
     "userReason_4": "ಸ್ಪ್ಯಾಮ್ ಅಥವಾ ಅನಗತ್ಯ ಕಿರಿಕಿರಿ",
-    "userReason_5": "ಇತರೆ"
+    "userReason_5": "ಇತರೆ",
+    "platformReviewedVerifNote": "WORKSPHERE ಬಹು-ಹಂತದ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ಅಡ್ಮಿನ್ ವಿಮರ್ಶೆಯ ಮೂಲಕ ಪರಿಶೀಲಿಸಲಾಗಿದೆ (ಬಾಹ್ಯ ಸರ್ಕಾರಿ e-KYC API ಸಂಪರ್ಕಿಸಿಲ್ಲ)."
   },
   "location": {
     "selectCountryPlaceholder": "ISO ದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ...",
@@ -2484,6 +2513,24 @@ export const kn = {
       "payRangeInvalid": "ನಿರೀಕ್ಷಿತ ಕನಿಷ್ಠ ವೇತನವು ಗರಿಷ್ಠ ವೇತನಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬಾರದು.",
       "verifyFailed": "ಪ್ರೊಫೈಲ್ ಪೂರ್ಣತೆಯನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
       "saveFailed": "ಪ್ರೊಫೈಲ್ ಆನ್‌ಬೋರ್ಡಿಂಗ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+    },
+    "fields": {
+      "fullName": "ಪೂರ್ಣ ಹೆಸರು",
+      "dob": "ಜನ್ಮ ದಿನಾಂಕ",
+      "phone": "ಫೋನ್ ಸಂಖ್ಯೆ",
+      "gender": "ಲಿಂಗ (ಐಚ್ಛಿಕ)",
+      "state": "ರಾಜ್ಯ / ಪ್ರಾಂತ್ಯ",
+      "city": "ನಗರ / ಪಟ್ಟಣ",
+      "educationLevel": "ಅತ್ಯುನ್ನತ ಶಿಕ್ಷಣ",
+      "institution": "ಶಾಲೆ / ಕಾಲೇಜು / ಕೇಂದ್ರ",
+      "fieldOfStudy": "ಕ್ಷೇತ್ರ / ಟ್ರೇಡ್",
+      "experienceBand": "ಅನುಭವದ ಮಟ್ಟ",
+      "bio": "ಸಣ್ಣ ವೃತ್ತಿಪರ ಪರಿಚಯ",
+      "workTypes": "ಆದ್ಯತೆಯ ಕೆಲಸದ ಪ್ರಕಾರಗಳು"
+    },
+    "steps": {
+      "skills": "ಕೌಶಲ್ಯಗಳು",
+      "review": "ವಿಮರ್ಶೆ"
     }
   },
   "aiAgent": {
@@ -2634,7 +2681,8 @@ export const kn = {
     "submitApplicationBtn": "ಪರಿಶೀಲನೆಗೆ ಸಲ್ಲಿಸಿ",
     "resubmitApplicationBtn": "ಪರಿಶೀಲನೆಗೆ ಮರುಸಲ್ಲಿಸಿ",
     "awaitingReviewHint": "ಅರ್ಜಿಯನ್ನು ಸಲ್ಲಿಸಲಾಗಿದೆ ಮತ್ತು ನಿರ್ವಾಹಕರ ಪರಿಶೀಲನೆಗಾಗಿ ಕಾಯುತ್ತಿದೆ.",
-    "allThreeReviewedHint": "ಎಲ್ಲಾ ಮೂರು ಪರಿಶೀಲನಾ ವಿಭಾಗಗಳನ್ನು ಒಟ್ಟಿಗೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ."
+    "allThreeReviewedHint": "ಎಲ್ಲಾ ಮೂರು ಪರಿಶೀಲನಾ ವಿಭಾಗಗಳನ್ನು ಒಟ್ಟಿಗೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.",
+    "recruiterVerifStatus": "ನೇಮಕಾತಿದಾರ ಪರಿಶೀಲನೆ ಸ್ಥಿತಿ:"
   },
   "dashboardExtra": {
     "workerDesc": "ಅರ್ಜಿಗಳು, ಉಳಿಸಿದ ಉದ್ಯೋಗಗಳು ಮತ್ತು ಹೊಂದಾಣಿಕೆಯ ಅವಕಾಶಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.",
@@ -2909,7 +2957,8 @@ export const kn = {
     "portfolioLink": "ವೈಯಕ್ತಿಕ / ಪೋರ್ಟ್‌ಫೋಲಿಯೋ ಲಿಂಕ್ (ಐಚ್ಛಿಕ)",
     "contactNameLabel": "ನೇಮಕಾತಿದಾರ / ಸಂಪರ್ಕ ಹೆಸರು",
     "contactPhoneLabel": "ಸಂಪರ್ಕ ಫೋನ್ ಸಂಖ್ಯೆ",
-    "cityLocationLabel": "ನಗರ / ಸ್ಥಳ"
+    "cityLocationLabel": "ನಗರ / ಸ್ಥಳ",
+    "currencyLabel": "ಕರೆನ್ಸಿ"
   },
   "jobsUi": {
     "targetLanguage": "ಗುರಿ ಭಾಷೆ",
@@ -3071,7 +3120,8 @@ export const kn = {
       "p1": "ನೇಮಕಾತಿದಾರ ಪರಿಶೀಲನೆ ನಿಯಮಗಳನ್ನು ವಿವರಿಸಿ",
       "p2": "ನನ್ನ ಅಧಿಸೂಚನೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
       "p3": "ಉದ್ಯೋಗ ಮಾಡರೇಷನ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?"
-    }
+    },
+    "speakingViaAi": "Gemini AI ಧ್ವನಿಯ ಮೂಲಕ ಮಾತನಾಡುತ್ತಿದೆ..."
   },
   "attrUi": {
     "adminSectionViewsAria": "ಅಡ್ಮಿನ್ ವಿಭಾಗದ ವೀಕ್ಷಣೆಗಳು",
@@ -3097,7 +3147,8 @@ export const kn = {
     "cityExamplePlaceholder": "ಉದಾ., ಹೈದರಾಬಾದ್",
     "stateExamplePlaceholder": "ಉದಾ., ತೆಲಂಗಾಣ",
     "postalExamplePlaceholder": "ಉದಾ., 500081",
-    "selectedItemsAria": "ಆಯ್ಕೆಮಾಡಿದ ಐಟಂಗಳು"
+    "selectedItemsAria": "ಆಯ್ಕೆಮಾಡಿದ ಐಟಂಗಳು",
+    "noAnalyticsDesc": "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಅಂಕಿಅಂಶಗಳನ್ನು ನೋಡಲು ರಿಫ್ರೆಶ್ ಮಾಡಿ ಅಥವಾ ದೊಡ್ಡ ದಿನಾಂಕ ವ್ಯಾಪ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ."
   },
   "marketplace": {
     "searchTitlePlaceholder": "ಉದ್ಯೋಗದ ಶೀರ್ಷಿಕೆ, ಕೌಶಲ್ಯ ಅಥವಾ ಪಾತ್ರ",
@@ -3224,7 +3275,8 @@ export const kn = {
       "temporary": "ತಾತ್ಕಾಲಿಕ",
       "dailyWage": "ದಿನಗೂಲಿ",
       "urgent": "ತುರ್ತು ನೇಮಕಾತಿ"
-    }
+    },
+    "cityExamplePlaceholder": "ಉದಾ., ಹೈದರಾಬಾದ್"
   },
   "exploreJobs": {
     "heading": "ಉದ್ಯೋಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
@@ -3259,5 +3311,29 @@ export const kn = {
       "freelance": "ಪ್ರಾಜೆಕ್ಟ್ ಆಧಾರಿತ ಕೆಲಸ",
       "contract": "ನಿರ್ದಿಷ್ಟ ಅವಧಿಯ ಹುದ್ದೆಗಳು"
     }
+  },
+  "navGroups": {
+    "work": "ಕೆಲಸ",
+    "inbox": "ಇನ್‌ಬಾಕ್ಸ್",
+    "profileTools": "ಪ್ರೊಫೈಲ್ ಮತ್ತು ಪರಿಕರಗಳು",
+    "hiring": "ನೇಮಕಾತಿ",
+    "companyTools": "ಕಂಪನಿ ಮತ್ತು ಪರಿಕರಗಳು",
+    "administration": "ಆಡಳಿತ",
+    "safetyModeration": "ಸುರಕ್ಷತೆ ಮತ್ತು ಮಾಡರೇಶನ್",
+    "operations": "ಕಾರ್ಯಾಚರಣೆಗಳು"
+  },
+  "recruiterJobs": {
+    "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್‌ಗಳಿಲ್ಲ",
+    "emptyDesc": "ಕೌಶಲ್ಯಪೂರ್ಣ ಕೆಲಸಗಾರರಿಂದ ಅರ್ಜಿಗಳನ್ನು ಪಡೆಯಲು ನಿಮ್ಮ ಮೊದಲ ಉದ್ಯೋಗ ಜಾಹೀರಾತನ್ನು ರಚಿಸಿ.",
+    "emptyStatusTitle": "ಯಾವುದೇ {status} ಉದ್ಯೋಗಗಳಿಲ್ಲ",
+    "emptyStatusDesc": "ಮೇಲಿನ ಸ್ಥಿತಿ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿ ಅಥವಾ ಹೊಸ ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್ ರಚಿಸಿ.",
+    "vacanciesFilled": "ಖಾಲಿ ಹುದ್ದೆಗಳು: {filled}/{total} ಭರ್ತಿಯಾಗಿವೆ",
+    "applicationSingular": "ಅರ್ಜಿ",
+    "applicationPlural": "ಅರ್ಜಿಗಳು",
+    "moreActions": "ಇನ್ನಷ್ಟು",
+    "markFilled": "ಭರ್ತಿಯಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+    "verifyToPublish": "ಪ್ರಕಟಿಸಲು ಪರಿಶೀಲನೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",
+    "editJobTitle": "ಉದ್ಯೋಗ ಸಂಪಾದಿಸಿ",
+    "jobTranslationsTitle": "ಉದ್ಯೋಗ ಅನುವಾದಗಳು"
   }
 };

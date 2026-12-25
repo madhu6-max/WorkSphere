@@ -361,13 +361,21 @@ export function RecruiterJobsPage() {
           icon={Briefcase}
           title={
             jobs.length === 0
-              ? 'No job postings yet'
-              : `No ${formatEnumLabel(activeTab).toLowerCase()} jobs`
+              ? t('recruiterJobs.emptyTitle', 'No job postings yet')
+              : t('recruiterJobs.emptyStatusTitle', 'No {status} jobs', {
+                  status: formatEnumLabel(activeTab, t).toLowerCase(),
+                })
           }
           description={
             jobs.length === 0
-              ? 'Create your first job listing to start receiving applications from skilled workers.'
-              : 'Switch status tabs above or create a new job posting.'
+              ? t(
+                  'recruiterJobs.emptyDesc',
+                  'Create your first job listing to start receiving applications from skilled workers.'
+                )
+              : t(
+                  'recruiterJobs.emptyStatusDesc',
+                  'Switch status tabs above or create a new job posting.'
+                )
           }
           action={
             <Link to="/recruiter/jobs/create">
@@ -450,12 +458,17 @@ export function RecruiterJobsPage() {
                       </span>
                       <span className="font-medium text-[var(--ws-text)]">{salaryText}</span>
                       <span>
-                        Vacancies: <strong>{job.filled_vacancies}/{job.vacancies}</strong> filled
+                        {t('recruiterJobs.vacanciesFilled', 'Vacancies: {filled}/{total} filled', {
+                          filled: job.filled_vacancies,
+                          total: job.vacancies,
+                        })}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Users className="h-3.5 w-3.5 text-[var(--ws-text-subtle)]" aria-hidden="true" />
                         <strong>{job.application_count}</strong>{' '}
-                        {job.application_count === 1 ? 'application' : 'applications'}
+                        {job.application_count === 1
+                          ? t('recruiterJobs.applicationSingular', 'application')
+                          : t('recruiterJobs.applicationPlural', 'applications')}
                       </span>
                       {job.created_at ? (
                         <span className="text-[var(--ws-text-muted)]">
@@ -559,7 +572,7 @@ export function RecruiterJobsPage() {
                         disabled={isBusy || (!isVerifiedRecruiter && !job.is_prototype)}
                         title={
                           !isVerifiedRecruiter && !job.is_prototype
-                            ? 'Complete verification to publish'
+                            ? t('recruiterJobs.verifyToPublish', 'Complete verification to publish')
                             : undefined
                         }
                         onClick={() => handleStatusChange(job, 'PUBLISHED')}
@@ -588,7 +601,7 @@ export function RecruiterJobsPage() {
                           setOpenActionsJobId((prev) => (prev === job.id ? null : job.id))
                         }
                       >
-                        More
+                        {t('recruiterJobs.moreActions', 'More')}
                       </Button>
 
                       {openActionsJobId === job.id ? (
@@ -635,7 +648,7 @@ export function RecruiterJobsPage() {
                               className="flex w-full items-center gap-2 px-3 py-1.5 text-xs text-[var(--ws-text)] hover:bg-[var(--ws-surface-subtle)] cursor-pointer"
                             >
                               <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ws-success-text)]" />
-                              Mark Filled
+                              {t('recruiterJobs.markFilled', 'Mark Filled')}
                             </button>
                           ) : null}
 
@@ -702,7 +715,7 @@ export function RecruiterJobsPage() {
                               className="flex w-full items-center gap-2 px-3 py-1.5 text-xs text-[var(--ws-text)] hover:bg-[var(--ws-surface-subtle)] cursor-pointer"
                             >
                               <Gavel className="h-3.5 w-3.5 text-[var(--ws-text-muted)]" />
-                              Request a Review
+                              {t('verif.requestReviewTitle', 'Request a Review')}
                             </button>
                           ) : null}
 
@@ -739,7 +752,11 @@ export function RecruiterJobsPage() {
         onClose={() => {
           if (!isSavingEdit) setEditingJob(null);
         }}
-        title={editingJob ? `Edit Job — ${editingJob.title}` : 'Edit Job'}
+        title={
+          editingJob
+            ? `${t('recruiterJobs.editJobTitle', 'Edit Job')} — ${editingJob.title}`
+            : t('recruiterJobs.editJobTitle', 'Edit Job')
+        }
         description={t('residualUi.editJobModalDesc', 'Update job details, requirements, skills, and vacancies. Filled vacancy counts are protected by hiring operations.')}
         maxWidth="max-w-4xl"
       >
@@ -769,8 +786,8 @@ export function RecruiterJobsPage() {
         onClose={() => setTranslationModalJob(null)}
         title={
           translationModalJob
-            ? `Job Translations — ${translationModalJob.title}`
-            : 'Job Translations'
+            ? `${t('recruiterJobs.jobTranslationsTitle', 'Job Translations')} — ${translationModalJob.title}`
+            : t('recruiterJobs.jobTranslationsTitle', 'Job Translations')
         }
         description={t('residualUi.jobTranslationsModalDesc', 'View existing translations and add new localized versions in public.job_translations.')}
         maxWidth="max-w-2xl"

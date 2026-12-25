@@ -52,7 +52,16 @@ export const ta = {
     "footerPlatform": "தளம் & கணக்கு",
     "trustSafety": "நம்பிக்கை & பாதுகாப்பு",
     "footerCopyright": "அனைத்துத் திறன்களுக்கான வேலைவாய்ப்பு தளம்.",
-    "footerResponsiveNote": "கணினி, டேப்லெட் மற்றும் கைபேசியில் எளிதாகப் பயன்படுத்த வடிவமைக்கப்பட்டது."
+    "footerResponsiveNote": "கணினி, டேப்லெட் மற்றும் கைபேசியில் எளிதாகப் பயன்படுத்த வடிவமைக்கப்பட்டது.",
+    "jobSeekerShort": "வேலை தேடுபவர்",
+    "companyRecruiterProfile": "நிறுவனம் / ஆட்சேர்ப்பாளர் சுயவிவரம்",
+    "verification": "சரிபார்ப்பு",
+    "help": "உதவி",
+    "myProfile": "எனது சுயவிவரம்",
+    "compare": "வேலை ஒப்பீடு",
+    "adminDashboard": "நிர்வாகப் பலகை",
+    "recruiterVerification": "ஆட்சேர்ப்பாளர் சரிபார்ப்பு",
+    "reports": "புகார்கள்"
   },
   "buttons": {
     "publishing": "வெளியிடப்படுகிறது...",
@@ -97,7 +106,9 @@ export const ta = {
     "closeJob": "மூடு",
     "view": "பார்",
     "resetFilters": "வடிகட்டிகளை மீட்டமை",
-    "backHome": "முகப்புக்குத் திரும்பு"
+    "backHome": "முகப்புக்குத் திரும்பு",
+    "remove": "அகற்று",
+    "openVerification": "சரிபார்ப்பைத் திற"
   },
   "common": {
     "languageSelectorLabel": "மொழி",
@@ -134,7 +145,11 @@ export const ta = {
     "fromAmount": "{amount} முதல்",
     "upToAmount": "{amount} வரை",
     "locationNotSpecified": "இடம் குறிப்பிடப்படவில்லை",
-    "exitAdminConsole": "நிர்வாகப் பலகையிலிருந்து வெளியேறு"
+    "exitAdminConsole": "நிர்வாகப் பலகையிலிருந்து வெளியேறு",
+    "cancel": "ரத்து செய்",
+    "restoringSession": "அமர்வு மீட்டெடுக்கப்படுகிறது...",
+    "loadingApp": "WORKSPHERE ஏற்றப்படுகிறது...",
+    "closeModal": "சாளரத்தை மூடு"
   },
   "enums": {
     "FULL_TIME": "முழு நேரம்",
@@ -445,7 +460,8 @@ export const ta = {
     "findWorkersDesc": "தனியுரிமைப் பாதுகாப்புடன் விண்ணப்பங்கள் வழியே பணியாளர்கள் தோன்றுவர்.",
     "matchSuffix": "பொருத்தம்",
     "availabilityLabel": "கிடைக்கும் தன்மை",
-    "neutralLabel": "நடுநிலை"
+    "neutralLabel": "நடுநிலை",
+    "loadingDashboard": "உங்கள் முகப்புப்பலகை ஏற்றப்படுகிறது..."
   },
   "jobs": {
     "scheduleSavedHint": "ஷிப்ட் நேரங்கள் மற்றும் கிடைக்கும் தன்மைப் பொருத்தத்திற்காக வேலை அட்டவணையில் சேமிக்கப்பட்டது.",
@@ -568,7 +584,15 @@ export const ta = {
     "urgentBadge": "அவசரம்",
     "browseJobsBtn": "திறந்த வேலைகளைப் பார்",
     "coverMessageLabel": "அறிமுகச் செய்தி",
-    "coverMessagePlaceholder": "உங்களைப் பற்றி அறிமுகப்படுத்தி, தொடர்புடைய திறன்கள், நேர விருப்பம் மற்றும் இவ்வேலைக்கு நீங்கள் ஏன் பொருத்தமானவர் என எழுதவும்."
+    "coverMessagePlaceholder": "உங்களைப் பற்றி அறிமுகப்படுத்தி, தொடர்புடைய திறன்கள், நேர விருப்பம் மற்றும் இவ்வேலைக்கு நீங்கள் ஏன் பொருத்தமானவர் என எழுதவும்.",
+    "demoBadge": "டெமோ",
+    "scheduleOptionalTitle": "பணி நேரம், விடுமுறை & ஷிப்ட் அட்டவணை (விருப்பம்)",
+    "locationExtrasTitle": "அஞ்சல் குறியீடு, ஆயத்தொலைவுகள் & உதவி சலுகைகள் (விருப்பம்)",
+    "secInterviewTitle": "6. நேர்காணல் & ஆட்சேர்ப்பாளர் விவரங்கள்",
+    "privateContactProtected": "தனிப்பட்ட தொடர்பு விவரங்கள் தளத்தில் பாதுகாப்பாக இருக்கும்",
+    "requiredEvidenceTitle": "சரிபார்ப்பு & வேலை சான்றுகள்",
+    "readyToPublish": "தயார்",
+    "checksNeeded": "சரிபார்ப்புகள் தேவை"
   },
   "jobDetail": {
     "allJobs": "அனைத்து வேலைகள்",
@@ -745,7 +769,8 @@ export const ta = {
     "avatarUpdated": "சுயவிவரப் படம் புதுப்பிக்கப்பட்டது.",
     "avatarUploadErr": "சுயவிவரப் படத்தை பதிவேற்ற முடியவில்லை.",
     "avatarRemoved": "சுயவிவரப் படம் அகற்றப்பட்டது.",
-    "avatarRemoveErr": "சுயவிவரப் படத்தை அகற்ற முடியவில்லை."
+    "avatarRemoveErr": "சுயவிவரப் படத்தை அகற்ற முடியவில்லை.",
+    "interestsSection": "பணி ஆர்வங்கள்"
   },
   "settings": {
     "pageTitle": "அமைப்புகள்",
@@ -780,7 +805,8 @@ export const ta = {
     "prefPushDesc": "நிகழ்நேர செயலி அறிவிப்புகள் மற்றும் சர்வர் VAPID அமைக்கப்பட்டால் புஷ் ஒப்புதலை இயக்கவும்.",
     "prefFrequencyLabel": "விநியோக இடைவெளி",
     "digestPendingNotice": "தினசரி மற்றும் வாராந்திர சுருக்கங்களுக்கு திட்டமிடப்பட்ட சேவை மற்றும் சர்வர் மின்னஞ்சல் தேவை; மின்னஞ்சல் செயல்படுத்தப்படும் வரை விருப்பம் நிலுவையில் இருக்கும்.",
-    "deliveryStatusNote": "Supabase மூலம் செயலி நிகழ்நேர அறிவிப்புகள் கிடைக்கின்றன. வெளிப்புற மின்னஞ்சல் மற்றும் வெப் புஷ் சேவைக்கு சர்வர் சான்றுகள் தேவை."
+    "deliveryStatusNote": "Supabase மூலம் செயலி நிகழ்நேர அறிவிப்புகள் கிடைக்கின்றன. வெளிப்புற மின்னஞ்சல் மற்றும் வெப் புஷ் சேவைக்கு சர்வர் சான்றுகள் தேவை.",
+    "digestUnimplementedNotice": "இந்த உள்ளூர் சூழலில் திட்டமிடப்பட்ட மின்னஞ்சல் சுருக்கம் செயலில் இல்லை."
   },
   "analytics": {
     "pageTitle": "தளப் பகுப்பாய்வு & தகவல்கள்",
@@ -1249,7 +1275,9 @@ export const ta = {
     "ticketStatusLabel": "டிக்கெட் நிலை",
     "ticketNotesLabel": "உள் நிர்வாகக் குறிப்புகள்",
     "ticketNotesPlaceholder": "உள் தீர்வுச் சுருக்கம்...",
-    "saveTicketBtn": "முடிவைச் சேமி"
+    "saveTicketBtn": "முடிவைச் சேமி",
+    "level1SimulatedWarningTitle": "போலி / உருவகப்படுத்தப்பட்ட நிலை 1 அறிவிப்பு",
+    "level1SimulatedWarningBody": "இந்தச் சூழலில் நிலை 1 அடையாளச் சரிபார்ப்பு நேரடி அரசு e-KYC APIக்கு பதிலாக உருவகப்படுத்தப்பட்ட சரிபார்ப்பைப் பயன்படுத்துகிறது."
   },
   "help": {
     "pageTitle": "உதவி மையம் & வழிகாட்டிகள்",
@@ -2045,7 +2073,8 @@ export const ta = {
     "userReason_2": "முன்பணம் அல்லது தளத்திற்கு வெளியே கட்டணம் கேட்டல்",
     "userReason_3": "மோசடி அல்லது தவறான வாக்குறுதிகள்",
     "userReason_4": "ஸ்பேம் அல்லது தேவையற்ற தொந்தரவு",
-    "userReason_5": "மற்றவை"
+    "userReason_5": "மற்றவை",
+    "platformReviewedVerifNote": "WORKSPHERE பல-நிலை தளம் மற்றும் நிர்வாக மதிப்பாய்வின் மூலம் சரிபார்க்கப்பட்டது (வெளிப்புற அரசு e-KYC API இணைக்கப்படவில்லை)."
   },
   "location": {
     "selectCountryPlaceholder": "ISO நாட்டைத் தேர்ந்தெடுக்கவும்...",
@@ -2484,6 +2513,24 @@ export const ta = {
       "payRangeInvalid": "எதிர்பார்க்கப்படும் குறைந்தபட்ச ஊதியம் அதிகபட்ச ஊதியத்தை விட அதிகமாக இருக்கக் கூடாது.",
       "verifyFailed": "சுயவிவர நிறைவைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
       "saveFailed": "சுயவிவர அமைப்பைச் சேமிக்க முடியவில்லை."
+    },
+    "fields": {
+      "fullName": "முழுப் பெயர்",
+      "dob": "பிறந்த தேதி",
+      "phone": "தொலைபேசி எண்",
+      "gender": "பாலினம் (விருப்பம்)",
+      "state": "மாநிலம் / மாகாணம்",
+      "city": "நகரம் / ஊர்",
+      "educationLevel": "உயர்ந்த கல்வி",
+      "institution": "பள்ளி / கல்லூரி / மையம்",
+      "fieldOfStudy": "துறை / தொழில்",
+      "experienceBand": "அனுபவ நிலை",
+      "bio": "சுருக்கமான தொழில் அறிமுகம்",
+      "workTypes": "விரும்பும் பணி வகைகள்"
+    },
+    "steps": {
+      "skills": "திறன்கள்",
+      "review": "மதிப்பாய்வு"
     }
   },
   "aiAgent": {
@@ -2634,7 +2681,8 @@ export const ta = {
     "submitApplicationBtn": "சரிபார்ப்பிற்குச் சமர்ப்பி",
     "resubmitApplicationBtn": "சரிபார்ப்பிற்கு மீண்டும் சமர்ப்பி",
     "awaitingReviewHint": "விண்ணப்பம் சமர்ப்பிக்கப்பட்டு நிர்வாகி மதிப்பாய்விற்காகக் காத்திருக்கிறது.",
-    "allThreeReviewedHint": "மூன்று சரிபார்ப்புப் பிரிவுகளும் ஒன்றாக மதிப்பாய்வு செய்யப்படும்."
+    "allThreeReviewedHint": "மூன்று சரிபார்ப்புப் பிரிவுகளும் ஒன்றாக மதிப்பாய்வு செய்யப்படும்.",
+    "recruiterVerifStatus": "ஆட்சேர்ப்பாளர் சரிபார்ப்பு நிலை:"
   },
   "dashboardExtra": {
     "workerDesc": "விண்ணப்பங்கள், சேமித்த வேலைகள் மற்றும் பொருந்தும் வாய்ப்புகளைக் கண்காணிக்கவும்.",
@@ -2909,7 +2957,8 @@ export const ta = {
     "portfolioLink": "தனிப்பட்ட / போர்ட்ஃபோலியோ இணைப்பு (விருப்பம்)",
     "contactNameLabel": "ஆட்சேர்ப்பாளர் / தொடர்புப் பெயர்",
     "contactPhoneLabel": "தொடர்புத் தொலைபேசி எண்",
-    "cityLocationLabel": "நகரம் / இடம்"
+    "cityLocationLabel": "நகரம் / இடம்",
+    "currencyLabel": "நாணயம்"
   },
   "jobsUi": {
     "targetLanguage": "இலக்கு மொழி",
@@ -3071,7 +3120,8 @@ export const ta = {
       "p1": "நிறுவனச் சரிபார்ப்பு விதிகளை விளக்கவும்",
       "p2": "என் அறிவிப்புகளைச் சரிபார்",
       "p3": "வேலை மதிப்பாய்வு எவ்வாறு செயல்படுகிறது?"
-    }
+    },
+    "speakingViaAi": "Gemini AI குரலில் பேசுகிறது..."
   },
   "attrUi": {
     "adminSectionViewsAria": "நிர்வாகப் பிரிவு காட்சிகள்",
@@ -3097,7 +3147,8 @@ export const ta = {
     "cityExamplePlaceholder": "எ.கா., ஹைதராபாத்",
     "stateExamplePlaceholder": "எ.கா., தெலங்கானா",
     "postalExamplePlaceholder": "எ.கா., 500081",
-    "selectedItemsAria": "தேர்ந்தெடுக்கப்பட்ட உருப்படிகள்"
+    "selectedItemsAria": "தேர்ந்தெடுக்கப்பட்ட உருப்படிகள்",
+    "noAnalyticsDesc": "தள புள்ளிவிவரங்களைப் பார்க்க புதுப்பிக்கவும் அல்லது பெரிய தேதி வரம்பைத் தேர்வு செய்யவும்."
   },
   "marketplace": {
     "searchTitlePlaceholder": "பதவி, திறன் அல்லது பங்கு",
@@ -3224,7 +3275,8 @@ export const ta = {
       "temporary": "தற்காலிகம்",
       "dailyWage": "தினக்கூலி",
       "urgent": "அவசர நியமனம்"
-    }
+    },
+    "cityExamplePlaceholder": "எ.கா., ஹைதராபாத்"
   },
   "exploreJobs": {
     "heading": "வேலைகளை ஆராயுங்கள்",
@@ -3259,5 +3311,29 @@ export const ta = {
       "freelance": "திட்ட அடிப்படையிலான பணி",
       "contract": "நிர்ணயிக்கப்பட்ட கால பணி"
     }
+  },
+  "navGroups": {
+    "work": "பணி",
+    "inbox": "இன்பாக்ஸ்",
+    "profileTools": "சுயவிவரம் & கருவிகள்",
+    "hiring": "ஆட்சேர்ப்பு",
+    "companyTools": "நிறுவனம் & கருவிகள்",
+    "administration": "நிர்வாகம்",
+    "safetyModeration": "பாதுகாப்பு & கண்காணிப்பு",
+    "operations": "செயல்பாடுகள்"
+  },
+  "recruiterJobs": {
+    "emptyTitle": "இன்னும் வேலை அறிவிப்புகள் இல்லை",
+    "emptyDesc": "திறமையான பணியாளர்களிடமிருந்து விண்ணப்பங்களைப் பெற உங்கள் முதல் வேலை அறிவிப்பை உருவாக்குங்கள்.",
+    "emptyStatusTitle": "{status} வேலைகள் இல்லை",
+    "emptyStatusDesc": "மேலே உள்ள நிலை தாவல்களை மாற்றவும் அல்லது புதிய வேலை அறிவிப்பை உருவாக்கவும்.",
+    "vacanciesFilled": "காலியிடங்கள்: {filled}/{total} நிரப்பப்பட்டன",
+    "applicationSingular": "விண்ணப்பம்",
+    "applicationPlural": "விண்ணப்பங்கள்",
+    "moreActions": "மேலும்",
+    "markFilled": "நிரப்பப்பட்டதாக குறி",
+    "verifyToPublish": "வெளியிட சரிபார்ப்பை முடிக்கவும்",
+    "editJobTitle": "வேலையைத் திருத்து",
+    "jobTranslationsTitle": "வேலை மொழிபெயர்ப்புகள்"
   }
 };

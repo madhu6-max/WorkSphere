@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
 import { cn } from '../../utils/cn';
 
 const FOCUSABLE_SELECTOR =
@@ -17,6 +18,7 @@ export function Modal({
   footer,
   maxWidth = 'max-w-lg',
 }) {
+  const { t } = useLanguage();
   const titleId = useId();
   const descId = useId();
   const dialogRef = useRef(null);
@@ -130,7 +132,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t('common.closeModal', 'Close modal')}
             className="rounded-lg p-1.5 text-[var(--ws-text-muted)] transition-colors hover:bg-[var(--ws-surface-subtle)] hover:text-[var(--ws-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ws-focus-ring)] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />

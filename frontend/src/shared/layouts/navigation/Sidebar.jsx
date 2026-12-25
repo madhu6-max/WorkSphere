@@ -149,7 +149,7 @@ export function SidebarContent({ onNavigate }) {
                 onClick={() => toggleGroup(group.id)}
                 className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--ws-text-muted)] hover:bg-[var(--ws-surface-subtle)] hover:text-[var(--ws-text)] cursor-pointer"
               >
-                <span>{group.label}</span>
+                <span>{group.i18nKey ? t(group.i18nKey, group.label) : group.label}</span>
                 <ChevronDown
                   className={cn(
                     'h-3.5 w-3.5 transition-transform duration-150',
