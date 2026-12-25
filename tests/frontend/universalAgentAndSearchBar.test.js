@@ -6,15 +6,20 @@ import { createServer } from 'vite';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 
-test('Part 1: Topbar hides global search bar strictly on Job Seeker Dashboard while preserving dashboard search', () => {
+test('Part 1: Topbar removes duplicate global search bar while preserving dashboard search and utility controls', () => {
   const topbarSrc = fs.readFileSync(path.join(ROOT, 'frontend/src/shared/layouts/navigation/Topbar.jsx'), 'utf8');
   const dashboardSrc = fs.readFileSync(path.join(ROOT, 'frontend/src/features/job-seeker/pages/DashboardPage.jsx'), 'utf8');
 
-  assert.match(topbarSrc, /useLocation/);
-  assert.match(topbarSrc, /hideGlobalSearch/);
-  assert.match(topbarSrc, /location\.pathname === '\/dashboard'/);
-  assert.match(topbarSrc, /\{!hideGlobalSearch \?/);
-  assert.match(topbarSrc, /<SearchBar/);
+  // Topbar must not render a duplicate global job search bar or microphone control
+  assert.equal(topbarSrc.includes('<SearchBar'), false);
+  assert.equal(topbarSrc.includes('hideGlobalSearch'), false);
+  assert.equal(topbarSrc.includes('enableVoiceSearch'), false);
+
+  // Topbar preserves core utility controls
+  assert.match(topbarSrc, /<ThemeToggle/);
+  assert.match(topbarSrc, /<AccessibilityQuickMenu/);
+  assert.match(topbarSrc, /<LanguageSelector/);
+  assert.match(topbarSrc, /to="\/notifications"/);
 
   // Dashboard retains its own search bar, microphone, search button, and quick filters
   assert.match(dashboardSrc, /<SearchBar/);

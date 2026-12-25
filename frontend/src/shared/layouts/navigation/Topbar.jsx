@@ -12,7 +12,7 @@ import {
   User,
   UserCheck,
 } from 'lucide-react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../features/auth/hooks/useAuth';
 import { useDisclosure } from '../../hooks/useDisclosure';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -26,7 +26,6 @@ import { cn } from '../../utils/cn';
 import { Badge } from '../../components/common/Badge';
 import { AccessibilityQuickMenu } from '../../components/accessibility/AccessibilityControls';
 import { LanguageSelector } from '../../components/common/LanguageSelector';
-import { SearchBar } from '../../components/common/SearchBar';
 import { ThemeToggle } from '../../components/common/ThemeToggle';
 
 /**
@@ -34,14 +33,10 @@ import { ThemeToggle } from '../../components/common/ThemeToggle';
  * featuring inline Worker/Recruiter switching and interface language selector.
  */
 export function Topbar({ onOpenMobileNav }) {
-  const location = useLocation();
   const navigate = useNavigate();
-  const hideGlobalSearch =
-    location.pathname === '/dashboard' || location.pathname === '/dashboard/';
   const { user, profile, roles, hasWorkerRole, hasRecruiterRole, isAdmin, signOut } = useAuth();
   const { activeRole, setActiveRole, isAdminMode } = useWorkspaceRole();
   const { t } = useLanguage();
-  const [searchValue, setSearchValue] = useState('');
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [notifRealtimeStatus, setNotifRealtimeStatus] = useState('INITIAL');
@@ -118,11 +113,6 @@ export function Topbar({ onOpenMobileNav }) {
     };
   }, [profileMenu]);
 
-  const handleSearchSubmit = (value) => {
-    const trimmed = value.trim();
-    navigate(trimmed ? `/jobs?q=${encodeURIComponent(trimmed)}` : '/jobs');
-  };
-
   const handleRoleSwitch = (nextRole) => {
     setActiveRole(nextRole);
     navigate(nextRole === 'RECRUITER' ? '/recruiter/dashboard' : '/dashboard');
@@ -143,34 +133,16 @@ export function Topbar({ onOpenMobileNav }) {
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[var(--ws-border)] bg-[var(--ws-surface)] px-4 sm:px-6">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <button
-          type="button"
-          onClick={onOpenMobileNav}
-          aria-label={t('nav.openMenu', 'Open navigation menu')}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--ws-border)] text-[var(--ws-text-muted)] hover:bg-[var(--ws-surface-subtle)] hover:text-[var(--ws-text)] lg:hidden"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
+      <button
+        type="button"
+        onClick={onOpenMobileNav}
+        aria-label={t('nav.openMenu', 'Open navigation menu')}
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--ws-border)] text-[var(--ws-text-muted)] hover:bg-[var(--ws-surface-subtle)] hover:text-[var(--ws-text)] lg:hidden"
+      >
+        <Menu className="h-5 w-5" />
+      </button>
 
-        {!hideGlobalSearch ? (
-          <div className="hidden w-full max-w-md sm:block">
-            <SearchBar
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              onClear={() => setSearchValue('')}
-              onSubmit={handleSearchSubmit}
-              enableVoiceSearch
-              floatingVoiceFeedback
-              placeholder={t('dashboard.searchPlaceholder', 'Search jobs, skills, or categories...')}
-              ariaLabel={t('buttons.search', 'Search jobs')}
-              inputClassName="py-2"
-            />
-          </div>
-        ) : null}
-      </div>
-
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
         <ThemeToggle compact />
         <AccessibilityQuickMenu showSettingsLink />
         <LanguageSelector compact selectClassName="max-w-[104px] sm:max-w-none" />

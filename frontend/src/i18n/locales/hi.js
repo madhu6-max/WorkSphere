@@ -519,7 +519,7 @@ export const hi = {
     "advisoryNoticeBeforePublish": "सलाह सूचना मिली:",
     "confirmPublishAttestation": "प्रकाशित करके आप पुष्टि करते हैं कि उम्मीदवारों से कोई शुल्क नहीं लिया जाएगा और सभी विवरण सत्य हैं।",
     "pageTitle": "नौकरियां खोजें",
-    "pageSubtitle": "स्मार्ट मैचिंग, सहेजी गई खोजों और तुलना के साथ प्रकाशित नौकरियां खोजें।",
+    "pageSubtitle": "WORKSPHERE स्मार्ट मैचिंग, हाल की खोजों और साथ-साथ तुलना के साथ प्रकाशित नौकरियां खोजें।",
     "searchPlaceholder": "नौकरी का शीर्षक, कौशल या कीवर्ड से खोजें...",
     "locationPlaceholder": "शहर, क्षेत्र या देश...",
     "filtersTitle": "फ़िल्टर",
@@ -3387,5 +3387,15 @@ export const hi = {
     "city": "शहर",
     "stateRegion": "राज्य / क्षेत्र",
     "postalCode": "पिन / डाक कोड"
+  },
+  "searchHistory": {
+    "title": "हाल की खोजें",
+    "clearAll": "सभी साफ़ करें",
+    "clearAllAria": "सभी हाल की खोजें साफ़ करें",
+    "empty": "आपकी सबमिट की गई खोजें यहाँ स्वतः दिखाई देंगी।",
+    "noMatches": "आपके टाइप किए गए शब्दों से कोई हाल की खोज मेल नहीं खाती।",
+    "anyKeyword": "सभी नौकरियां",
+    "removeAria": "हाल की खोजों से {query} हटाएं",
+    "removeTitle": "खोज हटाएं"
   }
 };

@@ -1,19 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
-  BookmarkCheck,
   Briefcase,
   ChevronLeft,
   ChevronRight,
   Clock,
-  Edit3,
   GitCompare,
   Info,
   MapPin,
-  Play,
   SlidersHorizontal,
   Sparkles,
-  Trash2,
   Users,
   X,
   Zap,
@@ -26,7 +22,6 @@ import { Card } from '../../../shared/components/common/Card';
 import { EmptyState } from '../../../shared/components/common/EmptyState';
 import { Input } from '../../../shared/components/common/Input';
 import { LoadingState } from '../../../shared/components/common/LoadingState';
-import { Modal } from '../../../shared/components/common/Modal';
 import { PageHeader } from '../../../shared/components/common/PageHeader';
 import { SearchableSelect } from '../../../shared/components/common/SearchableSelect';
 import { Select } from '../../../shared/components/common/Select';
@@ -35,7 +30,6 @@ import { JobSearchForm } from '../components/JobSearchForm';
 import { JobCard } from '../components/JobCard';
 import { JobLocationMapPreview } from '../components/JobLocationMapPreview';
 import { useAuth } from '../../auth/hooks/useAuth';
-import { useDisclosure } from '../../../shared/hooks/useDisclosure';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import {
   MAX_COMPARISON_JOBS,
@@ -56,12 +50,6 @@ import {
 } from '../services/jobService';
 import { fetchWorkerMatchingContext } from '../services/matchingService';
 import {
-  createSavedSearch,
-  deleteSavedSearch,
-  fetchSavedSearches,
-  renameSavedSearch,
-} from '../services/savedSearchService';
-import {
   buildCurrencyMap,
   formatDate,
   formatEnumLabel,
@@ -80,7 +68,7 @@ const PAGE_SIZE = 10;
 
 /**
  * Worker Job Discovery (/jobs) with full filters, matching score & filters,
- * saved searches (public.saved_searches), and job comparison (public.job_comparisons).
+ * automatic recent search history, and job comparison (public.job_comparisons).
  */
 export function JobsPage() {
   const { user } = useAuth();
@@ -110,16 +98,6 @@ export function JobsPage() {
   const [savingMap, setSavingMap] = useState({});
   const [comparingMap, setComparingMap] = useState({});
   const [actionError, setActionError] = useState('');
-
-  // Saved Searches state
-  const savedSearchesModal = useDisclosure(false);
-  const savePromptModal = useDisclosure(false);
-  const [savedSearches, setSavedSearches] = useState([]);
-  const [newSearchName, setNewSearchName] = useState('');
-  const [searchSaveError, setSearchSaveError] = useState('');
-  const [isSavingSearch, setIsSavingSearch] = useState(false);
-  const [renamingId, setRenamingId] = useState(null);
-  const [renameText, setRenameText] = useState('');
 
   const filters = useMemo(
     () => ({
@@ -156,7 +134,7 @@ export function JobsPage() {
     [searchParams]
   );
 
-  // Load catalogues, saved jobs, comparisons, matching context, and saved searches
+  // Load catalogues, saved jobs, comparisons, matching context, and urgent jobs
   useEffect(() => {
     let active = true;
 
@@ -165,10 +143,9 @@ export function JobsPage() {
       userId ? fetchSavedJobIds(userId) : Promise.resolve([]),
       userId ? fetchComparisonJobIds(userId) : Promise.resolve([]),
       userId ? fetchWorkerMatchingContext(userId) : Promise.resolve(null),
-      userId ? fetchSavedSearches(userId) : Promise.resolve([]),
       fetchUrgentOpenJobs({ excludeRecruiterId: userId || '', limit: 4 }),
     ])
-      .then(([catData, savedIds, compareIds, mContext, searches, urgentJobs]) => {
+      .then(([catData, savedIds, compareIds, mContext, urgentJobs]) => {
         if (!active) return;
         setCatalogues({
           categories: catData.categories,
@@ -178,7 +155,6 @@ export function JobsPage() {
         setSavedJobIds(savedIds);
         setComparisonJobIds(compareIds);
         setMatchContext(mContext);
-        setSavedSearches(searches);
         setUrgentOpenJobs(urgentJobs);
       })
       .catch(() => {
@@ -424,60 +400,6 @@ export function JobsPage() {
     }
   };
 
-  const handleSaveCurrentSearch = async (event) => {
-    event.preventDefault();
-    setSearchSaveError('');
-    setIsSavingSearch(true);
-    try {
-      const queryObj = Object.fromEntries(searchParams.entries());
-      const created = await createSavedSearch({
-        searchName: newSearchName,
-        queryFilters: queryObj,
-      });
-      setSavedSearches((prev) => [created, ...prev]);
-      setNewSearchName('');
-      savePromptModal.close();
-    } catch (err) {
-      setSearchSaveError(err?.message || 'Unable to save search.');
-    } finally {
-      setIsSavingSearch(false);
-    }
-  };
-
-  const handleApplySavedSearch = (saved) => {
-    const next = new URLSearchParams();
-    Object.entries(saved.query_filters || {}).forEach(([k, v]) => {
-      if (v !== null && v !== undefined && v !== '') {
-        next.set(k, String(v));
-      }
-    });
-    setSearchParams(next);
-    savedSearchesModal.close();
-  };
-
-  const handleRenameSavedSearch = async (searchId) => {
-    if (!renameText.trim()) return;
-    try {
-      const updated = await renameSavedSearch(searchId, renameText);
-      setSavedSearches((prev) =>
-        prev.map((s) => (s.id === searchId ? updated : s))
-      );
-      setRenamingId(null);
-      setRenameText('');
-    } catch (err) {
-      setActionError(err?.message || 'Unable to rename saved search.');
-    }
-  };
-
-  const handleDeleteSavedSearch = async (searchId) => {
-    try {
-      await deleteSavedSearch(searchId);
-      setSavedSearches((prev) => prev.filter((s) => s.id !== searchId));
-    } catch (err) {
-      setActionError(err?.message || 'Unable to delete saved search.');
-    }
-  };
-
   const totalPages = Math.max(1, Math.ceil(jobsState.totalCount / PAGE_SIZE));
   const savedSet = useMemo(() => new Set(savedJobIds), [savedJobIds]);
   const compareSet = useMemo(() => new Set(comparisonJobIds), [comparisonJobIds]);
@@ -518,28 +440,10 @@ export function JobsPage() {
         title={t('jobs.pageTitle', 'Find Jobs')}
         description={t(
           'jobs.pageSubtitle',
-          'Search published jobs with WORKSPHERE smart matching, saved searches, and side-by-side comparison.'
+          'Search published jobs with WORKSPHERE smart matching, recent searches, and side-by-side comparison.'
         )}
         actions={
           <>
-            <Button
-              variant="outline"
-              size="sm"
-              leftIcon={BookmarkCheck}
-              onClick={savedSearchesModal.open}
-            >
-              {t('jobs.savedSearchesBtn', 'Saved Searches')} ({savedSearches.length})
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                setSearchSaveError('');
-                savePromptModal.open();
-              }}
-            >
-              {t('jobs.saveSearchBtn', 'Save Search')}
-            </Button>
             <Button
               variant="outline"
               size="sm"
@@ -568,11 +472,6 @@ export function JobsPage() {
               {t('jobs.filtersTitle', 'Filters')}
               {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
             </Button>
-            <Link to="/jobs/nearby">
-              <Button variant="outline" size="sm" leftIcon={MapPin}>
-                {t('nearby.title', 'Nearby Jobs')}
-              </Button>
-            </Link>
           </>
         }
       />
@@ -628,6 +527,8 @@ export function JobsPage() {
         key={`${filters.q}-${filters.location}`}
         initialQuery={filters.q}
         initialLocation={filters.location}
+        userId={userId}
+        enableRecentSearches
         onSearch={({ q, location }) => updateParams({ q, location })}
       />
 
@@ -1263,132 +1164,6 @@ export function JobsPage() {
           ) : null}
         </div>
       )}
-
-      {/* Save Current Search Modal */}
-      <Modal
-        isOpen={savePromptModal.isOpen}
-        onClose={savePromptModal.close}
-        title={t('jobs.saveSearchBtn', 'Save Search')}
-        maxWidth="max-w-md"
-      >
-        <form onSubmit={handleSaveCurrentSearch} className="space-y-4">
-          {searchSaveError ? (
-            <div role="alert" className="flex items-start gap-2 rounded border border-red-200 bg-red-50 p-2.5 text-xs text-red-800">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
-              <p>{searchSaveError}</p>
-            </div>
-          ) : null}
-
-          <Input
-            name="newSearchName"
-            label={t('jobs.saveSearchBtn', 'Search name')}
-            placeholder={t('residualUi.saveSearchNamePlaceholder', 'e.g. Local Electrician Full-Time, Remote Dev')}
-            value={newSearchName}
-            onChange={(e) => setNewSearchName(e.target.value)}
-            required
-          />
-
-          <div className="flex justify-end gap-2">
-            <Button variant="outline" size="sm" onClick={savePromptModal.close}>
-              {t('buttons.cancel', 'Cancel')}
-            </Button>
-            <Button type="submit" variant="primary" size="sm" disabled={isSavingSearch}>
-              {isSavingSearch ? t('buttons.saving', 'Saving...') : t('jobs.saveSearchBtn', 'Save Search')}
-            </Button>
-          </div>
-        </form>
-      </Modal>
-
-      {/* Saved Searches List Modal */}
-      <Modal
-        isOpen={savedSearchesModal.isOpen}
-        onClose={savedSearchesModal.close}
-        title={t('jobs.savedSearchesBtn', 'Saved Searches')}
-        maxWidth="max-w-lg"
-      >
-        {savedSearches.length === 0 ? (
-          <EmptyState
-            icon={BookmarkCheck}
-            title={t('jobsUi.noSavedSearchesTitle', 'No saved searches yet')}
-            description={t('jobsUi.noSavedSearchesDesc', 'Apply filters on the Job Search page and click Save Search to create one.')}
-          />
-        ) : (
-          <ul className="max-h-80 divide-y divide-slate-200 overflow-y-auto rounded-lg border border-slate-200">
-            {savedSearches.map((saved) => (
-              <li key={saved.id} className="space-y-2 p-3 text-xs">
-                {renamingId === saved.id ? (
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={renameText}
-                      onChange={(e) => setRenameText(e.target.value)}
-                      className="flex-1 rounded border border-slate-300 px-2.5 py-1.5 text-xs"
-                      aria-label={t('jobsUi.renameSavedSearchAria', 'Rename saved search')}
-                    />
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      onClick={() => handleRenameSavedSearch(saved.id)}
-                    >
-                      Save
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setRenamingId(null)}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold text-slate-900">
-                        {saved.search_name}
-                      </p>
-                      <p className="mt-0.5 truncate text-[11px] text-slate-500">
-                        {Object.entries(saved.query_filters || {})
-                          .map(([k, v]) => `${k}: ${v}`)
-                          .join(' · ') || 'All published jobs'}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        leftIcon={Play}
-                        onClick={() => handleApplySavedSearch(saved)}
-                      >
-                        Apply
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={`Rename ${saved.search_name}`}
-                        onClick={() => {
-                          setRenamingId(saved.id);
-                          setRenameText(saved.search_name);
-                        }}
-                      >
-                        <Edit3 className="h-3.5 w-3.5" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={`Delete ${saved.search_name}`}
-                        className="text-red-600 hover:bg-red-50"
-                        onClick={() => handleDeleteSavedSearch(saved.id)}
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
-                    </div>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </Modal>
     </div>
   );
 }

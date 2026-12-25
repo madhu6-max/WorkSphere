@@ -519,7 +519,7 @@ export const en = {
     "advisoryNoticeBeforePublish": "Advisory notice detected:",
     "confirmPublishAttestation": "By publishing, you confirm that candidates will never be charged fees, pay and working hours are accurate, and all organization details are genuine.",
     "pageTitle": "Find Jobs",
-    "pageSubtitle": "Search published jobs with WORKSPHERE smart matching, saved searches, and side-by-side comparison.",
+    "pageSubtitle": "Search published jobs with WORKSPHERE smart matching, recent searches, and side-by-side comparison.",
     "searchPlaceholder": "Search by job title, skills, or keywords...",
     "locationPlaceholder": "City, region, or country...",
     "filtersTitle": "Filters",
@@ -3387,5 +3387,15 @@ export const en = {
     "city": "City",
     "stateRegion": "State / Region",
     "postalCode": "Postal Code"
+  },
+  "searchHistory": {
+    "title": "Recent Searches",
+    "clearAll": "Clear all",
+    "clearAllAria": "Clear all recent searches",
+    "empty": "Your submitted searches will appear here automatically.",
+    "noMatches": "No recent searches match your typing.",
+    "anyKeyword": "All jobs",
+    "removeAria": "Remove {query} from recent searches",
+    "removeTitle": "Remove search"
   }
 };
