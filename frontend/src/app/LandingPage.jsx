@@ -253,7 +253,11 @@ export function LandingPage() {
                 <img
                   src="/images/hero-workforce.jpg"
                   alt={t('landing.heroTitle', 'Diverse WORKSPHERE workforce professionals')}
+                  width={1200}
+                  height={750}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[16/10] w-full object-cover"
                 />
                 <div className="grid grid-cols-2 divide-x divide-[var(--ws-border)] border-t border-[var(--ws-border)] bg-[var(--ws-surface)] text-xs">
@@ -411,8 +415,11 @@ export function LandingPage() {
                   <img
                     src={feat.img}
                     alt={t(`marketplace.roles.${feat.key}`, feat.key)}
+                    width={800}
+                    height={500}
+                    loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-[220ms] ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="flex items-center justify-between px-3.5 py-2.5">
@@ -544,8 +551,11 @@ export function LandingPage() {
                       <img
                         src={city.image}
                         alt={city.name}
+                        width={800}
+                        height={500}
+                        loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-[220ms] ease-out group-hover:scale-[1.03]"
                       />
                     </div>
                   ) : null}
@@ -677,6 +687,9 @@ export function LandingPage() {
             <img
               src="/images/recruiter-hiring.jpg"
               alt={t('marketplace.recruiterHireTitle', 'Recruiter interviewing candidate')}
+              width={800}
+              height={500}
+              loading="lazy"
               decoding="async"
               className="aspect-[16/10] w-full rounded-xl border border-[var(--ws-border)] object-cover"
             />

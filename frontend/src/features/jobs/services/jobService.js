@@ -1,5 +1,6 @@
 import { mapStructuredAddressToJobColumns } from '../../../shared/utils/locationUtils';
 import { evaluateRecruiterVerificationSummary } from '../../verification/utils/recruiterVerification';
+import { loadAllCatalogues } from '../../../i18n/catalogueLoader';
 import {
   findCanonicalCategoryNamesForQuery,
   findCanonicalSkillNamesForQuery,
@@ -208,6 +209,9 @@ export async function searchPublishedJobs({
   let skillMatchedJobIds = [];
   let categoryMatchedIds = [];
   if (safeQ) {
+    if (/[^\x00-\x7F]/.test(safeQ)) {
+      await loadAllCatalogues();
+    }
     const canonicalSkillNames = findCanonicalSkillNamesForQuery(safeQ).slice(0, 40);
     const skillQueries = [
       supabase.from('skills').select('id').ilike('name', `%${safeQ}%`).limit(40),

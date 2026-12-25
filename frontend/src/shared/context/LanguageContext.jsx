@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '../../features/auth/hooks/useAuth';
-import { translate } from '../../i18n/translations';
+import { loadLocale, translate } from '../../i18n/localeLoader';
+import { loadCatalogue } from '../../i18n/catalogueLoader';
 import {
   CORE_LANGUAGES_FALLBACK,
   DEFAULT_LANGUAGE_TAG,
@@ -34,6 +35,7 @@ export function LanguageProvider({ children }) {
   const [languages, setLanguages] = useState(CORE_LANGUAGES_FALLBACK);
   const [loadedUserId, setLoadedUserId] = useState(null);
   const [isSavingLanguage, setIsSavingLanguage] = useState(false);
+  const [localeTick, setLocaleTick] = useState(0);
   const syncedPreAuthUserRef = useRef(null);
 
   const rawProfileLang = profile?.preferred_language || '';
@@ -69,6 +71,18 @@ export function LanguageProvider({ children }) {
     }
     storeLanguage(language);
   }, [language, direction]);
+
+  // Lazy-load non-English UI dictionary & reference catalogue on demand and cache permanently
+  useEffect(() => {
+    if (!language || language === 'en') return undefined;
+    let active = true;
+    Promise.all([loadLocale(language), loadCatalogue(language)]).then(() => {
+      if (active) setLocaleTick((v) => v + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, [language]);
 
   // If visitor picked a language before signing in, persist it to their DB profile on login
   useEffect(() => {
@@ -125,6 +139,10 @@ export function LanguageProvider({ children }) {
 
       setIsSavingLanguage(true);
       try {
+        if (normalized !== 'en') {
+          await Promise.all([loadLocale(normalized), loadCatalogue(normalized)]);
+          setLocaleTick((v) => v + 1);
+        }
         await savePreferredLanguage(userId, normalized);
         if (userId) {
           await refreshAccountData();
@@ -140,7 +158,7 @@ export function LanguageProvider({ children }) {
   const t = useCallback(
     (keyPath, fallback = '', params = null) =>
       translate(language, keyPath, fallback, params),
-    [language]
+    [language, localeTick]
   );
 
   const activeLanguages = useMemo(

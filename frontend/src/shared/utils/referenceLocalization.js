@@ -1,7 +1,8 @@
 import {
-  CATALOGUE_TRANSLATIONS,
   getCatalogueDictionary,
-} from '../../i18n/catalogues/index.js';
+  getEnglishCatalogue,
+  getLoadedCatalogues,
+} from '../../i18n/catalogueLoader.js';
 import {
   INTEREST_KEY_BY_UNIQUE_RECORD,
   JOB_CATEGORY_KEY_BY_UNIQUE_RECORD,
@@ -54,7 +55,7 @@ export function localizeJobCategory(categoryRow, language) {
   const rawDesc = typeof categoryRow === 'object' ? categoryRow.description || '' : '';
   const key = resolveJobCategoryKey(categoryRow);
   const dict = getCatalogueDictionary(getActiveLanguageTag(language));
-  const enDict = CATALOGUE_TRANSLATIONS.en;
+  const enDict = getEnglishCatalogue();
 
   const localizedEntry = key ? dict.jobCategories?.[key] || enDict.jobCategories?.[key] : null;
 
@@ -88,7 +89,7 @@ export function localizeSkill(skillRow, language) {
   const key = resolveSkillKey(skillRow);
   const groupKey = resolveSkillGroupKey(rawGroup);
   const dict = getCatalogueDictionary(getActiveLanguageTag(language));
-  const enDict = CATALOGUE_TRANSLATIONS.en;
+  const enDict = getEnglishCatalogue();
 
   const localizedName =
     (key && (dict.skills?.[key] || enDict.skills?.[key])) || rawName;
@@ -127,7 +128,7 @@ export function localizeInterest(interestRow, language) {
   const key = resolveInterestKey(interestRow);
   const groupKey = resolveInterestGroupKey(rawGroup);
   const dict = getCatalogueDictionary(getActiveLanguageTag(language));
-  const enDict = CATALOGUE_TRANSLATIONS.en;
+  const enDict = getEnglishCatalogue();
 
   const localizedName =
     (key && (dict.interests?.[key] || enDict.interests?.[key])) || rawName;
@@ -337,7 +338,7 @@ export function findCanonicalSkillNamesForQuery(query) {
   if (!q) return [];
 
   const canonicalNames = new Set();
-  for (const dict of Object.values(CATALOGUE_TRANSLATIONS)) {
+  for (const dict of Object.values(getLoadedCatalogues())) {
     const skillsMap = dict?.skills || {};
     for (const [slug, label] of Object.entries(skillsMap)) {
       if (typeof label === 'string' && label.toLowerCase().includes(q)) {
@@ -358,7 +359,7 @@ export function findCanonicalCategoryNamesForQuery(query) {
   if (!q) return [];
 
   const canonicalNames = new Set();
-  for (const dict of Object.values(CATALOGUE_TRANSLATIONS)) {
+  for (const dict of Object.values(getLoadedCatalogues())) {
     const catMap = dict?.jobCategories || {};
     for (const [slug, entry] of Object.entries(catMap)) {
       const nameStr = typeof entry === 'string' ? entry : entry?.name || '';
@@ -380,7 +381,7 @@ export function findCanonicalInterestNamesForQuery(query) {
   if (!q) return [];
 
   const canonicalNames = new Set();
-  for (const dict of Object.values(CATALOGUE_TRANSLATIONS)) {
+  for (const dict of Object.values(getLoadedCatalogues())) {
     const intMap = dict?.interests || {};
     for (const [slug, label] of Object.entries(intMap)) {
       if (typeof label === 'string' && label.toLowerCase().includes(q)) {

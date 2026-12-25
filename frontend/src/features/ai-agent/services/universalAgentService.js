@@ -1,5 +1,5 @@
 import { authenticatedApiFetch } from '../../../config/api';
-import { translate } from '../../../i18n/translations';
+import { loadLocale, translate } from '../../../i18n/localeLoader';
 import { isPrototypeId } from '../../profile-settings/services/prototypeStore';
 import { fetchWorkerApplications } from '../../applications/services/applicationService';
 import { fetchNotifications } from '../../notifications/services/notificationService';
@@ -172,6 +172,9 @@ export async function runUniversalAgentTurn({
 }) {
   const cleanPrompt = String(prompt || '').trim();
   const responseLang = responseLanguageOverride || detectRequestedResponseLanguage(cleanPrompt, uiLanguage);
+  if (responseLang !== 'en') {
+    await loadLocale(responseLang);
+  }
   const lower = cleanPrompt.toLowerCase();
 
   // Tool 1: Nearby jobs (never reads GPS silently — navigates with user confirmation button)

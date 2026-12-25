@@ -2,7 +2,7 @@ import { Component } from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
 import { Button } from './Button';
 import { LanguageContext } from '../../context/languageContextInstance';
-import { translate } from '../../../i18n/translations';
+import { translate } from '../../../i18n/localeLoader';
 
 /**
  * Top-level and route-level React Error Boundary.

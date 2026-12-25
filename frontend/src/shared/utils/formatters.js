@@ -1,4 +1,4 @@
-import { translate } from '../../i18n/translations.js';
+import { translate } from '../../i18n/localeLoader.js';
 import {
   SUPPORTED_CURRENCIES,
   formatCurrency,

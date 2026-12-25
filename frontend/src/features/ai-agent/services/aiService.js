@@ -1,4 +1,4 @@
-import { translate } from '../../../i18n/translations';
+import { translate } from '../../../i18n/localeLoader';
 import {
   formatDate,
   formatEnumLabel,
