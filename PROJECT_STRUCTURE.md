@@ -1,102 +1,134 @@
 # WORKSPHERE Project Structure & Architecture
 
-This document records the completed architectural reorganization of **WORKSPHERE** into a clean, modular, feature-based structure without altering application functionality, UI, API contracts, localization, authentication, or Supabase migrations.
+This document describes the **current** modular, feature-based structure of **WORKSPHERE** across the React frontend, Express backend, Supabase database, tests, scripts, and documentation.
 
-> **Recoverable Pre-Reorganization Backup:**
-> `C:\Users\MADHU V K\Documents\WorkSphere_Updated\.backup_before_reorg_20261224`
-> (Excludes `node_modules`, `dist`, `.env`, and `.env.local` so secrets were never copied.)
+> **Exclusions:** `node_modules/`, `frontend/dist/`, `.git/`, caches, test output folders, and private `.env` / `backend/.env` files are intentionally excluded from the directory tree below.
 
 ---
 
-## 1. Previous Folder Structure (Before Reorganization)
+## 1. Current Folder Structure
 
 ```text
 WorkSphere/
-├── index.html
-├── vite.config.js
-├── public/                 # Static assets & push service worker
-├── src/
-│   ├── main.jsx, App.jsx, App.css, index.css
-│   ├── assets/
-│   ├── components/         # Flat component folders (admin, ai, analytics, applications, common, jobs, layout, navigation, trust, help, forms, cards, accessibility)
-│   ├── context/            # Mixed auth + global contexts
-│   ├── data/               # helpContent.js
-│   ├── features/           # Empty (.gitkeep only)
-│   ├── hooks/              # Mixed auth + shared hooks
-│   ├── i18n/               # translations.js, locales/{en,hi,kn,ml,ta,te}.js, catalogues/*
-│   ├── layouts/
-│   ├── pages/              # Flat page folders
-│   ├── routes/
-│   ├── services/           # Flat service layer (26 files including config/api.js & config/supabase.js)
-│   ├── styles/             # tokens.css
-│   └── utils/              # Flat utils (17 files)
-├── server/
-│   ├── package.json, package-lock.json, .env.example
-│   ├── src/
-│   │   ├── server.js
-│   │   ├── config/
-│   │   ├── commands/
-│   │   ├── controllers/    # Flat controllers
-│   │   ├── middleware/
-│   │   ├── routes/         # Flat routes
-│   │   ├── services/       # Flat services
-│   │   └── utils/          # Flat utils/validators
-│   └── tests/              # Backend tests mixed inside server/
-├── supabase/               # Migrations, diagnostics, offline-tests, reconciliation, retired, tests
-├── tests/                  # Frontend tests + tests/browser/
-├── scripts/                # release-check.mjs
-└── docs/                   # Audit & integration reports
-```
-
----
-
-## 2. Updated Folder Structure (After Reorganization)
-
-```text
-WorkSphere/
+├── .env.example                        # Frontend env template (VITE_* placeholders only)
+├── .gitattributes
+├── .github/
+│   └── workflows/
+│       └── ci.yml                      # CI workflow configuration
+├── .gitignore
+├── .oxlintrc.json                      # Oxlint configuration
+├── .vscode/
+│   └── launch.json                     # Local debug launch config (localhost:5173)
+├── PROJECT_INSTRUCTIONS.md             # Engineering rules & platform principles
+├── PROJECT_STRUCTURE.md                # This architecture reference
+├── README.md                           # Main project overview, setup & test results
+├── START_LOCAL.cmd                     # Windows local startup helper
+├── package.json                        # Root scripts (concurrently dev, build, lint, test)
+├── package-lock.json
+├── render.yaml                         # Render deployment template (backend/)
+├── vercel.json                         # Vercel deployment template (frontend/dist)
+├── WORKSPHERE_PREMIUM_UI_REPORT.md     # Premium UI enhancement report
+│
 ├── frontend/
 │   ├── index.html
-│   ├── vite.config.js
-│   ├── public/                         # favicon.svg, worksphere-push-sw.js, images/
-│   ├── dist/                           # Production build output (generated)
+│   ├── vite.config.js                  # Loads root .env via envDir; outputs frontend/dist
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   ├── worksphere-push-sw.js       # Web Push service worker
+│   │   └── images/                     # Local hero, sector, city & Explore Jobs imagery
 │   └── src/
-│       ├── app/                        # Entry point (main.jsx), App.jsx, styles, LandingPage, NotFoundPage
-│       ├── config/                     # api.js, supabase.js
-│       ├── i18n/                       # Single 6-language translation system (en, hi, te, ta, kn, ml)
-│       ├── routes/                     # AppRoutes.jsx, ProtectedRoute.jsx, PublicOnlyRoute.jsx
+│       ├── app/
+│       │   ├── App.jsx, main.jsx, index.css
+│       │   ├── LandingPage.jsx, NotFoundPage.jsx
+│       │   └── styles/tokens.css       # Design tokens, Times New Roman + Inter + Noto stacks
+│       ├── config/
+│       │   ├── api.js                  # Express backend API base URL helper
+│       │   └── supabase.js             # Browser Supabase client
+│       ├── i18n/
+│       │   ├── translations.js         # Single 6-language translation entry
+│       │   ├── localeLoader.js         # Async on-demand locale loader + cache
+│       │   ├── catalogueLoader.js      # Async reference catalogue loader + cache
+│       │   ├── locales/                # en, hi, kn, ml, ta, te UI dictionaries
+│       │   └── catalogues/             # en, hi, kn, ml, ta, te + index + catalogueKeys
+│       ├── routes/
+│       │   ├── AppRoutes.jsx           # Code-split routes (React.lazy + Suspense)
+│       │   ├── ProtectedRoute.jsx      # Auth, onboarding & role route guard
+│       │   └── PublicOnlyRoute.jsx
 │       ├── features/
-│       │   ├── auth/                   # Authentication pages, AuthContext, useAuth, authService
-│       │   ├── onboarding/             # 5-step onboarding flow & onboardingService
-│       │   ├── job-seeker/             # Worker dashboard, saved jobs, analytics & utils
-│       │   ├── recruiter/              # Recruiter dashboard, profile & analytics
-│       │   ├── admin/                  # Admin console page, sections, analytics & adminService
-│       │   ├── jobs/                   # Listing, detail, create, manage, compare, matching & schedule utils
-│       │   ├── applications/           # Worker & recruiter applications, lifecycle, resumes
+│       │   ├── admin/                  # AdminPage, 12 admin sections/analytics, adminService
+│       │   ├── ai-agent/               # FloatingAiAgent, AiAgentContext, assistant panels, aiService, universalAgentService
+│       │   ├── applications/           # ApplicationsPage, RecruiterApplicationsPage, EmploymentLifecyclePanel, ApplicationStatusBadge, applicationService, resumeService
+│       │   ├── auth/                   # Login, Register, Forgot/Reset Password, AuthContext, useAuth, authService
+│       │   ├── help-support/           # HelpCenterPage, ContextualHelp, TutorialModal, helpContent, supportService
 │       │   ├── interviews/             # InterviewScheduleModal
-│       │   ├── messaging/              # MessagesPage & messagingService
-│       │   ├── notifications/          # NotificationsPage, services, push device & notificationUtils
-│       │   ├── ai-agent/               # FloatingAiAgent & assistants + aiService
-│       │   ├── recruitment-contact/    # RecruitmentContactAssistant, RecruiterContactInbox & service
-│       │   ├── nearby-jobs/            # NearbyJobsPanel
-│       │   ├── verification/           # Recruiter verification, trust/safety panels, modals & utils
-│       │   ├── profile-settings/       # ProfilePage, SettingsPage, RoleHubPage, profile/avatar/workspace/language/prototype services
-│       │   └── help-support/           # HelpCenterPage, ContextualHelp, TutorialModal, helpContent & supportService
+│       │   ├── job-seeker/             # DashboardPage, ExploreJobsSection, SavedJobsPage, AnalyticsPage, WorkerAnalyticsPanel, analytics/dashboard services & utils
+│       │   ├── jobs/
+│       │   │   ├── components/
+│       │   │   │   ├── JobCard.jsx, JobForm.jsx, JobSearchForm.jsx, ScheduleEditor.jsx
+│       │   │   │   ├── JobLocationMapPreview.jsx, JobTranslationPanel.jsx
+│       │   │   │   └── WorldwideJobMap.jsx             # Interactive world/state/city/locality/job map
+│       │   │   ├── pages/
+│       │   │   │   └── JobsPage.jsx, JobDetailPage.jsx, ComparePage.jsx, CreateJobPage.jsx, RecruiterJobsPage.jsx, SalaryDiscoveryPage.jsx
+│       │   │   ├── services/
+│       │   │   │   ├── jobService.js, matchingService.js, comparisonService.js
+│       │   │   │   ├── jobTranslationService.js, savedSearchService.js
+│       │   │   │   ├── recentSearchHistory.js          # Account-scoped localStorage history (max 20)
+│       │   │   │   ├── worldwideMapService.js          # get_worldwide_job_map RPC + TTL cache
+│       │   │   │   └── jobsRealtimeService.js          # Supabase Realtime + reconnect/focus revalidation
+│       │   │   └── utils/
+│       │   │       ├── countryCentroids.js             # ISO alpha-2 centroids for aggregate bubbles only
+│       │   │       └── jobMatching.js, jobSafetyCheck.js, marketplaceDiscovery.js, scheduleUtils.js
+│       │   ├── messaging/              # MessagesPage, messagingService
+│       │   ├── nearby-jobs/
+│       │   │   ├── components/
+│       │   │   │   ├── GeoapifyLocationMap.jsx         # Hybrid map + red pin + radius circle + clusters
+│       │   │   │   ├── LocationPicker.jsx              # Autocomplete + map picker for recruiters/nearby
+│       │   │   │   └── NearbyJobsPanel.jsx             # Legacy/reusable nearby panel wrapper
+│       │   │   ├── pages/
+│       │   │   │   └── NearbyJobsPage.jsx              # Dedicated /jobs/nearby workspace (up to 500 km)
+│       │   │   ├── services/
+│       │   │   │   └── geoapifyService.js              # Autocomplete, forward/reverse geocode, fallback tiles
+│       │   │   └── utils/
+│       │   │       └── clusterJobs.js                  # Pure pixel-proximity Leaflet marker clustering
+│       │   ├── notifications/          # NotificationsPage, notificationService, pushDeviceService, notificationUtils
+│       │   ├── onboarding/             # OnboardingPage (5 steps), onboardingService
+│       │   ├── profile-settings/       # ProfilePage, RoleHubPage, SettingsPage, avatar/language/profile/prototype/workspace services
+│       │   ├── recruiter/              # RecruiterDashboardPage, RecruiterProfilePage, RecruiterAnalyticsPanel
+│       │   ├── recruitment-contact/    # RecruitmentContactAssistant, RecruiterContactInbox, recruitmentContactService
+│       │   └── verification/           # RecruiterVerificationPage, trust/safety panels & modals, trustSafetyService, contextual/recruiter verification utils
 │       └── shared/
-│           ├── components/             # common/*, cards/*, accessibility/*, analytics/AnalyticsCharts.jsx
-│           ├── layouts/                # Layouts, PublicNavbar, PublicFooter, BrandLogo, navigation/*
-│           ├── context/                # Accessibility, Language, Role, Theme contexts
+│           ├── components/
+│           │   ├── accessibility/      # AccessibilityControls
+│           │   ├── analytics/          # AnalyticsCharts
+│           │   ├── cards/              # StatCard
+│           │   └── common/             # Button, Card, EmptyState, ErrorBoundary, Input, LanguageSelector, LoadingState, Modal, PageHeader, PasswordInput, SearchBar, SearchableSelect, SearchableMultiSelect, Select, ThemeToggle, VoiceSearchControls, AccordionSection, Badge
+│           ├── context/                # AccessibilityContext, LanguageContext, RoleContext, ThemeContext
 │           ├── hooks/                  # useAccessibility, useDisclosure, useLanguage, useSpeechRecognition, useTheme, useWorkspaceRole
-│           └── utils/                  # cn, currencyUtils, formatters, languageUtils, locationUtils, referenceLocalization, speechRecognition, storageValidation, themePreferences, accessibilityPreferences
+│           ├── layouts/                # AdaptiveHelpLayout, AuthLayout, BrandLogo, DashboardLayout, HubLayout, OnboardingLayout, PublicFooter, PublicLayout, PublicNavbar
+│           │   └── navigation/         # MobileNavDrawer, NavItem, Sidebar (collapsible), Topbar, navigationItems
+│           └── utils/
+│               ├── hybridMapProvider.js                # OpenFreeMap (MapLibre GL) + Geoapify fallback controller
+│               └── accessibilityPreferences, cn, currencyUtils, formatters, languageUtils, locationUtils, referenceLocalization, speechRecognition, storageValidation, themePreferences, voiceSupport
 │
 ├── backend/
-│   ├── package.json, package-lock.json, .env.example
-│   ├── node_modules/                   # Preserved from server/node_modules (no reinstall needed)
+│   ├── .env.example                    # Backend server-only env template
+│   ├── package.json                    # worksphere-backend (CommonJS, Express 5, Node 24)
+│   ├── package-lock.json
 │   └── src/
-│       ├── server.js                   # Express app entry & route registration
-│       ├── config/                     # env.js (loads root .env), supabase.js
-│       ├── middleware/                 # auth.js, rateLimit.js
-│       ├── commands/                   # deliverNotifications.js, deliverPushNotifications.js
-│       ├── shared/                     # validators.js, auditService.js, riskDuplicateService.js
+│       ├── server.js                   # Express app setup, security headers, CORS, rate limits, routes
+│       ├── config/
+│       │   ├── env.js                  # Loads backend/.env first, falls back to root .env
+│       │   └── supabase.js             # Server-side Supabase client factories
+│       ├── middleware/
+│       │   ├── auth.js                 # Bearer JWT verification
+│       │   └── rateLimit.js            # Bucketed in-memory rate limiters
+│       ├── commands/
+│       │   ├── deliverNotifications.js # Email outbox delivery CLI
+│       │   └── deliverPushNotifications.js # Web Push outbox delivery CLI
+│       ├── shared/
+│       │   ├── auditService.js
+│       │   ├── riskDuplicateService.js
+│       │   └── validators.js
 │       └── modules/
 │           ├── admin/                  # adminRoutes.js, adminController.js
 │           ├── ai/                     # aiRoutes.js, aiController.js, aiProviderService.js
@@ -104,174 +136,133 @@ WorkSphere/
 │           ├── notifications/          # notificationRoutes.js, controller, notification/email/push services
 │           ├── recruiter-jobs/         # recruiterJobsRoutes.js, recruiterJobsController.js
 │           ├── support/                # supportRoutes.js, supportController.js
-│           └── verification/           # trustRoutes.js, trustController.js, combinedVerification*, recruiterVerification*, verificationAiService, verificationRequirements
+│           └── verification/           # trustRoutes.js, trustController.js, combined/recruiter verification, verificationAiService, verificationRequirements
 │
-├── supabase/                           # UNCHANGED: 31 migrations (001–030), tests, diagnostics, reconciliation, offline-tests, retired
+├── supabase/
+│   ├── migrations/                     # 34 SQL files (001–033; two 011 seed files)
+│   │   ├── 001–030_*.sql               # Core schema, RLS, hiring, trust, notifications, nearby RPC
+│   │   ├── 031_nearby_jobs_500km_map.sql
+│   │   ├── 032_worldwide_job_map_aggregation.sql
+│   │   └── 033_jobs_realtime_publication.sql
+│   ├── diagnostics/                    # Read-only checks & rollback smoke SQL scripts
+│   ├── offline-tests/                  # PGlite real PostgreSQL/RLS test harness (47 checks)
+│   ├── reconciliation/                 # Stage reconciliation SQL scripts + live bundle builder
+│   ├── retired/                        # Superseded proposal (022_original_proposal.sql)
+│   └── tests/                          # SQL verification scripts (017–022)
+│
 ├── tests/
-│   ├── frontend/                       # 20 unit/integration test suites + setupOfflineEnv.js
-│   ├── backend/                        # 14 API/service test suites + helpers/ + CommonJS package.json
+│   ├── frontend/                       # 29 unit/integration test files + setupOfflineEnv.js
+│   ├── backend/                        # 16 API/service test files + helpers/ + package.json
 │   └── browser/                        # frontend_audit.py, pass13_features.py
+│
 ├── scripts/
-│   └── release-check.mjs               # Pre-release env format validator
-├── docs/                               # Reports & pass evidence
-├── .env                                # Preserved untouched at project root
-├── .env.example
-├── .oxlintrc.json
-├── package.json                        # Root workspace scripts
-├── package-lock.json
-├── render.yaml                         # Updated for backend/
-├── vercel.json                         # Updated for frontend/dist
-├── START_LOCAL.cmd                     # Updated for backend/ & root npm scripts
-├── PROJECT_INSTRUCTIONS.md
-├── PROJECT_STRUCTURE.md
-└── README.md
+│   └── release-check.mjs               # Pre-release frontend/backend env format validator
+│
+└── docs/
+    ├── INTEGRATION_REPORT.md, PASS7–PASS13 reports
+    ├── pass13-evidence/                # Feature logs & fixture previews
+    └── premium-ui-evidence/            # UI, i18n, sidebar, Nearby, Jobs & map screenshots
 ```
 
 ---
 
-## 3. Purpose of Each Module
+## 2. Module Responsibilities
 
 ### Frontend Feature Modules (`frontend/src/features/`)
-| Module | Purpose |
-|---|---|
-| `auth` | Sign-in, registration, password reset, `AuthContext`, `useAuth`, and `authService`. |
-| `onboarding` | 5-step profile setup (Personal Info, Location, Education & Background, Skills & Interests, Work Preferences) + review. |
-| `job-seeker` | Worker dashboard, saved jobs, worker analytics panel, and analytics calculation helpers. |
-| `recruiter` | Recruiter dashboard, recruiter profile, and recruiter analytics panel. |
-| `admin` | Protected admin console, overview, moderation, users, verifications, appeals, disputes, support, translations, audit logs, and platform analytics. |
-| `jobs` | Job discovery, detail view, creation/editing, recruiter job management, comparison, matching, schedules, and safety checks. |
-| `applications` | Job seeker and recruiter application queues, status badges, hiring/employment lifecycle, and private resume handling. |
-| `interviews` | Interview scheduling modal with timezone-aware timestamps. |
-| `messaging` | Direct conversations and message read receipts. |
-| `notifications` | In-app notification inbox, preferences, Realtime updates, and Web Push registration. |
-| `ai-agent` | Floating context-aware AI assistant + job drafting, search intent, and application readiness helpers. |
-| `recruitment-contact` | Guided automated recruiter contact assistant and recruiter contact inbox. |
-| `nearby-jobs` | Radius-based nearby job search panel (up to 100 km, manual or browser geolocation). |
-| `verification` | Combined recruiter verification, contextual evidence checklist, review requests, reporting, blocking, disputes, and reviews. |
-| `profile-settings` | User profile editor, workspace selection hub, settings, avatar uploads, language service, and local prototype adapter. |
+
+| Module | Key Files / Responsibility |
+| :--- | :--- |
+| `admin` | Protected `/admin` console covering platform overview, job moderation, users, verification decisions, appeals, disputes, support, translations, audit logs, and analytics. |
+| `ai-agent` | Shared `AiAgentContext` + `FloatingAiAgent` launcher across authenticated routes (including onboarding), `universalAgentService.js`, Gemini-backed guidance/drafting panels, and honest rule-based fallback. |
+| `applications` | Worker and recruiter application queues, status badges, employment lifecycle panel, and private resume handling. |
+| `auth` | Authentication pages, `AuthContext`, `useAuth`, and `authService`. |
 | `help-support` | Help center, contextual help popovers, interactive tutorials, and support ticket submission. |
+| `interviews` | Timezone-aware interview scheduling modal. |
+| `job-seeker` | Worker dashboard, `ExploreJobsSection` (visual discovery cards), saved jobs, worker analytics panel, and analytics helpers. |
+| `jobs` | Job discovery (`JobsPage`), detail view, compare view, recruiter posting/management, salary discovery, automatic `recentSearchHistory.js`, `WorldwideJobMap.jsx`, `worldwideMapService.js`, `jobsRealtimeService.js`, and `countryCentroids.js`. |
+| `messaging` | Direct conversations and read receipts. |
+| `nearby-jobs` | Dedicated `/jobs/nearby` page (`NearbyJobsPage.jsx`), `GeoapifyLocationMap.jsx`, `LocationPicker.jsx`, `geoapifyService.js`, and pure pixel-proximity clustering (`clusterJobs.js`). |
+| `notifications` | In-app notification inbox, preferences, Realtime updates, and Web Push device registration. |
+| `onboarding` | 5-step onboarding wizard (Personal Info, Location, Education & Background, Skills & Interests, Work Preferences). |
+| `profile-settings` | Profile editor, workspace role hub (`/workspace`, `/hub`), settings, avatar upload, language service, and isolated prototype adapter. |
+| `recruiter` | Recruiter dashboard, recruiter profile, and recruiter analytics panel. |
+| `recruitment-contact` | Structured Q&A contact assistant and recruiter contact inbox. |
+| `verification` | Combined and contextual recruiter verification, evidence checks, reporting, blocking, disputes, and reviews. |
 
-### Backend Feature Modules (`backend/src/modules/`)
-| Module | Route Prefix | Purpose |
-|---|---|---|
-| `admin` | `/api/admin` | Admin analytics, user management, moderation, verifications, translations, and audit logs. |
-| `ai` | `/api/ai` | Authenticated proxy endpoints for Gemini AI (honest 503 when unconfigured) & contact turns. |
-| `location` | `/api/location` | Country, currency, postal code, and timezone validation against DB reference rows. |
-| `notifications` | `/api/notifications` | Notification creation, preference enforcement, email/push outbox delivery. |
+### Shared Frontend Utilities & Layouts (`frontend/src/shared/`)
+
+| Area | Responsibility |
+| :--- | :--- |
+| `shared/utils/hybridMapProvider.js` | Shared map base-layer controller used by interactive Leaflet maps. Dynamically imports `maplibre-gl`, its Vite worker URL, CSS, and `@maplibre/maplibre-gl-leaflet` to render OpenFreeMap vector tiles (`liberty` / `dark`) as primary, automatically falling back to Geoapify raster tiles if WebGL is unavailable or OpenFreeMap fails/times out. Never mounts both base layers simultaneously. |
+| `shared/layouts/navigation/` | `Topbar.jsx` (global search removed to prevent duplication), `Sidebar.jsx` (fully collapsible across workspaces with persisted preference and reduced-motion support), `MobileNavDrawer.jsx`, `NavItem.jsx`, and `navigationItems.js` (includes dedicated **Nearby Jobs** entry between **Find Jobs** and **My Applications**). |
+| `shared/components/common/` | Reusable accessible UI primitives, language selector, theme toggle, error boundary, loading/empty states, searchable selects, and voice search controls. |
+| `shared/context/` & `shared/hooks/` | Theme, language, workspace role, accessibility preferences, disclosure state, and speech recognition hooks. |
+
+### Backend Modules (`backend/src/modules/`)
+
+| Module | Route Prefix | Responsibility |
+| :--- | :--- | :--- |
+| `admin` | `/api/admin` | Admin operations, moderation, verification decisions, translations, audit logs, and analytics. |
+| `ai` | `/api/ai` | Authenticated Gemini proxy endpoints (chat, TTS, STT, contact turn, job draft, search intent, career/application guidance, verification inspect) with rate limiting (`30/min`) and honest unavailable responses. |
+| `location` | `/api/location` | Validates countries, currencies, postal codes, and timezones against database reference tables. |
+| `notifications` | `/api/notifications` | Notification creation, preference checks, and optional Resend email / Web Push outbox delivery. |
 | `recruiter-jobs` | `/api/recruiter/jobs` | Verification-gated job creation, updates, and publishing. |
-| `support` | `/api/support` | Support ticket intake with rate limiting. |
-| `verification` | `/api/trust` | Combined & contextual recruiter verification, evidence checks, risk signals, appeals, disputes, and reporting. |
+| `support` | `/api/support` | Rate-limited support ticket intake. |
+| `verification` | `/api/trust` | Combined/contextual recruiter verification, risk signals, appeals, disputes, and reporting. |
 
 ---
 
-## 4. Key File Relocation Mapping (271 Files Relocated)
+## 3. Recently Added Key Files & Regression Tests
 
-All relative `import`, `export ... from`, dynamic `import()`, `require()`, `require.resolve()`, `path.resolve(__dirname, ...)`, and Vite SSR test paths were rewritten deterministically with **0 mapping gaps** and **0 unresolved import warnings**.
-
-| Previous Location | New Location |
-|---|---|
-| `index.html`, `public/*` | `frontend/index.html`, `frontend/public/*` |
-| `vite.config.js` | `frontend/vite.config.js` |
-| `src/main.jsx`, `src/App.*`, `src/index.css`, `src/styles/tokens.css` | `frontend/src/app/*` |
-| `src/services/api.js`, `src/services/supabase.js` | `frontend/src/config/*` |
-| `src/i18n/**` | `frontend/src/i18n/**` |
-| `src/routes/**` | `frontend/src/routes/**` |
-| `src/pages/auth/*`, `src/context/AuthContext.jsx`, `src/hooks/useAuth.js`, `src/services/authService.js` | `frontend/src/features/auth/*` |
-| `src/pages/onboarding/*`, `src/services/onboardingService.js` | `frontend/src/features/onboarding/*` |
-| `src/pages/dashboard/DashboardPage.jsx`, `SavedJobsPage.jsx`, `AnalyticsPage.jsx`, `WorkerAnalyticsPanel.jsx`, `dashboardService.js`, `analyticsService.js`, `analyticsUtils.js` | `frontend/src/features/job-seeker/*` |
-| `src/pages/dashboard/RecruiterDashboardPage.jsx`, `RecruiterProfilePage.jsx`, `RecruiterAnalyticsPanel.jsx` | `frontend/src/features/recruiter/*` |
-| `src/pages/admin/*`, `src/components/admin/*`, `AdminAnalyticsPanel.jsx`, `adminService.js` | `frontend/src/features/admin/*` |
-| `src/pages/jobs/*`, `src/components/jobs/{Job*,ScheduleEditor}*`, `JobSearchForm.jsx`, job/matching/comparison/savedSearch services & utils | `frontend/src/features/jobs/*` |
-| `src/pages/applications/{ApplicationsPage,RecruiterApplicationsPage}.jsx`, `ApplicationStatusBadge.jsx`, `EmploymentLifecyclePanel.jsx`, `applicationService.js`, `resumeService.js` | `frontend/src/features/applications/*` |
-| `src/components/applications/InterviewScheduleModal.jsx` | `frontend/src/features/interviews/components/` |
-| `src/pages/messages/*`, `src/services/messagingService.js` | `frontend/src/features/messaging/*` |
-| `src/pages/notifications/*`, notification/push services & utils | `frontend/src/features/notifications/*` |
-| `src/components/ai/*`, `src/services/aiService.js` | `frontend/src/features/ai-agent/*` |
-| `src/components/jobs/{RecruitmentContactAssistant,RecruiterContactInbox}.jsx`, `recruitmentContactService.js` | `frontend/src/features/recruitment-contact/*` |
-| `src/components/jobs/NearbyJobsPanel.jsx` | `frontend/src/features/nearby-jobs/components/` |
-| `src/pages/recruiter/RecruiterVerificationPage.jsx`, `src/components/trust/*`, `trustSafetyService.js`, verification utils | `frontend/src/features/verification/*` |
-| `src/pages/{profiles/ProfilePage,settings/SettingsPage,hub/RoleHubPage}.jsx`, profile/avatar/workspace/language/prototypeStore services | `frontend/src/features/profile-settings/*` |
-| `src/pages/help/*`, `src/components/help/*`, `src/data/helpContent.js`, `src/services/supportService.js` | `frontend/src/features/help-support/*` |
-| `src/components/{common,cards,accessibility}/*`, `AnalyticsCharts.jsx` | `frontend/src/shared/components/*` |
-| `src/layouts/*`, `src/components/{layout,navigation}/*` | `frontend/src/shared/layouts/*` |
-| `src/context/{Accessibility,Language,Role,Theme}*` | `frontend/src/shared/context/*` |
-| `src/hooks/*` (excluding `useAuth.js`) | `frontend/src/shared/hooks/*` |
-| `src/utils/*` (shared utils) | `frontend/src/shared/utils/*` |
-| `server/src/server.js`, `config/*`, `middleware/*`, `commands/*` | `backend/src/*` |
-| `server/src/utils/validators.js`, `services/{auditService,riskDuplicateService}.js` | `backend/src/shared/*` |
-| `server/src/{routes,controllers,services,utils}/*` (feature files) | `backend/src/modules/{admin,ai,location,notifications,recruiter-jobs,support,verification}/*` |
-| `server/package*.json`, `server/.env.example`, `server/node_modules/` | `backend/*` |
-| `tests/*.test.js`, `tests/setupOfflineEnv.js` | `tests/frontend/*` |
-| `server/tests/**` | `tests/backend/**` (with `tests/backend/package.json` setting `"type": "commonjs"`) |
+| Area | File | Purpose |
+| :--- | :--- | :--- |
+| **Worldwide Map UI** | `frontend/src/features/jobs/components/WorldwideJobMap.jsx` | Zoom-hierarchical interactive map inside `/jobs` (`Map View` / `List View` toggle), clickable count bubbles, side panel, and expand control. |
+| **Worldwide Map Service** | `frontend/src/features/jobs/services/worldwideMapService.js` | Calls `public.get_worldwide_job_map`, normalizes filters, exposes honest totals/truncation/non-mappable metrics, and manages a bounded 60 s TTL cache. |
+| **Realtime Sync** | `frontend/src/features/jobs/services/jobsRealtimeService.js` | Subscribes to `postgres_changes` on `public.jobs`, debounces cache invalidation, and performs reconnect/focus/online/interval revalidation. |
+| **Country Centroids** | `frontend/src/features/jobs/utils/countryCentroids.js` | Reference coordinates for positioning country-level aggregate bubbles when published jobs lack lat/lng coordinates (never used for individual job pins). |
+| **Recent Search History** | `frontend/src/features/jobs/services/recentSearchHistory.js` | Account-scoped `localStorage` search history (`worksphere_recent_searches_v1:<userId>`, max 20 entries, whitespace/case deduplication, no GPS or personal data). |
+| **Hybrid Map Provider** | `frontend/src/shared/utils/hybridMapProvider.js` | Shared OpenFreeMap (MapLibre GL) primary + Geoapify raster fallback controller with lazy worker loading and theme switching. |
+| **Marker Clustering** | `frontend/src/features/nearby-jobs/utils/clusterJobs.js` | Zero-dependency pixel-proximity clustering helper for geolocated job pins on Nearby Jobs. |
+| **Migrations `031`–`033`** | `supabase/migrations/031_nearby_jobs_500km_map.sql`, `032_worldwide_job_map_aggregation.sql`, `033_jobs_realtime_publication.sql` | 500 km nearby RPC, worldwide aggregation RPC + indexes, and `public.jobs` Realtime publication enrollment (confirmed applied live). |
+| **Regression Tests** | `tests/frontend/nearbyJobsWorkspace.test.js`, `recentSearchHistory.test.js`, `discoveryUxEnhancements.test.js`, `worldwideJobMap.test.js`, `jobsRealtimeSync.test.js`, `hybridMapProvider.test.js` | Automated unit/integration coverage for Nearby Jobs, search history, clustering/UX, worldwide aggregation contracts, Realtime invalidation, and hybrid map fallback. |
 
 ---
 
-## 5. Database & Localization Overview
+## 4. Cross-Layer Relationships
 
-- **Supabase (`supabase/`)**: Zero migrations were renamed, reordered, or modified. All **31 SQL migration files (`001`–`030`)**, RLS policies, RPC functions, triggers, storage security rules, and verification SQL scripts remain intact.
-- **Six-Language Localization (`frontend/src/i18n/`)**: Preserved intact with strict parity across `en`, `hi`, `te`, `ta`, `kn`, and `ml` (including the final `+89` `residualUi.*` keys and `97` component replacements).
-- **Environment Files**: Root `.env` was left completely untouched. `frontend/vite.config.js` loads root env files via `envDir: repoRoot` (exposing only `VITE_*` variables to the browser). `backend/src/config/env.js` loads `backend/.env` first (preferred for server-only credentials) and falls back to root `.env` with `override: false`. Zero real secret values appear in `frontend/dist/assets/` (only UI guidance strings referencing key names and Supabase client prefix checks).
-
----
-
-## 6. Running the Project Locally
-
-From the `WorkSphere/` root directory:
-
-```bash
-# Start both frontend (http://localhost:5173) and backend (http://localhost:5000) via concurrently
-npm run dev
-
-# Or start individually:
-npm run dev:frontend
-npm run dev:backend    # (or: npm run start:backend)
-
-# Install all root + backend dependencies:
-npm run install:all
-
-# Run tests:
-npm run test           # runs both frontend (93) and backend (49)
-npm run test:frontend  # 93 tests
-npm run test:backend   # 49 tests
-
-# Lint & production build:
-npm run lint
-npm run build          # outputs to frontend/dist/
-```
-
-Windows users can also launch both windows via `START_LOCAL.cmd` (updated to reference `backend\`).
+- **Frontend -> Supabase Direct:** Authentication, profile/onboarding reads & writes, job queries, applications, messages, notifications, storage, `find_nearby_jobs` RPC (`031`), `get_worldwide_job_map` RPC (`032`), and `public.jobs` Realtime channel (`033`).
+- **Frontend -> Express Backend:** Authenticated Bearer JWT calls to `/api/*` for Gemini AI chat/drafts/STT/TTS, verification-gated recruiter publishing, trust/safety workflows, admin actions, location validation, notifications outbox triggers, and support intake.
+- **Frontend -> Mapping Services:**
+  - **OpenFreeMap** serves vector basemap styles (`liberty` / `dark`) directly to MapLibre GL inside Leaflet.
+  - **Geoapify** serves address autocomplete, forward/reverse geocoding, and fallback raster tiles (loaded only when OpenFreeMap or WebGL fails).
+- **Environment Isolation:** `frontend/vite.config.js` reads root `.env` (`envDir`) and exposes only `VITE_*` keys. `backend/src/config/env.js` loads `backend/.env` first (falling back to root `.env` with `override: false`).
 
 ---
 
-## 7. Adding Future Features
+## 5. Adding Future Features
 
-1. **Frontend feature**: Create `frontend/src/features/<feature-name>/` with subfolders `pages/`, `components/`, `hooks/`, `services/`, and `utils/` as needed. Register routes in `frontend/src/routes/AppRoutes.jsx` and navigation links in `frontend/src/shared/layouts/navigation/navigationItems.js`. Put new UI copy in all six locale files under `frontend/src/i18n/locales/`.
-2. **Backend feature**: Create `backend/src/modules/<feature-name>/` with `<feature>Routes.js`, `<feature>Controller.js`, `<feature>Service.js`, and optional `<feature>Validators.js`. Mount the router in `backend/src/server.js`.
-3. **Database changes**: Add a new sequentially numbered SQL file under `supabase/migrations/` without editing already-applied migrations.
-4. **Tests**: Add frontend tests to `tests/frontend/*.test.js` (ESM) and backend tests to `tests/backend/*.test.js` (CommonJS).
-
----
-
-## 8. Test Results (Baseline vs. Post-Reorganization)
-
-| Check | Baseline (Before) | Final Verified Result |
-|---|---|---|
-| **Frontend tests** (`npm run test:frontend`) | 93 / 93 passed | **93 / 93 passed** (18.4s) |
-| **Backend tests** (`npm run test:backend`) | 49 / 49 passed | **49 / 49 passed** (2.6s) |
-| **Lint** (`npm run lint`) | 0 errors, 25 warnings | **0 errors, 24 warnings** (674ms) |
-| **Production build** (`npm run build`) | Passed (1.69s, `dist/`) | **Passed (2.29s, `frontend/dist/`)** |
-| **Supabase offline DB & RLS tests** (`npm --prefix supabase/offline-tests test`) | Not run in baseline | **45 / 45 passed** (`001`–`030` clean replay) |
-| **Supabase bundle reconciliation** (`WS_RECONCILE=bundle`) | Not run in baseline | **45 / 45 passed** (`07_live_forward_017_029.sql` + `030` + 20-check & 21-check smoke scripts) |
-| **Live read-only Supabase connectivity** | Not run in baseline | **Auth `/auth/v1/settings`: HTTP 200** (`email_enabled: true`); **REST `countries` & `jobs`: HTTP 200**; **REST `notifications` (anon RLS): HTTP 200, 0 rows** |
-| **Live browser click-through** | Unavailable (no Chrome DevTools port) | **Not run** (Chrome/Edge `DevToolsActivePort` absent; Python Playwright unavailable in shell) |
+1. **Frontend:** Add pages, components, hooks, services, and utilities inside `frontend/src/features/<feature-name>/`. Register lazy-loaded routes in `frontend/src/routes/AppRoutes.jsx` and navigation items in `frontend/src/shared/layouts/navigation/navigationItems.js`. Add UI translations across all six locale files under `frontend/src/i18n/locales/`.
+2. **Backend:** Add `<feature>Routes.js`, `<feature>Controller.js`, and optional service/validator files under `backend/src/modules/<feature-name>/` and mount the router in `backend/src/server.js`.
+3. **Database:** Add a new sequentially numbered migration file under `supabase/migrations/` (`034+`) without altering previously applied migrations (`001`–`033`). Add offline verification assertions to `supabase/offline-tests/integration.mjs`.
+4. **Tests:** Place frontend tests in `tests/frontend/*.test.js` (ESM) and backend tests in `tests/backend/*.test.js` (CommonJS).
 
 ---
 
-## 9. Remaining Genuine Issues & Notes
+## 6. Verification Snapshot (Commit `ac6972b`)
 
-1. **Empty Legacy `server/` Directory Removed**: Previously held an OS handle lock (`EBUSY`); later reconfirmed recursively empty (`0` items) and removed cleanly during structural cleanup.
-2. **Backend Environment (`backend/.env`)**: Root `.env` supplies `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (frontend defaults API URL to `http://localhost:5000`). `backend/.env` is present (copied from `backend/.env.example`); populate `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and optional `GEMINI_API_KEY` to enable live privileged backend operations.
-3. **Browser End-to-End Verification**: Unauthenticated public views, Explore Jobs, and collapsible sidebar were verified in isolated Playwright Chromium; live authenticated Supabase draft/publish click-through awaits test account credentials and configured backend Supabase env values.
-4. **Unused Frontend Template Files Archived**: `FeatureCard.jsx`, `App.css`, `hero.png`, `react.svg`, `vite.svg`, and `icons.svg` were archived outside the workspace (`WorkSphere_Archives\unused_frontend_20261225\`) and empty `frontend/src/assets/` was removed. `frontend/public/favicon.svg` was retained because `worksphere-push-sw.js` references it. `VerificationRequestForm.jsx` remains preserved (referenced by `migration020StorageTrust.test.js`).
-5. **Pre-existing `oxlint` Warnings**: 24 pre-existing warnings remain (down from 25 after resolving the `react(purity)` warning in `ContextualVerificationPanel.jsx`); zero errors.
-6. **Residual Scanner Tokens**: `scan_hardcoded_detail.mjs` now reports only 9 literal code/enum badges (`RESOLVED`, `REJECTED`, `GET /api/admin/analytics`, `SHORTLISTED`, `INTERVIEW`, `RECRUITER`, `ADMIN`) intentionally displayed inside `<code>` or role-badge elements. Historical pass reports under `docs/` still mention `server/.env` as historical context, while runtime error messages now reference `backend/.env`.
+| Check | Result |
+| :--- | :--- |
+| **Frontend tests** (`npm run test:frontend`) | **105 / 105 passed** (29 files) |
+| **Backend tests** (`npm run test:backend`) | **56 / 56 passed** (16 files) |
+| **Supabase offline SQL/RLS tests** (`npm --prefix supabase/offline-tests test`) | **47 / 47 passed** (PGlite replay of `001`–`033`) |
+| **Lint** (`npm run lint`) | **0 errors, 34 warnings** |
+| **Production build** (`npm run build`) | **Passed in 1.24s** (`frontend/dist/`, initial JS `239.05 kB` / `68.43 kB` gzip; lazy MapLibre chunk `1,037.01 kB` / `273.61 kB` gzip + `506.47 kB` worker asset) |
+
+---
+
+## 7. Known Schema Constraints & Notes
+
+- **No `district` or `remote_eligibility` column in `public.jobs`:** Worldwide map aggregation intentionally omits district buckets (`district_available: false`) and returns `0` with an honest note for `remoteScope = 'worldwide'` rather than guessing from free text or employer country.
+- **MapLibre Bundle Advisory:** Because `maplibre-gl` is dynamically imported only when a map mounts, the initial application bundle remains small (`239.05 kB`), while Vite emits its standard `>500 kB` chunk advisory for the lazy-loaded MapLibre chunk.
+- **Historical Reports:** Earlier pass reports under `docs/` preserve historical paths (such as pre-reorganization `server/.env`) for traceability. The active codebase uses `backend/` and root `.env` / `backend/.env`.
+- **Deployment Status:** Deployment remains paused; run locally via `npm run dev` from the repository root.
