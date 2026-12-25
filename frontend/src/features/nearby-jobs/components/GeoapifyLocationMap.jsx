@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, MapPin } from 'lucide-react';
+import { AlertCircle, Compass, MapPin, Maximize2, Minimize2 } from 'lucide-react';
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import { useTheme } from '../../../shared/hooks/useTheme';
 import {
@@ -7,6 +7,7 @@ import {
   getGeoapifyTileUrl,
   isGeoapifyConfigured,
 } from '../services/geoapifyService';
+import { clusterJobsByPixel } from '../utils/clusterJobs';
 import { cn } from '../../../shared/utils/cn';
 
 const DEFAULT_CENTER = [17.385, 78.4867]; // India central hub (Hyderabad) initial viewport when no selection yet
@@ -37,10 +38,11 @@ function createRedPinIcon(L) {
 
 function createJobPinIcon(L, isSelected = false) {
   const fill = isSelected ? '#0D9488' : '#0F4C9C';
-  const size = isSelected ? 26 : 22;
+  const size = isSelected ? 28 : 22;
+  const ring = isSelected ? 'box-shadow:0 0 0 4px rgba(13,148,136,0.28),0 2px 6px rgba(15,23,42,0.35);' : 'box-shadow:0 2px 6px rgba(15,23,42,0.35);';
   return L.divIcon({
-    className: 'ws-map-job-pin',
-    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${fill};border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(15,23,42,0.35);display:flex;align-items:center;justify-content:center;">
+    className: isSelected ? 'ws-map-job-pin ws-map-job-pin-selected' : 'ws-map-job-pin',
+    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${fill};border:2.5px solid #FFFFFF;${ring}display:flex;align-items:center;justify-content:center;transition:transform 150ms ease;">
       <span style="width:6px;height:6px;border-radius:9999px;background:#FFFFFF;"></span>
     </div>`,
     iconSize: [size, size],
@@ -49,12 +51,36 @@ function createJobPinIcon(L, isSelected = false) {
   });
 }
 
+function createClusterIcon(L, count, containsSelected = false) {
+  const size = count >= 50 ? 44 : count >= 10 ? 38 : 34;
+  const bg = containsSelected ? '#0D9488' : '#0F2942';
+  return L.divIcon({
+    className: 'ws-map-cluster-pin',
+    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#FFFFFF;border:2.5px solid #FFFFFF;box-shadow:0 3px 10px rgba(15,23,42,0.35);display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:12px;font-weight:700;">
+      ${escapeHtml(count)}
+    </div>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    popupAnchor: [0, -(size / 2) - 4],
+  });
+}
+
+function approxKmBetween(lat1, lng1, lat2, lng2) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
 /**
  * Interactive Leaflet.js map backed by Geoapify OpenStreetMap tiles.
  * - Dynamically imports Leaflet & its stylesheet so non-map pages pay zero bytes.
  * - Supports pan/zoom/touch, click-to-select, red draggable marker, radius circle,
- *   synchronized job markers with compact summary popups, and ResizeObserver
- *   invalidation for the collapsible sidebar.
+ *   pixel-proximity marker clustering with real counts, Save-in-popup, Explore This Area,
+ *   expandable map height, and ResizeObserver invalidation for collapsible panels/sidebar.
  */
 export function GeoapifyLocationMap({
   latitude,
@@ -62,9 +88,14 @@ export function GeoapifyLocationMap({
   radiusKm = 100,
   showRadius = true,
   jobs = [],
+  totalResultsCount = null,
+  savedJobIds = null,
   selectedJobId = null,
   onSelectLocation,
   onSelectJob,
+  onToggleSaveJob,
+  onExploreArea,
+  allowExpand = true,
   heightClass = 'h-[400px] sm:h-[460px]',
   className,
 }) {
@@ -79,11 +110,16 @@ export function GeoapifyLocationMap({
   const jobLayerRef = useRef(null);
   const onSelectLocationRef = useRef(onSelectLocation);
   const onSelectJobRef = useRef(onSelectJob);
+  const onToggleSaveJobRef = useRef(onToggleSaveJob);
   const lastRadiusRef = useRef(radiusKm);
+  const lastCenterRef = useRef({ lat: null, lng: null });
 
   const [mapReady, setMapReady] = useState(false);
   const [mapError, setMapError] = useState('');
   const [tileWarning, setTileWarning] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [zoomVersion, setZoomVersion] = useState(0);
+  const [exploreCenter, setExploreCenter] = useState(null);
 
   const hasApiKey = isGeoapifyConfigured();
   const hasCoords =
@@ -101,6 +137,17 @@ export function GeoapifyLocationMap({
   useEffect(() => {
     onSelectJobRef.current = onSelectJob;
   }, [onSelectJob]);
+
+  useEffect(() => {
+    onToggleSaveJobRef.current = onToggleSaveJob;
+  }, [onToggleSaveJob]);
+
+  useEffect(() => {
+    lastCenterRef.current = hasCoords
+      ? { lat: Number(latitude), lng: Number(longitude) }
+      : { lat: null, lng: null };
+    setExploreCenter(null);
+  }, [hasCoords, latitude, longitude]);
 
   // Initialize Leaflet dynamically once
   useEffect(() => {
@@ -144,11 +191,29 @@ export function GeoapifyLocationMap({
           });
         });
 
+        map.on('zoomend moveend', () => {
+          if (cancelled) return;
+          setZoomVersion((v) => v + 1);
+          const center = map.getCenter();
+          const prev = lastCenterRef.current;
+          if (prev.lat != null && prev.lng != null) {
+            const movedKm = approxKmBetween(prev.lat, prev.lng, center.lat, center.lng);
+            if (movedKm > Math.max(8, Number(lastRadiusRef.current || 100) * 0.2)) {
+              setExploreCenter({
+                latitude: Number(center.lat.toFixed(6)),
+                longitude: Number(center.lng.toFixed(6)),
+              });
+            } else {
+              setExploreCenter(null);
+            }
+          }
+        });
+
         mapRef.current = map;
         tileLayerRef.current = tiles;
         jobLayerRef.current = jobLayer;
 
-        // Keep Leaflet correctly sized whenever collapsible sidebar or viewport resizes
+        // Keep Leaflet correctly sized whenever collapsible sidebar, results panel, or viewport resizes
         if (typeof ResizeObserver !== 'undefined') {
           resizeObserver = new ResizeObserver(() => {
             if (mapRef.current) {
@@ -276,47 +341,98 @@ export function GeoapifyLocationMap({
     lastRadiusRef.current = radiusKm;
   }, [mapReady, hasCoords, latitude, longitude, radiusKm, showRadius, t]);
 
-  // Sync distinct job markers with displayed results
+  // Smoothly pan to highlighted job card if outside current map bounds
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map || !selectedJobId) return;
+    const job = (Array.isArray(jobs) ? jobs : []).find((j) => j.id === selectedJobId);
+    if (!job) return;
+    const jLat = Number(job.latitude);
+    const jLng = Number(job.longitude);
+    if (!Number.isFinite(jLat) || !Number.isFinite(jLng)) return;
+    if (!map.getBounds().contains([jLat, jLng])) {
+      map.panTo([jLat, jLng], { animate: true });
+    }
+  }, [mapReady, selectedJobId, jobs]);
+
+  // Render clustered or individual job markers synced with current zoom & results
   useEffect(() => {
     const L = leafletRef.current;
+    const map = mapRef.current;
     const layer = jobLayerRef.current;
-    if (!mapReady || !L || !layer) return;
+    if (!mapReady || !L || !map || !layer) return;
 
     layer.clearLayers();
     const list = Array.isArray(jobs) ? jobs : [];
-    for (const job of list) {
-      const jLat = Number(job.latitude);
-      const jLng = Number(job.longitude);
-      if (
-        job.latitude == null ||
-        job.longitude == null ||
-        !Number.isFinite(jLat) ||
-        !Number.isFinite(jLng)
-      ) {
+    const currentZoom = map.getZoom();
+    const clusterRadius = currentZoom >= 14 ? 12 : 48;
+
+    const clusters = clusterJobsByPixel(
+      list,
+      (lat, lng) => map.latLngToContainerPoint([lat, lng]),
+      clusterRadius
+    );
+
+    const savedSet = savedJobIds instanceof Set ? savedJobIds : new Set(savedJobIds || []);
+
+    for (const cluster of clusters) {
+      if (cluster.isCluster) {
+        const containsSelected = cluster.jobs.some((j) => j.id === selectedJobId);
+        const marker = L.marker([cluster.lat, cluster.lng], {
+          icon: createClusterIcon(L, cluster.count, containsSelected),
+          title: t('nearby.clusterTooltip', '{count} jobs in this area (click to zoom)', {
+            count: cluster.count,
+          }),
+          zIndexOffset: containsSelected ? 600 : 300,
+        });
+        marker.on('click', () => {
+          const bounds = L.latLngBounds(cluster.points);
+          if (bounds.isValid()) {
+            map.fitBounds(bounds.pad(0.25), { maxZoom: Math.min(16, currentZoom + 2) });
+          } else {
+            map.setView([cluster.lat, cluster.lng], Math.min(16, currentZoom + 2));
+          }
+        });
+        marker.addTo(layer);
         continue;
       }
 
+      const job = cluster.jobs[0];
       const isSelected = selectedJobId === job.id;
-      const marker = L.marker([jLat, jLng], {
+      const isSaved = savedSet.has(job.id);
+      const marker = L.marker([cluster.lat, cluster.lng], {
         icon: createJobPinIcon(L, isSelected),
         title: job.title,
+        zIndexOffset: isSelected ? 700 : 200,
       });
 
       const distText =
-        typeof job.distance_km === 'number' || Number.isFinite(Number(job.distance_km))
+        job.distance_km != null && Number.isFinite(Number(job.distance_km))
           ? `${Number(job.distance_km).toFixed(1)} km`
           : '';
       const locText = [job.locality, job.city, job.state_region].filter(Boolean).join(', ');
       const viewLabel = escapeHtml(t('nearby.viewJob', 'View Job'));
+      const saveLabel = escapeHtml(
+        isSaved ? t('buttons.saved', 'Saved') : t('buttons.save', 'Save')
+      );
+
+      const saveBtnHtml = onToggleSaveJobRef.current
+        ? `<button type="button" data-ws-job-save="${escapeHtml(job.id)}" style="margin-top:6px;margin-left:6px;padding:4px 9px;border-radius:6px;background:${isSaved ? '#EEF5FC' : '#F8FAFC'};border:1px solid ${isSaved ? '#0A66C2' : '#CBD5E1'};color:${isSaved ? '#0A66C2' : '#334155'};font-size:11px;font-weight:600;cursor:pointer;">
+            ${saveLabel}
+          </button>`
+        : '';
 
       const popupHtml = `
-        <div style="min-width:190px;max-width:240px;font-family:Inter,sans-serif;line-height:1.35;">
+        <div style="min-width:195px;max-width:250px;font-family:Inter,sans-serif;line-height:1.35;">
           <div style="font-weight:700;font-size:13px;color:#0F172A;margin-bottom:3px;">${escapeHtml(job.title)}</div>
           ${locText ? `<div style="font-size:11px;color:#475569;">${escapeHtml(locText)}</div>` : ''}
           ${distText ? `<div style="font-size:11px;font-weight:600;color:#0F766E;margin-top:3px;">${escapeHtml(distText)}</div>` : ''}
-          <a href="/jobs/${encodeURIComponent(job.id)}" data-ws-job-link="${escapeHtml(job.id)}" style="display:inline-block;margin-top:6px;padding:4px 10px;border-radius:6px;background:#0F4C9C;color:#FFFFFF;font-size:11px;font-weight:600;text-decoration:none;">
-            ${viewLabel}
-          </a>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;">
+            <a href="/jobs/${encodeURIComponent(job.id)}" data-ws-job-link="${escapeHtml(job.id)}" style="display:inline-block;margin-top:6px;padding:4px 10px;border-radius:6px;background:#0F4C9C;color:#FFFFFF;font-size:11px;font-weight:600;text-decoration:none;">
+              ${viewLabel}
+            </a>
+            ${saveBtnHtml}
+          </div>
         </div>
       `;
       marker.bindPopup(popupHtml);
@@ -324,17 +440,31 @@ export function GeoapifyLocationMap({
         onSelectJobRef.current?.(job.id);
       });
       marker.on('popupopen', (e) => {
-        const el = e.popup.getElement()?.querySelector('[data-ws-job-link]');
-        if (el) {
-          el.addEventListener('click', (evt) => {
+        const root = e.popup.getElement();
+        const viewEl = root?.querySelector('[data-ws-job-link]');
+        if (viewEl) {
+          viewEl.addEventListener('click', (evt) => {
             evt.preventDefault();
             onSelectJobRef.current?.(job.id, { navigate: true });
+          });
+        }
+        const saveEl = root?.querySelector('[data-ws-job-save]');
+        if (saveEl) {
+          saveEl.addEventListener('click', (evt) => {
+            evt.preventDefault();
+            onToggleSaveJobRef.current?.(job.id);
           });
         }
       });
       marker.addTo(layer);
     }
-  }, [mapReady, jobs, selectedJobId, t]);
+  }, [mapReady, jobs, selectedJobId, savedJobIds, zoomVersion, t]);
+
+  const loadedPinCount = (Array.isArray(jobs) ? jobs : []).filter(
+    (j) => j.latitude != null && j.longitude != null && Number.isFinite(Number(j.latitude)) && Number.isFinite(Number(j.longitude))
+  ).length;
+
+  const activeHeight = isExpanded ? 'h-[580px] sm:h-[680px]' : heightClass;
 
   if (!hasApiKey) {
     return (
@@ -361,9 +491,62 @@ export function GeoapifyLocationMap({
 
   return (
     <div className={cn('relative overflow-hidden rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)]', className)}>
+      {/* Compact Map Overlay Controls */}
+      <div className="pointer-events-none absolute end-3 top-3 z-[450] flex items-center gap-2">
+        {totalResultsCount != null && totalResultsCount > 0 ? (
+          <span
+            data-map-marker-count
+            className="pointer-events-auto rounded-lg border border-[var(--ws-border)] bg-[var(--ws-surface)]/95 px-2.5 py-1 text-[11px] font-semibold text-[var(--ws-text)] shadow-sm backdrop-blur-xs"
+          >
+            {t('nearby.loadedMarkersBadge', '{loaded} / {total} pins', {
+              loaded: loadedPinCount,
+              total: totalResultsCount,
+            })}
+          </span>
+        ) : null}
+        {allowExpand ? (
+          <button
+            type="button"
+            onClick={() => setIsExpanded((v) => !v)}
+            aria-label={
+              isExpanded
+                ? t('nearby.shrinkMapAria', 'Reduce map height')
+                : t('nearby.expandMapAria', 'Expand map height')
+            }
+            title={
+              isExpanded
+                ? t('nearby.shrinkMapAria', 'Reduce map height')
+                : t('nearby.expandMapAria', 'Expand map height')
+            }
+            className="pointer-events-auto inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--ws-border)] bg-[var(--ws-surface)]/95 text-[var(--ws-text-secondary)] shadow-sm backdrop-blur-xs transition-colors hover:bg-[var(--ws-surface-subtle)] hover:text-[var(--ws-text)] cursor-pointer"
+          >
+            {isExpanded ? <Minimize2 className="h-4 w-4" aria-hidden="true" /> : <Maximize2 className="h-4 w-4" aria-hidden="true" />}
+          </button>
+        ) : null}
+      </div>
+
+      {/* Optional Explore This Area button after user pans away */}
+      {onExploreArea && exploreCenter ? (
+        <div className="pointer-events-none absolute start-1/2 top-3 z-[450] -translate-x-1/2">
+          <button
+            type="button"
+            data-explore-this-area
+            onClick={() => {
+              const target = exploreCenter;
+              setExploreCenter(null);
+              onExploreArea(target);
+            }}
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[var(--ws-accent-border)] bg-[var(--ws-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ws-accent-text)] shadow-md transition-colors hover:bg-[var(--ws-accent-subtle)] cursor-pointer"
+          >
+            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+            {t('nearby.exploreThisArea', 'Explore this area')}
+          </button>
+        </div>
+      ) : null}
+
       <div
         ref={containerRef}
-        className={cn('w-full', heightClass)}
+        className={cn('w-full transition-[height] duration-[220ms] ease-out', activeHeight)}
         aria-label={t('nearby.mapAriaLabel', 'Interactive nearby jobs map')}
       />
       {mapError ? (

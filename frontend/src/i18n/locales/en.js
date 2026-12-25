@@ -109,7 +109,11 @@ export const en = {
     "resetFilters": "Reset filters",
     "backHome": "Back to Home",
     "remove": "Remove",
-    "openVerification": "Open Verification"
+    "openVerification": "Open Verification",
+    "removeCompareAria": "Remove from comparison",
+    "addCompareAria": "Add to comparison",
+    "removeSavedAria": "Remove from saved jobs",
+    "saveJobAria": "Save job"
   },
   "common": {
     "languageSelectorLabel": "Interface language",
@@ -150,7 +154,8 @@ export const en = {
     "cancel": "Cancel",
     "restoringSession": "Restoring session...",
     "loadingApp": "Loading WORKSPHERE...",
-    "closeModal": "Close modal"
+    "closeModal": "Close modal",
+    "any": "Any"
   },
   "enums": {
     "FULL_TIME": "Full-Time",
@@ -596,7 +601,16 @@ export const en = {
     "checksNeeded": "Checks required",
     "searchSkillsPlaceholder": "Search skills across trades, driving, healthcare, IT...",
     "searchSkillsAria": "Search job skills",
-    "selectedSkillLevels": "Selected Skill Levels"
+    "selectedSkillLevels": "Selected Skill Levels",
+    "remoteScopeLabel": "Remote Eligibility",
+    "remoteScopeAll": "All remote jobs",
+    "remoteScopeCountry": "Country / region specified",
+    "remoteScopeWorldwide": "Worldwide (explicitly stated)",
+    "remoteScopeUnspecified": "Location unspecified",
+    "salaryRangeSliderTitle": "Salary Range",
+    "disclosedSalaryOnly": "Disclosed salary only",
+    "salaryCurrencyDisclaimer": "Salary comparisons never invent exchange rates. Select a currency and pay period for exact filtering.",
+    "loadMoreError": "Unable to load more jobs."
   },
   "jobDetail": {
     "allJobs": "All Jobs",
@@ -2630,7 +2644,23 @@ export const en = {
     "mapKeyMissingDesc": "Add a restricted Geoapify key (VITE_GEOAPIFY_API_KEY) to enable map tiles and address search. Use my location and manual coordinates still work.",
     "mapAriaLabel": "Interactive nearby jobs map",
     "tileLoadWarning": "Some map tiles failed to load. Check network access or API key domain restrictions.",
-    "recruiterMapHelper": "Optional: search the workplace address or click/drag the red pin on the map to set accurate public area coordinates."
+    "recruiterMapHelper": "Optional: search the workplace address or click/drag the red pin on the map to set accurate public area coordinates.",
+    "clusterTooltip": "{count} jobs in this area (click to zoom)",
+    "loadedMarkersBadge": "{loaded} / {total} pins",
+    "shrinkMapAria": "Reduce map height",
+    "expandMapAria": "Expand map height",
+    "exploreThisArea": "Explore this area",
+    "showResultsPanel": "Show results panel",
+    "hideResultsPanel": "Collapse results panel",
+    "showResultsShort": "Show list",
+    "hideResultsShort": "Hide list",
+    "viewSwitcherAria": "Nearby jobs view mode",
+    "mapViewTab": "Map View",
+    "listViewTab": "List View",
+    "loadedOfTotal": "Showing {loaded} loaded of {total} matching",
+    "noLoadedMatches": "None of the currently loaded jobs match those quick filters.",
+    "loadingMore": "Loading more jobs...",
+    "loadMore": "Load more jobs ({remaining} remaining)"
   },
   "contactAgent": {
     "title": "Recruiter Contact Agent",

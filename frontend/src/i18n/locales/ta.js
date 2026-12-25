@@ -109,7 +109,11 @@ export const ta = {
     "resetFilters": "வடிகட்டிகளை மீட்டமை",
     "backHome": "முகப்புக்குத் திரும்பு",
     "remove": "அகற்று",
-    "openVerification": "சரிபார்ப்பைத் திற"
+    "openVerification": "சரிபார்ப்பைத் திற",
+    "removeCompareAria": "ஒப்பீட்டிலிருந்து நீக்கு",
+    "addCompareAria": "ஒப்பீட்டில் சேர்",
+    "removeSavedAria": "சேமித்த வேலைகளிலிருந்து நீக்கு",
+    "saveJobAria": "வேலையைச் சேமி"
   },
   "common": {
     "languageSelectorLabel": "மொழி",
@@ -150,7 +154,8 @@ export const ta = {
     "cancel": "ரத்து செய்",
     "restoringSession": "அமர்வு மீட்டெடுக்கப்படுகிறது...",
     "loadingApp": "WORKSPHERE ஏற்றப்படுகிறது...",
-    "closeModal": "சாளரத்தை மூடு"
+    "closeModal": "சாளரத்தை மூடு",
+    "any": "எதுவும்"
   },
   "enums": {
     "FULL_TIME": "முழு நேரம்",
@@ -596,7 +601,16 @@ export const ta = {
     "checksNeeded": "சரிபார்ப்புகள் தேவை",
     "searchSkillsPlaceholder": "தொழில், ஓட்டுநர், சுகாதாரம், IT போன்ற திறன்களைத் தேடுங்கள்...",
     "searchSkillsAria": "வேலை திறன்களைத் தேடு",
-    "selectedSkillLevels": "தேர்ந்தெடுக்கப்பட்ட திறன் நிலைகள்"
+    "selectedSkillLevels": "தேர்ந்தெடுக்கப்பட்ட திறன் நிலைகள்",
+    "remoteScopeLabel": "தொலைநிலை தகுதி",
+    "remoteScopeAll": "அனைத்து தொலைநிலை வேலைகள்",
+    "remoteScopeCountry": "நாடு / பகுதி குறிப்பிடப்பட்டது",
+    "remoteScopeWorldwide": "உலகளாவியது (வெளிப்படையாகக் கூறியது)",
+    "remoteScopeUnspecified": "இடம் குறிப்பிடப்படவில்லை",
+    "salaryRangeSliderTitle": "சம்பள வரம்பு",
+    "disclosedSalaryOnly": "வெளியிடப்பட்ட சம்பளம் மட்டும்",
+    "salaryCurrencyDisclaimer": "சம்பள ஒப்பீட்டில் கற்பனை நாணய மாற்று விகிதங்கள் பயன்படுத்தப்படுவதில்லை. துல்லியமாக வடிகட்ட நாணயம் மற்றும் காலத்தைத் தேர்ந்தெடுக்கவும்.",
+    "loadMoreError": "மேலும் வேலைகளை ஏற்ற முடியவில்லை."
   },
   "jobDetail": {
     "allJobs": "அனைத்து வேலைகள்",
@@ -2630,7 +2644,23 @@ export const ta = {
     "mapKeyMissingDesc": "வரைபடமும் முகவரித் தேடலும் இயங்க கட்டுப்படுத்தப்பட்ட Geoapify விசை (VITE_GEOAPIFY_API_KEY) சேர்க்கவும். என் இருப்பிடம் மற்றும் கையேடு ஆயத்தொலைவுகள் தொடர்ந்து செயல்படும்.",
     "mapAriaLabel": "அருகிலுள்ள வேலைகளின் வரைபடம்",
     "tileLoadWarning": "சில வரைபடப் பகுதிகள் ஏற்றப்படவில்லை. இணைய இணைப்பு அல்லது API விசைக் கட்டுப்பாடுகளைச் சரிபார்க்கவும்.",
-    "recruiterMapHelper": "விருப்பத்தேர்வு: துல்லியமான பொதுப் பகுதி ஆயத்தொலைவுகளை அமைக்க பணியிட முகவரியைத் தேடவும் அல்லது வரைபடத்தில் சிவப்பு பின்னை கிளிக்/இழுக்கவும்."
+    "recruiterMapHelper": "விருப்பத்தேர்வு: துல்லியமான பொதுப் பகுதி ஆயத்தொலைவுகளை அமைக்க பணியிட முகவரியைத் தேடவும் அல்லது வரைபடத்தில் சிவப்பு பின்னை கிளிக்/இழுக்கவும்.",
+    "clusterTooltip": "இந்தப் பகுதியில் {count} வேலைகள் (பெரிதாக்க கிளிக் செய்யவும்)",
+    "loadedMarkersBadge": "{loaded} / {total} பின்கள்",
+    "shrinkMapAria": "வரைபட உயரத்தைக் குறை",
+    "expandMapAria": "வரைபட உயரத்தை அதிகரி",
+    "exploreThisArea": "இந்தப் பகுதியை ஆராய்",
+    "showResultsPanel": "முடிவுகள் பலகத்தைக் காட்டு",
+    "hideResultsPanel": "முடிவுகள் பலகத்தை மடக்கு",
+    "showResultsShort": "பட்டியல் காட்டு",
+    "hideResultsShort": "பட்டியல் மறை",
+    "viewSwitcherAria": "அருகிலுள்ள வேலைகள் காட்சி முறை",
+    "mapViewTab": "வரைபடக் காட்சி",
+    "listViewTab": "பட்டியல் காட்சி",
+    "loadedOfTotal": "மொத்தம் {total}இல் {loaded} ஏற்றப்பட்டவை",
+    "noLoadedMatches": "தற்போது ஏற்றப்பட்ட வேலைகள் இந்த வடிகட்டிகளுக்குப் பொருந்தவில்லை.",
+    "loadingMore": "மேலும் வேலைகள் ஏற்றப்படுகின்றன...",
+    "loadMore": "மேலும் வேலைகளை ஏற்று ({remaining} மீதி)"
   },
   "contactAgent": {
     "title": "ஆட்சேர்ப்பாளர் தொடர்பு முகவர்",

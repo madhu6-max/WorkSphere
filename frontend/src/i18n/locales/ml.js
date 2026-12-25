@@ -109,7 +109,11 @@ export const ml = {
     "resetFilters": "ഫിൽട്ടറുകൾ പുനഃസജ്ജമാക്കുക",
     "backHome": "ഹോമിലേക്ക് മടങ്ങുക",
     "remove": "നീക്കംചെയ്യുക",
-    "openVerification": "സ്ഥിരീകരണം തുറക്കുക"
+    "openVerification": "സ്ഥിരീകരണം തുറക്കുക",
+    "removeCompareAria": "താരതമ്യത്തിൽ നിന്ന് നീക്കം ചെയ്യുക",
+    "addCompareAria": "താരതമ്യത്തിൽ ചേർക്കുക",
+    "removeSavedAria": "സംരക്ഷിച്ച ജോലികളിൽ നിന്ന് നീക്കം ചെയ്യുക",
+    "saveJobAria": "ജോലി സംരക്ഷിക്കുക"
   },
   "common": {
     "languageSelectorLabel": "ഇന്റർഫേസ് ഭാഷ",
@@ -150,7 +154,8 @@ export const ml = {
     "cancel": "റദ്ദാക്കുക",
     "restoringSession": "സെഷൻ പുനഃസ്ഥാപിക്കുന്നു...",
     "loadingApp": "WORKSPHERE ലോഡ് ചെയ്യുന്നു...",
-    "closeModal": "വിൻഡോ അടയ്ക്കുക"
+    "closeModal": "വിൻഡോ അടയ്ക്കുക",
+    "any": "ഏതെങ്കിലും"
   },
   "enums": {
     "FULL_TIME": "മുഴുവൻ സമയം",
@@ -596,7 +601,16 @@ export const ml = {
     "checksNeeded": "പരിശോധനകൾ ആവശ്യമാണ്",
     "searchSkillsPlaceholder": "ട്രേഡ്, ഡ്രൈവിംഗ്, ആരോഗ്യം, IT തുടങ്ങിയവയിൽ കഴിവുകൾ തിരയുക...",
     "searchSkillsAria": "ജോലി കഴിവുകൾ തിരയുക",
-    "selectedSkillLevels": "തിരഞ്ഞെടുത്ത നൈപുണ്യ നിലകൾ"
+    "selectedSkillLevels": "തിരഞ്ഞെടുത്ത നൈപുണ്യ നിലകൾ",
+    "remoteScopeLabel": "റിമോട്ട് യോഗ്യത",
+    "remoteScopeAll": "എല്ലാ റിമോട്ട് ജോലികളും",
+    "remoteScopeCountry": "രാജ്യം / പ്രദേശം വ്യക്തമാക്കിയത്",
+    "remoteScopeWorldwide": "ലോകമെമ്പാടും (വ്യക്തമായി പറഞ്ഞത്)",
+    "remoteScopeUnspecified": "സ്ഥലം വ്യക്തമാക്കിയിട്ടില്ല",
+    "salaryRangeSliderTitle": "ശമ്പള പരിധി",
+    "disclosedSalaryOnly": "വ്യക്തമാക്കിയ ശമ്പളം മാത്രം",
+    "salaryCurrencyDisclaimer": "ശമ്പള താരതമ്യങ്ങളിൽ സാങ്കൽപ്പിക വിനിമയ നിരക്കുകൾ ഉപയോഗിക്കുന്നില്ല. കൃത്യമായ ഫിൽട്ടറിനായി കറൻസിയും കാലയളവും തിരഞ്ഞെടുക്കുക.",
+    "loadMoreError": "കൂടുതൽ ജോലികൾ ലോഡ് ചെയ്യാനായില്ല."
   },
   "jobDetail": {
     "allJobs": "എല്ലാ ജോലികളും",
@@ -2630,7 +2644,23 @@ export const ml = {
     "mapKeyMissingDesc": "മാപ്പും വിലാസ തിരയലും പ്രവർത്തനക്ഷമമാക്കാൻ നിയന്ത്രിത Geoapify കീ (VITE_GEOAPIFY_API_KEY) ചേർക്കുക. എന്റെ ലൊക്കേഷനും മാനുവൽ കോർഡിനേറ്റുകളും പ്രവർത്തിക്കുന്നത് തുടരും.",
     "mapAriaLabel": "സമീപ ജോലികളുടെ മാപ്പ്",
     "tileLoadWarning": "ചില മാപ്പ് ടൈലുകൾ ലോഡ് ചെയ്യാനായില്ല. നെറ്റ്‌വർക്ക് അല്ലെങ്കിൽ API കീ ഡൊമെയ്ൻ നിയന്ത്രണങ്ങൾ പരിശോധിക്കുക.",
-    "recruiterMapHelper": "ഐച്ഛികം: കൃത്യമായ പൊതു പ്രദേശ കോർഡിനേറ്റുകൾ സജ്ജമാക്കാൻ ജോലിസ്ഥല വിലാസം തിരയുക അല്ലെങ്കിൽ മാപ്പിലെ ചുവന്ന പിൻ ക്ലിക്ക്/വലിച്ചിടുക."
+    "recruiterMapHelper": "ഐച്ഛികം: കൃത്യമായ പൊതു പ്രദേശ കോർഡിനേറ്റുകൾ സജ്ജമാക്കാൻ ജോലിസ്ഥല വിലാസം തിരയുക അല്ലെങ്കിൽ മാപ്പിലെ ചുവന്ന പിൻ ക്ലിക്ക്/വലിച്ചിടുക.",
+    "clusterTooltip": "ഈ പ്രദേശത്ത് {count} ജോലികൾ (സൂം ചെയ്യാൻ ക്ലിക്ക് ചെയ്യുക)",
+    "loadedMarkersBadge": "{loaded} / {total} പിന്നുകൾ",
+    "shrinkMapAria": "മാപ്പ് ഉയരം കുറയ്ക്കുക",
+    "expandMapAria": "മാപ്പ് ഉയരം കൂട്ടുക",
+    "exploreThisArea": "ഈ പ്രദേശം പര്യവേക്ഷണം ചെയ്യുക",
+    "showResultsPanel": "ഫല പാനൽ കാണിക്കുക",
+    "hideResultsPanel": "ഫല പാനൽ മറയ്ക്കുക",
+    "showResultsShort": "ലിസ്റ്റ് കാണിക്കുക",
+    "hideResultsShort": "ലിസ്റ്റ് മറയ്ക്കുക",
+    "viewSwitcherAria": "സമീപ ജോലികളുടെ കാഴ്ച മോഡ്",
+    "mapViewTab": "മാപ്പ് കാഴ്ച",
+    "listViewTab": "ലിസ്റ്റ് കാഴ്ച",
+    "loadedOfTotal": "ആകെ {total}ൽ {loaded} ലോഡ് ചെയ്തു",
+    "noLoadedMatches": "നിലവിൽ ലോഡ് ചെയ്ത ജോലികൾ ഈ ഫിൽട്ടറുകളുമായി പൊരുത്തപ്പെടുന്നില്ല.",
+    "loadingMore": "കൂടുതൽ ജോലികൾ ലോഡ് ചെയ്യുന്നു...",
+    "loadMore": "കൂടുതൽ ജോലികൾ ലോഡ് ചെയ്യുക ({remaining} ബാക്കി)"
   },
   "contactAgent": {
     "title": "റിക്രൂട്ടർ കോൺടാക്ട് ഏജന്റ്",

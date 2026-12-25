@@ -25,11 +25,16 @@ export function LocationPicker({
   radiusKm = 100,
   showRadius = false,
   jobs = [],
+  totalResultsCount = null,
+  savedJobIds = null,
   selectedJobId = null,
   addressLabel = '',
   onChangeLocation,
   onSelectJob,
+  onToggleSaveJob,
+  onExploreArea,
   onManualCoordinateChange,
+  allowExpand = true,
   mapHeightClass = 'h-[360px] sm:h-[420px]',
   showAdvancedDefault = false,
   hideAdvanced = false,
@@ -264,9 +269,14 @@ export function LocationPicker({
           radiusKm={radiusKm}
           showRadius={showRadius}
           jobs={jobs}
+          totalResultsCount={totalResultsCount}
+          savedJobIds={savedJobIds}
           selectedJobId={selectedJobId}
           onSelectLocation={handleMapSelect}
           onSelectJob={onSelectJob}
+          onToggleSaveJob={onToggleSaveJob}
+          onExploreArea={onExploreArea}
+          allowExpand={allowExpand}
           heightClass={mapHeightClass}
         />
       </Suspense>

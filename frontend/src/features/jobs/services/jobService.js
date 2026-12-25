@@ -187,8 +187,11 @@ export async function searchPublishedJobs({
   postalCode = '',
   employmentType = '',
   workMode = '',
+  remoteScope = '',
   salaryMin = '',
   salaryMax = '',
+  currencyCode = '',
+  disclosedSalaryOnly = false,
   paymentFrequency = '',
   urgentOnly = false,
   datePosted = '',
@@ -318,6 +321,21 @@ export async function searchPublishedJobs({
   if (postalCode.trim()) query = query.ilike('postal_code', `${sanitizeOrTerm(postalCode)}%`);
   if (employmentType) query = query.eq('employment_type', employmentType);
   if (workMode) query = query.eq('work_mode', workMode);
+  if (workMode === 'REMOTE' && remoteScope) {
+    if (remoteScope === 'worldwide') {
+      query = query.or(
+        'description.ilike.%worldwide%,description.ilike.%work from anywhere%,description.ilike.%global remote%,requirements.ilike.%worldwide%'
+      );
+    } else if (remoteScope === 'country') {
+      query = query.not('country_code', 'is', null);
+    } else if (remoteScope === 'unspecified') {
+      query = query.is('country_code', null);
+    }
+  }
+  if (currencyCode) query = query.eq('currency_code', currencyCode);
+  if (disclosedSalaryOnly) {
+    query = query.or('salary_min.not.is.null,salary_max.not.is.null');
+  }
   if (paymentFrequency) query = query.eq('payment_frequency', paymentFrequency);
   if (urgentOnly) query = query.eq('urgent', true);
   if (datePosted) {

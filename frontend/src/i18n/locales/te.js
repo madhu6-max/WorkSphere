@@ -109,7 +109,11 @@ export const te = {
     "resetFilters": "ఫిల్టర్లను రీసెట్ చేయండి",
     "backHome": "హోమ్‌కు తిరిగి వెళ్ళండి",
     "remove": "తొలగించండి",
-    "openVerification": "ధృవీకరణ తెరవండి"
+    "openVerification": "ధృవీకరణ తెరవండి",
+    "removeCompareAria": "పోలిక నుండి తొలగించండి",
+    "addCompareAria": "పోలికకు జోడించండి",
+    "removeSavedAria": "సేవ్ చేసిన ఉద్యోగాల నుండి తొలగించండి",
+    "saveJobAria": "ఉద్యోగాన్ని సేవ్ చేయండి"
   },
   "common": {
     "languageSelectorLabel": "ఇంటర్‌ఫేస్ భాష",
@@ -150,7 +154,8 @@ export const te = {
     "cancel": "రద్దు చేయండి",
     "restoringSession": "సెషన్ పునరుద్ధరిస్తోంది...",
     "loadingApp": "WORKSPHERE లోడ్ అవుతోంది...",
-    "closeModal": "విండో మూసివేయండి"
+    "closeModal": "విండో మూసివేయండి",
+    "any": "ఏదైనా"
   },
   "enums": {
     "FULL_TIME": "పూర్తి సమయం",
@@ -596,7 +601,16 @@ export const te = {
     "checksNeeded": "తనిఖీలు అవసరం",
     "searchSkillsPlaceholder": "ట్రేడ్‌లు, డ్రైవింగ్, ఆరోగ్యసేవ, IT మొదలైన వాటిలో నైపుణ్యాలను వెతకండి...",
     "searchSkillsAria": "ఉద్యోగ నైపుణ్యాలను వెతకండి",
-    "selectedSkillLevels": "ఎంచుకున్న నైపుణ్య స్థాయిలు"
+    "selectedSkillLevels": "ఎంచుకున్న నైపుణ్య స్థాయిలు",
+    "remoteScopeLabel": "రిమోట్ అర్హత",
+    "remoteScopeAll": "అన్ని రిమోట్ ఉద్యోగాలు",
+    "remoteScopeCountry": "దేశం / ప్రాంతం పేర్కొనబడింది",
+    "remoteScopeWorldwide": "ప్రపంచవ్యాప్తం (స్పష్టంగా పేర్కొన్నది)",
+    "remoteScopeUnspecified": "స్థానం పేర్కొనబడలేదు",
+    "salaryRangeSliderTitle": "జీత పరిధి",
+    "disclosedSalaryOnly": "వెల్లడించిన జీతం మాత్రమే",
+    "salaryCurrencyDisclaimer": "జీత పోలికలలో కల్పిత మారకం రేట్లు ఉపయోగించబడవు. ఖచ్చితమైన ఫిల్టర్ కోసం కరెన్సీ మరియు చెల్లింపు కాలాన్ని ఎంచుకోండి.",
+    "loadMoreError": "మరిన్ని ఉద్యోగాలను లోడ్ చేయడం సాధ్యం కాలేదు."
   },
   "jobDetail": {
     "allJobs": "అన్ని ఉద్యోగాలు",
@@ -2630,7 +2644,23 @@ export const te = {
     "mapKeyMissingDesc": "మ్యాప్ టైల్స్ మరియు చిరునామా శోధన కోసం పరిమిత Geoapify కీ (VITE_GEOAPIFY_API_KEY) జోడించండి. నా లొకేషన్ మరియు మాన్యువల్ కోఆర్డినేట్‌లు పనిచేస్తూనే ఉంటాయి.",
     "mapAriaLabel": "ఇంటరాక్టివ్ సమీప ఉద్యోగాల మ్యాప్",
     "tileLoadWarning": "కొన్ని మ్యాప్ టైల్స్ లోడ్ కాలేదు. నెట్‌వర్క్ లేదా API కీ డొమైన్ పరిమితులను తనిఖీ చేయండి.",
-    "recruiterMapHelper": "ఐచ్ఛికం: ఖచ్చితమైన పబ్లిక్ ప్రాంత కోఆర్డినేట్‌లను సెట్ చేయడానికి కార్యాలయ చిరునామాను శోధించండి లేదా మ్యాప్‌లో ఎరుపు పిన్‌ను క్లిక్/లాగండి."
+    "recruiterMapHelper": "ఐచ్ఛికం: ఖచ్చితమైన పబ్లిక్ ప్రాంత కోఆర్డినేట్‌లను సెట్ చేయడానికి కార్యాలయ చిరునామాను శోధించండి లేదా మ్యాప్‌లో ఎరుపు పిన్‌ను క్లిక్/లాగండి.",
+    "clusterTooltip": "ఈ ప్రాంతంలో {count} ఉద్యోగాలు (జూమ్ చేయడానికి క్లిక్ చేయండి)",
+    "loadedMarkersBadge": "{loaded} / {total} పిన్‌లు",
+    "shrinkMapAria": "మ్యాప్ ఎత్తు తగ్గించండి",
+    "expandMapAria": "మ్యాప్ ఎత్తు పెంచండి",
+    "exploreThisArea": "ఈ ప్రాంతాన్ని అన్వేషించండి",
+    "showResultsPanel": "ఫలితాల ప్యానెల్ చూపండి",
+    "hideResultsPanel": "ఫలితాల ప్యానెల్ దాచండి",
+    "showResultsShort": "జాబితా చూపండి",
+    "hideResultsShort": "జాబితా దాచండి",
+    "viewSwitcherAria": "సమీప ఉద్యోగాల వీక్షణ మోడ్",
+    "mapViewTab": "మ్యాప్ వీక్షణ",
+    "listViewTab": "జాబితా వీక్షణ",
+    "loadedOfTotal": "మొత్తం {total}లో {loaded} లోడ్ చేయబడినవి",
+    "noLoadedMatches": "ప్రస్తుతం లోడ్ చేసిన ఉద్యోగాలు ఈ ఫిల్టర్‌లకు సరిపోలడం లేదు.",
+    "loadingMore": "మరిన్ని ఉద్యోగాలు లోడ్ అవుతున్నాయి...",
+    "loadMore": "మరిన్ని ఉద్యోగాలు లోడ్ చేయండి ({remaining} మిగిలాయి)"
   },
   "contactAgent": {
     "title": "రిక్రూటర్ కాంటాక్ట్ ఏజెంట్",

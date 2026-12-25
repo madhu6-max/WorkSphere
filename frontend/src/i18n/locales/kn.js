@@ -109,7 +109,11 @@ export const kn = {
     "resetFilters": "ಫಿಲ್ಟರ್ ಮರುಹೊಂದಿಸಿ",
     "backHome": "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
     "remove": "ತೆಗೆದುಹಾಕಿ",
-    "openVerification": "ಪರಿಶೀಲನೆ ತೆರೆಯಿರಿ"
+    "openVerification": "ಪರಿಶೀಲನೆ ತೆರೆಯಿರಿ",
+    "removeCompareAria": "ಹೋಲಿಕೆಯಿಂದ ತೆಗೆದುಹಾಕಿ",
+    "addCompareAria": "ಹೋಲಿಕೆಗೆ ಸೇರಿಸಿ",
+    "removeSavedAria": "ಉಳಿಸಿದ ಉದ್ಯೋಗಗಳಿಂದ ತೆಗೆದುಹಾಕಿ",
+    "saveJobAria": "ಉದ್ಯೋಗ ಉಳಿಸಿ"
   },
   "common": {
     "languageSelectorLabel": "ಇಂಟರ್ಫೇಸ್ ಭಾಷೆ",
@@ -150,7 +154,8 @@ export const kn = {
     "cancel": "ರದ್ದುಮಾಡಿ",
     "restoringSession": "ಸೆಷನ್ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ...",
     "loadingApp": "WORKSPHERE ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
-    "closeModal": "ವಿಂಡೋ ಮುಚ್ಚಿ"
+    "closeModal": "ವಿಂಡೋ ಮುಚ್ಚಿ",
+    "any": "ಯಾವುದಾದರೂ"
   },
   "enums": {
     "FULL_TIME": "ಪೂರ್ಣಾವಧಿ",
@@ -596,7 +601,16 @@ export const kn = {
     "checksNeeded": "ತಪಾಸಣೆಗಳು ಅಗತ್ಯ",
     "searchSkillsPlaceholder": "ಟ್ರೇಡ್, ಡ್ರೈವಿಂಗ್, ಆರೋಗ್ಯಸೇವೆ, IT ಇತ್ಯಾದಿಗಳಲ್ಲಿ ಕೌಶಲ್ಯಗಳನ್ನು ಹುಡುಕಿ...",
     "searchSkillsAria": "ಉದ್ಯೋಗ ಕೌಶಲ್ಯಗಳನ್ನು ಹುಡುಕಿ",
-    "selectedSkillLevels": "ಆಯ್ಕೆಮಾಡಿದ ಕೌಶಲ್ಯ ಮಟ್ಟಗಳು"
+    "selectedSkillLevels": "ಆಯ್ಕೆಮಾಡಿದ ಕೌಶಲ್ಯ ಮಟ್ಟಗಳು",
+    "remoteScopeLabel": "ರಿಮೋಟ್ ಅರ್ಹತೆ",
+    "remoteScopeAll": "ಎಲ್ಲಾ ರಿಮೋಟ್ ಉದ್ಯೋಗಗಳು",
+    "remoteScopeCountry": "ದೇಶ / ಪ್ರದೇಶ ನಿರ್ದಿಷ್ಟ",
+    "remoteScopeWorldwide": "ವಿಶ್ವವ್ಯಾಪಿ (ಸ್ಪಷ್ಟವಾಗಿ ನಮೂದಿಸಿದ)",
+    "remoteScopeUnspecified": "ಸ್ಥಳ ನಿರ್ದಿಷ್ಟಪಡಿಸಿಲ್ಲ",
+    "salaryRangeSliderTitle": "ವೇತನ ಶ್ರೇಣಿ",
+    "disclosedSalaryOnly": "ಪ್ರಕಟಿತ ವೇತನ ಮಾತ್ರ",
+    "salaryCurrencyDisclaimer": "ವೇತನ ಹೋಲಿಕೆಗಳಲ್ಲಿ ಕಾಲ್ಪನಿಕ ವಿನಿಮಯ ದರಗಳನ್ನು ಬಳಸುವುದಿಲ್ಲ. ನಿಖರ ಫಿಲ್ಟರ್‌ಗಾಗಿ ಕರೆನ್ಸಿ ಮತ್ತು ಅವಧಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "loadMoreError": "ಇನ್ನಷ್ಟು ಉದ್ಯೋಗಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
   },
   "jobDetail": {
     "allJobs": "ಎಲ್ಲಾ ಉದ್ಯೋಗಗಳು",
@@ -2630,7 +2644,23 @@ export const kn = {
     "mapKeyMissingDesc": "ನಕ್ಷೆ ಮತ್ತು ವಿಳಾಸ ಹುಡುಕಾಟಕ್ಕಾಗಿ ನಿರ್ಬಂಧಿತ Geoapify ಕೀ (VITE_GEOAPIFY_API_KEY) ಸೇರಿಸಿ. ನನ್ನ ಸ್ಥಳ ಮತ್ತು ಹಸ್ತಚಾಲಿತ ನಿರ್ದೇಶಾಂಕಗಳು ಇನ್ನೂ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ.",
     "mapAriaLabel": "ಹತ್ತಿರದ ಉದ್ಯೋಗಗಳ ನಕ್ಷೆ",
     "tileLoadWarning": "ಕೆಲವು ನಕ್ಷೆ ಟೈಲ್‌ಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ನೆಟ್‌ವರ್ಕ್ ಅಥವಾ API ಕೀ ಡೊಮೇನ್ ನಿರ್ಬಂಧಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
-    "recruiterMapHelper": "ಐಚ್ಛಿಕ: ನಿಖರ ಸಾರ್ವಜನಿಕ ಪ್ರದೇಶ ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಹೊಂದಿಸಲು ಕೆಲಸದ ಸ್ಥಳದ ವಿಳಾಸ ಹುಡುಕಿ ಅಥವಾ ನಕ್ಷೆಯಲ್ಲಿ ಕೆಂಪು ಪಿನ್ ಕ್ಲಿಕ್/ಎಳೆಯಿರಿ."
+    "recruiterMapHelper": "ಐಚ್ಛಿಕ: ನಿಖರ ಸಾರ್ವಜನಿಕ ಪ್ರದೇಶ ನಿರ್ದೇಶಾಂಕಗಳನ್ನು ಹೊಂದಿಸಲು ಕೆಲಸದ ಸ್ಥಳದ ವಿಳಾಸ ಹುಡುಕಿ ಅಥವಾ ನಕ್ಷೆಯಲ್ಲಿ ಕೆಂಪು ಪಿನ್ ಕ್ಲಿಕ್/ಎಳೆಯಿರಿ.",
+    "clusterTooltip": "ಈ ಪ್ರದೇಶದಲ್ಲಿ {count} ಉದ್ಯೋಗಗಳು (ಝೂಮ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ)",
+    "loadedMarkersBadge": "{loaded} / {total} ಪಿನ್‌ಗಳು",
+    "shrinkMapAria": "ನಕ್ಷೆಯ ಎತ್ತರ ಕಡಿಮೆ ಮಾಡಿ",
+    "expandMapAria": "ನಕ್ಷೆಯ ಎತ್ತರ ಹೆಚ್ಚಿಸಿ",
+    "exploreThisArea": "ಈ ಪ್ರದೇಶವನ್ನು ಅನ್ವೇಷಿಸಿ",
+    "showResultsPanel": "ಫಲಿತಾಂಶ ಫಲಕ ತೋರಿಸಿ",
+    "hideResultsPanel": "ಫಲಿತಾಂಶ ಫಲಕ ಮರೆಮಾಡಿ",
+    "showResultsShort": "ಪಟ್ಟಿ ತೋರಿಸಿ",
+    "hideResultsShort": "ಪಟ್ಟಿ ಮರೆಮಾಡಿ",
+    "viewSwitcherAria": "ಹತ್ತಿರದ ಉದ್ಯೋಗಗಳ ನೋಟದ ಮೋಡ್",
+    "mapViewTab": "ನಕ್ಷೆ ನೋಟ",
+    "listViewTab": "ಪಟ್ಟಿ ನೋಟ",
+    "loadedOfTotal": "ಒಟ್ಟು {total}ರಲ್ಲಿ {loaded} ಲೋಡ್ ಆಗಿವೆ",
+    "noLoadedMatches": "ಪ್ರಸ್ತುತ ಲೋಡ್ ಮಾಡಿದ ಉದ್ಯೋಗಗಳು ಈ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.",
+    "loadingMore": "ಇನ್ನಷ್ಟು ಉದ್ಯೋಗಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ...",
+    "loadMore": "ಇನ್ನಷ್ಟು ಉದ್ಯೋಗಗಳನ್ನು ಲೋಡ್ ಮಾಡಿ ({remaining} ಬಾಕಿ)"
   },
   "contactAgent": {
     "title": "ನೇಮಕಾತಿದಾರ ಸಂಪರ್ಕ ಏಜೆಂಟ್",

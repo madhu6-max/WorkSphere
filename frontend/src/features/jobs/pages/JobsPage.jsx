@@ -7,7 +7,9 @@ import {
   Clock,
   GitCompare,
   Info,
+  Loader2,
   MapPin,
+  RotateCcw,
   SlidersHorizontal,
   Sparkles,
   Users,
@@ -21,7 +23,6 @@ import { Button } from '../../../shared/components/common/Button';
 import { Card } from '../../../shared/components/common/Card';
 import { EmptyState } from '../../../shared/components/common/EmptyState';
 import { Input } from '../../../shared/components/common/Input';
-import { LoadingState } from '../../../shared/components/common/LoadingState';
 import { PageHeader } from '../../../shared/components/common/PageHeader';
 import { SearchableSelect } from '../../../shared/components/common/SearchableSelect';
 import { Select } from '../../../shared/components/common/Select';
@@ -98,6 +99,9 @@ export function JobsPage() {
   const [savingMap, setSavingMap] = useState({});
   const [comparingMap, setComparingMap] = useState({});
   const [actionError, setActionError] = useState('');
+  const [reloadTick, setReloadTick] = useState(0);
+  const [appendedJobs, setAppendedJobs] = useState({ baseKey: null, items: [] });
+  const [loadingMore, setLoadingMore] = useState(false);
 
   const filters = useMemo(
     () => ({
@@ -112,9 +116,11 @@ export function JobsPage() {
       postalCode: searchParams.get('postalCode') || '',
       employmentType: searchParams.get('employmentType') || '',
       workMode: searchParams.get('workMode') || '',
+      remoteScope: searchParams.get('remoteScope') || '',
       salaryMin: searchParams.get('salaryMin') || '',
       salaryMax: searchParams.get('salaryMax') || '',
       targetCurrency: searchParams.get('targetCurrency') || '',
+      disclosedSalaryOnly: searchParams.get('disclosedSalary') === 'true',
       paymentFrequency: searchParams.get('paymentFrequency') || '',
       urgentOnly: searchParams.get('urgent') === 'true',
       datePosted: searchParams.get('datePosted') || '',
@@ -194,8 +200,9 @@ export function JobsPage() {
         hasContext: Boolean(effectiveMatchContext),
         targetMinSalary: effectiveMatchContext?.targetMinSalary || '',
         targetCurrency: effectiveMatchContext?.targetCurrency || '',
+        reloadTick,
       }),
-    [filters, userId, effectiveMatchContext]
+    [filters, userId, effectiveMatchContext, reloadTick]
   );
 
   useEffect(() => {
@@ -203,6 +210,7 @@ export function JobsPage() {
 
     searchPublishedJobs({
       ...filters,
+      currencyCode: filters.targetCurrency || '',
       excludeRecruiterId: userId || '',
       excludeUnavailable: true,
       pageSize: PAGE_SIZE,
@@ -400,6 +408,56 @@ export function JobsPage() {
     }
   };
 
+  const handleLoadMore = async () => {
+    if (loadingMore || isJobsLoading) return;
+    const extraCount = appendedJobs.baseKey === filterKey ? appendedJobs.items.length : 0;
+    const nextPage = filters.page + Math.floor((extraCount + PAGE_SIZE - 1) / PAGE_SIZE) + 1;
+    setLoadingMore(true);
+    try {
+      const { jobs: moreJobs } = await searchPublishedJobs({
+        ...filters,
+        currencyCode: filters.targetCurrency || '',
+        excludeRecruiterId: userId || '',
+        excludeUnavailable: true,
+        page: nextPage,
+        pageSize: PAGE_SIZE,
+        skipPagination: false,
+      });
+      setAppendedJobs((prev) => {
+        const existing = prev.baseKey === filterKey ? prev.items : [];
+        const seen = new Set([...jobsState.jobs, ...existing].map((entry) => entry.job.id));
+        const additions = [];
+        for (const job of moreJobs) {
+          if (!seen.has(job.id)) {
+            seen.add(job.id);
+            additions.push({
+              job,
+              match: effectiveMatchContext ? computeJobMatch(job, effectiveMatchContext) : null,
+            });
+          }
+        }
+        return { baseKey: filterKey, items: [...existing, ...additions] };
+      });
+    } catch (err) {
+      setActionError(err?.message || t('jobs.loadMoreError', 'Unable to load more jobs.'));
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
+  const displayedJobItems = useMemo(() => {
+    const extra = appendedJobs.baseKey === filterKey ? appendedJobs.items : [];
+    if (extra.length === 0) return jobsState.jobs;
+    const seen = new Set();
+    const merged = [];
+    for (const entry of [...jobsState.jobs, ...extra]) {
+      if (seen.has(entry.job.id)) continue;
+      seen.add(entry.job.id);
+      merged.push(entry);
+    }
+    return merged;
+  }, [jobsState.jobs, appendedJobs, filterKey]);
+
   const totalPages = Math.max(1, Math.ceil(jobsState.totalCount / PAGE_SIZE));
   const savedSet = useMemo(() => new Set(savedJobIds), [savedJobIds]);
   const compareSet = useMemo(() => new Set(comparisonJobIds), [comparisonJobIds]);
@@ -412,9 +470,11 @@ export function JobsPage() {
     filters.locality,
     filters.employmentType,
     filters.workMode,
+    filters.remoteScope,
     filters.salaryMin,
     filters.salaryMax,
     filters.targetCurrency,
+    filters.disclosedSalaryOnly,
     filters.paymentFrequency,
     filters.urgentOnly,
     filters.datePosted,
@@ -680,8 +740,28 @@ export function JobsPage() {
                   label: formatEnumLabel(m, t),
                 })),
               ]}
-              onChange={(e) => updateParams({ workMode: e.target.value })}
+              onChange={(e) =>
+                updateParams({
+                  workMode: e.target.value,
+                  remoteScope: e.target.value === 'REMOTE' ? filters.remoteScope : '',
+                })
+              }
             />
+
+            {filters.workMode === 'REMOTE' ? (
+              <Select
+                name="remoteScope"
+                label={t('jobs.remoteScopeLabel', 'Remote Eligibility')}
+                value={filters.remoteScope}
+                options={[
+                  { value: '', label: t('jobs.remoteScopeAll', 'All remote jobs') },
+                  { value: 'country', label: t('jobs.remoteScopeCountry', 'Country / region specified') },
+                  { value: 'worldwide', label: t('jobs.remoteScopeWorldwide', 'Worldwide (explicitly stated)') },
+                  { value: 'unspecified', label: t('jobs.remoteScopeUnspecified', 'Location unspecified') },
+                ]}
+                onChange={(e) => updateParams({ remoteScope: e.target.value })}
+              />
+            ) : null}
 
             <Select
               name="paymentFrequency"
@@ -845,6 +925,117 @@ export function JobsPage() {
               ]}
               onChange={(e) => updateParams({ shift: e.target.value })}
             />
+
+            <div className="space-y-2 rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] p-3 sm:col-span-2 lg:col-span-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-[var(--ws-text)]">
+                  {t('jobs.salaryRangeSliderTitle', 'Salary Range')}
+                  {filters.targetCurrency || (filters.countryCode === 'IN' ? 'INR' : '') ? (
+                    <span className="ms-1.5 font-normal text-[var(--ws-text-muted)]">
+                      ({filters.targetCurrency || 'INR'}
+                      {filters.paymentFrequency ? ` · ${formatEnumLabel(filters.paymentFrequency, t)}` : ''})
+                    </span>
+                  ) : null}
+                </p>
+                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => updateParams({ targetCurrency: 'INR' })}
+                    className={`rounded-md border px-2 py-0.5 font-medium transition-colors cursor-pointer ${
+                      (filters.targetCurrency || (filters.countryCode === 'IN' ? 'INR' : '')) === 'INR'
+                        ? 'border-[var(--ws-accent)] bg-[var(--ws-accent-subtle)] text-[var(--ws-accent-text)]'
+                        : 'border-[var(--ws-border)] bg-[var(--ws-surface)] text-[var(--ws-text-secondary)]'
+                    }`}
+                  >
+                    INR
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateParams({
+                        paymentFrequency: filters.paymentFrequency === 'MONTHLY' ? '' : 'MONTHLY',
+                      })
+                    }
+                    className={`rounded-md border px-2 py-0.5 font-medium transition-colors cursor-pointer ${
+                      filters.paymentFrequency === 'MONTHLY'
+                        ? 'border-[var(--ws-accent)] bg-[var(--ws-accent-subtle)] text-[var(--ws-accent-text)]'
+                        : 'border-[var(--ws-border)] bg-[var(--ws-surface)] text-[var(--ws-text-secondary)]'
+                    }`}
+                  >
+                    {formatEnumLabel('MONTHLY', t)}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateParams({
+                        paymentFrequency: filters.paymentFrequency === 'YEARLY' ? '' : 'YEARLY',
+                      })
+                    }
+                    className={`rounded-md border px-2 py-0.5 font-medium transition-colors cursor-pointer ${
+                      filters.paymentFrequency === 'YEARLY'
+                        ? 'border-[var(--ws-accent)] bg-[var(--ws-accent-subtle)] text-[var(--ws-accent-text)]'
+                        : 'border-[var(--ws-border)] bg-[var(--ws-surface)] text-[var(--ws-text-secondary)]'
+                    }`}
+                  >
+                    {formatEnumLabel('YEARLY', t)}
+                  </button>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--ws-text-secondary)]">
+                    <input
+                      type="checkbox"
+                      checked={filters.disclosedSalaryOnly}
+                      onChange={(e) =>
+                        updateParams({ disclosedSalary: e.target.checked ? 'true' : '' })
+                      }
+                      className="h-3.5 w-3.5 rounded border-[var(--ws-border-strong)]"
+                    />
+                    <span>{t('jobs.disclosedSalaryOnly', 'Disclosed salary only')}</span>
+                  </label>
+                </div>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="space-y-1 text-[11px] font-medium text-[var(--ws-text-muted)]">
+                  <span>
+                    {t('jobs.salaryMinLabel', 'Min Salary')}: {filters.salaryMin || '0'}
+                  </span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={filters.paymentFrequency === 'YEARLY' ? 2500000 : 200000}
+                    step={filters.paymentFrequency === 'YEARLY' ? 25000 : 2000}
+                    value={Number(filters.salaryMin) || 0}
+                    aria-label={t('jobs.salaryMinLabel', 'Min Salary')}
+                    onChange={(e) =>
+                      updateParams({ salaryMin: Number(e.target.value) > 0 ? e.target.value : '' })
+                    }
+                    className="w-full accent-[var(--ws-accent)]"
+                  />
+                </label>
+                <label className="space-y-1 text-[11px] font-medium text-[var(--ws-text-muted)]">
+                  <span>
+                    {t('jobs.salaryMaxLabel', 'Max Salary')}:{' '}
+                    {filters.salaryMax || t('common.any', 'Any')}
+                  </span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={filters.paymentFrequency === 'YEARLY' ? 2500000 : 200000}
+                    step={filters.paymentFrequency === 'YEARLY' ? 25000 : 2000}
+                    value={Number(filters.salaryMax) || 0}
+                    aria-label={t('jobs.salaryMaxLabel', 'Max Salary')}
+                    onChange={(e) =>
+                      updateParams({ salaryMax: Number(e.target.value) > 0 ? e.target.value : '' })
+                    }
+                    className="w-full accent-[var(--ws-accent)]"
+                  />
+                </label>
+              </div>
+              <p className="text-[11px] text-[var(--ws-text-muted)]">
+                {t(
+                  'jobs.salaryCurrencyDisclaimer',
+                  'Salary comparisons never invent exchange rates. Select a currency and pay period for exact filtering.'
+                )}
+              </p>
+            </div>
           </div>
 
           <div className="border-t border-slate-100 pt-4">
@@ -1024,6 +1215,46 @@ export function JobsPage() {
               <X className="h-3 w-3" aria-hidden="true" />
             </button>
           ) : null}
+          {filters.disclosedSalaryOnly ? (
+            <button
+              type="button"
+              onClick={() => updateParams({ disclosedSalary: '' })}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200"
+            >
+              {t('jobs.disclosedSalaryOnly', 'Disclosed salary only')}
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          ) : null}
+          {filters.remoteScope ? (
+            <button
+              type="button"
+              onClick={() => updateParams({ remoteScope: '' })}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-xs font-medium text-violet-800 hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200"
+            >
+              {t('jobs.remoteScopeLabel', 'Remote Eligibility')}: {filters.remoteScope}
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          ) : null}
+          {filters.countryCode ? (
+            <button
+              type="button"
+              onClick={() => updateParams({ country: '' })}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ws-text-secondary)] hover:bg-[var(--ws-border)]"
+            >
+              {t('jobs.countryLabel', 'Country')}: {filters.countryCode}
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          ) : null}
+          {filters.city ? (
+            <button
+              type="button"
+              onClick={() => updateParams({ city: '' })}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ws-text-secondary)] hover:bg-[var(--ws-border)]"
+            >
+              {t('jobs.cityLabel', 'City')}: {filters.city}
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          ) : null}
           {filters.q || filters.location || activeFilterCount > 0 ? (
             <button
               type="button"
@@ -1047,14 +1278,14 @@ export function JobsPage() {
               ? t('location.hideMapBtn', 'Hide Map View')
               : t('location.showMapBtn', 'Map View')}
           </Button>
-          <label htmlFor="jobs-sort" className="text-xs font-medium text-slate-600">
+          <label htmlFor="jobs-sort" className="text-xs font-medium text-[var(--ws-text-muted)]">
             {t('jobs.sortByLabel', 'Sort by')}:
           </label>
           <select
             id="jobs-sort"
             value={filters.sortBy}
             onChange={(e) => updateParams({ sort: e.target.value })}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0A66C2] focus:outline-none"
+            className="rounded-lg border border-[var(--ws-border-strong)] bg-[var(--ws-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ws-text)] focus:border-[var(--ws-accent)] focus:outline-none"
           >
             <option value="newest">{t('jobs.sortNewest', 'Newest')}</option>
             <option value="urgent_first">{t('jobs.sortUrgentFirst', 'Urgent Hiring First')}</option>
@@ -1096,13 +1327,42 @@ export function JobsPage() {
 
       {/* Job Feed */}
       {isJobsLoading ? (
-        <LoadingState fullHeight label={t('jobs.searchingJobs', 'Searching published jobs...')} />
-      ) : jobsState.error ? (
-        <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
-          <p>{jobsState.error}</p>
+        <div className="space-y-3" aria-busy="true" aria-label={t('jobs.searchingJobs', 'Searching published jobs...')}>
+          {[1, 2, 3].map((idx) => (
+            <div
+              key={idx}
+              className="animate-pulse space-y-3 rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface)] p-5"
+            >
+              <div className="flex flex-wrap gap-2">
+                <div className="h-5 w-20 rounded-full bg-[var(--ws-surface-subtle)]" />
+                <div className="h-5 w-24 rounded-full bg-[var(--ws-surface-subtle)]" />
+              </div>
+              <div className="h-5 w-2/3 rounded bg-[var(--ws-surface-subtle)]" />
+              <div className="h-3.5 w-1/2 rounded bg-[var(--ws-surface-subtle)]" />
+              <div className="h-3.5 w-4/5 rounded bg-[var(--ws-surface-subtle)]" />
+            </div>
+          ))}
         </div>
-      ) : jobsState.jobs.length === 0 ? (
+      ) : jobsState.error ? (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--ws-danger-border)] bg-[var(--ws-danger-bg)] p-4 text-sm text-[var(--ws-danger-text)]"
+        >
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <p>{jobsState.error}</p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            leftIcon={RotateCcw}
+            onClick={() => setReloadTick((n) => n + 1)}
+          >
+            {t('buttons.retry', 'Retry')}
+          </Button>
+        </div>
+      ) : displayedJobItems.length === 0 ? (
         <EmptyState
           icon={Briefcase}
           title={t('jobs.noJobsTitle', 'No matching jobs found')}
@@ -1120,7 +1380,7 @@ export function JobsPage() {
         />
       ) : (
         <div className="space-y-4">
-          {jobsState.jobs.map(({ job, match }) => (
+          {displayedJobItems.map(({ job, match }) => (
             <JobCard
               key={job.id}
               job={job}
@@ -1135,10 +1395,33 @@ export function JobsPage() {
             />
           ))}
 
+          {!usesMatchEngineFilterOrSort && displayedJobItems.length < jobsState.totalCount ? (
+            <div className="flex justify-center pt-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                leftIcon={loadingMore ? Loader2 : ChevronRight}
+                disabled={loadingMore}
+                onClick={handleLoadMore}
+              >
+                {loadingMore
+                  ? t('nearby.loadingMore', 'Loading more jobs...')
+                  : t('nearby.loadMore', 'Load more jobs ({remaining} remaining)', {
+                      remaining: Math.max(0, jobsState.totalCount - displayedJobItems.length),
+                    })}
+              </Button>
+            </div>
+          ) : null}
+
           {totalPages > 1 ? (
-            <div className="flex items-center justify-between border-t border-slate-200 pt-4">
-              <p className="text-xs text-slate-600">
-                Page <strong>{filters.page}</strong> of <strong>{totalPages}</strong>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ws-border)] pt-4">
+              <p className="text-xs text-[var(--ws-text-muted)]">
+                {t('nearby.loadedOfTotal', 'Showing {loaded} loaded of {total} matching', {
+                  loaded: displayedJobItems.length,
+                  total: jobsState.totalCount,
+                })}{' '}
+                · Page <strong>{filters.page}</strong> / <strong>{totalPages}</strong>
               </p>
               <div className="flex items-center gap-2">
                 <Button

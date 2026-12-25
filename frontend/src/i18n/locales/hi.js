@@ -109,7 +109,11 @@ export const hi = {
     "resetFilters": "फ़िल्टर रीसेट करें",
     "backHome": "होम पर वापस जाएं",
     "remove": "हटाएं",
-    "openVerification": "सत्यापन खोलें"
+    "openVerification": "सत्यापन खोलें",
+    "removeCompareAria": "तुलना से हटाएं",
+    "addCompareAria": "तुलना में जोड़ें",
+    "removeSavedAria": "सहेजी गई नौकरियों से हटाएं",
+    "saveJobAria": "नौकरी सहेजें"
   },
   "common": {
     "languageSelectorLabel": "इंटरफ़ेस भाषा",
@@ -150,7 +154,8 @@ export const hi = {
     "cancel": "रद्द करें",
     "restoringSession": "सत्र बहाल हो रहा है...",
     "loadingApp": "WORKSPHERE लोड हो रहा है...",
-    "closeModal": "मॉडल बंद करें"
+    "closeModal": "मॉडल बंद करें",
+    "any": "कोई भी"
   },
   "enums": {
     "FULL_TIME": "पूर्णकालिक",
@@ -596,7 +601,16 @@ export const hi = {
     "checksNeeded": "जांच आवश्यक",
     "searchSkillsPlaceholder": "ट्रेड, ड्राइविंग, स्वास्थ्य सेवा, IT आदि में कौशल खोजें...",
     "searchSkillsAria": "नौकरी कौशल खोजें",
-    "selectedSkillLevels": "चयनित कौशल स्तर"
+    "selectedSkillLevels": "चयनित कौशल स्तर",
+    "remoteScopeLabel": "रिमोट पात्रता",
+    "remoteScopeAll": "सभी रिमोट नौकरियां",
+    "remoteScopeCountry": "देश / क्षेत्र निर्दिष्ट",
+    "remoteScopeWorldwide": "विश्वव्यापी (स्पष्ट रूप से लिखित)",
+    "remoteScopeUnspecified": "स्थान अनिर्दिष्ट",
+    "salaryRangeSliderTitle": "वेतन सीमा",
+    "disclosedSalaryOnly": "केवल प्रकाशित वेतन",
+    "salaryCurrencyDisclaimer": "वेतन तुलना में कोई काल्पनिक विनिमय दर उपयोग नहीं की जाती। सटीक फ़िल्टर के लिए मुद्रा और अवधि चुनें।",
+    "loadMoreError": "और नौकरियां लोड नहीं हो सकीं।"
   },
   "jobDetail": {
     "allJobs": "सभी नौकरियां",
@@ -2630,7 +2644,23 @@ export const hi = {
     "mapKeyMissingDesc": "मानचित्र और पता खोज सक्षम करने के लिए प्रतिबंधित Geoapify कुंजी (VITE_GEOAPIFY_API_KEY) जोड़ें। मेरा स्थान और मैन्युअल निर्देशांक अभी भी काम करते हैं।",
     "mapAriaLabel": "इंटरैक्टिव नज़दीकी नौकरियां मानचित्र",
     "tileLoadWarning": "कुछ मानचित्र टाइलें लोड नहीं हो सकीं। नेटवर्क या API कुंजी डोमेन प्रतिबंध जांचें।",
-    "recruiterMapHelper": "वैकल्पिक: सटीक सार्वजनिक क्षेत्र निर्देशांक सेट करने के लिए कार्यस्थल का पता खोजें या मानचित्र पर लाल पिन क्लिक/ड्रैग करें।"
+    "recruiterMapHelper": "वैकल्पिक: सटीक सार्वजनिक क्षेत्र निर्देशांक सेट करने के लिए कार्यस्थल का पता खोजें या मानचित्र पर लाल पिन क्लिक/ड्रैग करें।",
+    "clusterTooltip": "इस क्षेत्र में {count} नौकरियां (ज़ूम करने के लिए क्लिक करें)",
+    "loadedMarkersBadge": "{loaded} / {total} पिन",
+    "shrinkMapAria": "मानचित्र की ऊँचाई घटाएं",
+    "expandMapAria": "मानचित्र की ऊँचाई बढ़ाएं",
+    "exploreThisArea": "इस क्षेत्र को खोजें",
+    "showResultsPanel": "परिणाम पैनल दिखाएं",
+    "hideResultsPanel": "परिणाम पैनल छिपाएं",
+    "showResultsShort": "सूची दिखाएं",
+    "hideResultsShort": "सूची छिपाएं",
+    "viewSwitcherAria": "नज़दीकी नौकरियां दृश्य मोड",
+    "mapViewTab": "मानचित्र दृश्य",
+    "listViewTab": "सूची दृश्य",
+    "loadedOfTotal": "{total} में से {loaded} लोड किए गए परिणाम",
+    "noLoadedMatches": "फ़िलहाल लोड की गई नौकरियां इन फ़िल्टरों से मेल नहीं खातीं।",
+    "loadingMore": "और नौकरियां लोड हो रही हैं...",
+    "loadMore": "और नौकरियां लोड करें ({remaining} शेष)"
   },
   "contactAgent": {
     "title": "रिक्रूटर संपर्क एजेंट",
