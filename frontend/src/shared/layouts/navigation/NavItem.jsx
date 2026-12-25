@@ -21,7 +21,7 @@ export function NavItem({ to, label, icon: Icon, badge, end = false, onClick }) 
           : isActive;
 
         return cn(
-          'group flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+          'group flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-[background-color,color] duration-[180ms] ease-out',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ws-focus-ring)]',
           active
             ? 'bg-[var(--ws-accent-subtle)] text-[var(--ws-accent-text)]'

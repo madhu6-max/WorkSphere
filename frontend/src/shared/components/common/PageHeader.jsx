@@ -13,7 +13,7 @@ export function PageHeader({ title, description, badge, actions, className }) {
     >
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-xl font-bold tracking-tight text-[var(--ws-text)] sm:text-2xl">
+          <h1 className="ws-heading-display text-2xl font-bold text-[var(--ws-text)] sm:text-[1.75rem]">
             {title}
           </h1>
           {badge}

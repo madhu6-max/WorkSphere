@@ -40,7 +40,8 @@ export function Button({
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
       className={cn(
-        'inline-flex items-center justify-center whitespace-nowrap transition-all duration-150 active:scale-[0.99]',
+        'inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow,opacity] duration-[180ms] ease-out',
+        'hover:shadow-[var(--ws-shadow-xs)]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
         'disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
         VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,

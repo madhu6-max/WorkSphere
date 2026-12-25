@@ -137,7 +137,7 @@ export function LandingPage() {
                 ) : null}
               </div>
 
-              <h1 className="mt-4 text-3xl font-bold tracking-tight text-[var(--ws-brand-text)] sm:text-4xl lg:text-[44px] lg:leading-[1.12]">
+              <h1 className="ws-heading-display mt-4 text-3xl font-bold text-[var(--ws-brand-text)] sm:text-[2.65rem] lg:text-[3rem]">
                 {t(
                   'landing.heroTitle',
                   'Every Skill Matters. Every Person Deserves an Opportunity.'
@@ -377,7 +377,7 @@ export function LandingPage() {
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ws-teal-text)]">
                 {t('marketplace.quickRoleEyebrow', 'Explore Opportunities')}
               </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[var(--ws-brand-text)]">
+              <h2 className="ws-heading-display mt-1 text-2xl font-bold text-[var(--ws-brand-text)] sm:text-[1.75rem]">
                 {t('marketplace.exploreByRoleTitle', 'Explore jobs by role & industry')}
               </h2>
               <p className="mt-1 text-sm text-[var(--ws-text-muted)]">
@@ -454,7 +454,7 @@ export function LandingPage() {
       {/* 4. Explore by Employment Type & Qualification */}
       <section className="mx-auto max-w-6xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-[var(--ws-brand-text)]">
+          <h2 className="ws-heading-display text-2xl font-bold text-[var(--ws-brand-text)]">
             {t('marketplace.exploreByTypeTitle', 'Explore by employment type')}
           </h2>
           <p className="mt-1 text-sm text-[var(--ws-text-muted)]">
@@ -481,7 +481,7 @@ export function LandingPage() {
         </div>
 
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-[var(--ws-brand-text)]">
+          <h2 className="ws-heading-display text-2xl font-bold text-[var(--ws-brand-text)]">
             {t('marketplace.exploreByQualTitle', 'Explore jobs by qualification')}
           </h2>
           <p className="mt-1 text-sm text-[var(--ws-text-muted)]">
@@ -513,7 +513,7 @@ export function LandingPage() {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-[var(--ws-brand-text)]">
+              <h2 className="ws-heading-display text-2xl font-bold text-[var(--ws-brand-text)] sm:text-[1.75rem]">
                 {t('marketplace.exploreByCityTitle', 'Explore jobs by city & region')}
               </h2>
               <p className="mt-1 text-sm text-[var(--ws-text-muted)]">
@@ -631,7 +631,7 @@ export function LandingPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ws-emerald-text)]">
               {t('marketplace.recruiterHireEyebrow', 'For Employers & Businesses')}
             </p>
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--ws-brand-text)]">
+            <h2 className="ws-heading-display text-2xl font-bold text-[var(--ws-brand-text)] sm:text-[1.75rem]">
               {t('marketplace.recruiterHireTitle', 'Start hiring dependable talent')}
             </h2>
             <p className="text-sm leading-relaxed text-[var(--ws-text-secondary)]">

@@ -68,7 +68,7 @@ export function JobCard({
   const availFactor = match?.factors?.A;
 
   return (
-    <Card padding="md" className="transition-colors hover:border-slate-300">
+    <Card padding="md" className="hover:border-[var(--ws-border-strong)] hover:shadow-[var(--ws-shadow-sm)]">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -103,8 +103,8 @@ export function JobCard({
             ) : null}
           </div>
 
-          <h2 className="mt-2.5 text-base font-semibold text-[#0F2942] sm:text-lg">
-            <Link to={`/jobs/${job.id}`} className="hover:text-[#0A66C2] hover:underline">
+          <h2 className="mt-2.5 text-base font-semibold text-[var(--ws-text)] sm:text-lg">
+            <Link to={`/jobs/${job.id}`} className="transition-colors duration-[180ms] hover:text-[var(--ws-accent-text)] hover:underline">
               {job.title}
             </Link>
           </h2>

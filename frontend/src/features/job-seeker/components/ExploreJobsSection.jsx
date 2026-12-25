@@ -156,7 +156,7 @@ export function ExploreJobsSection() {
         <div>
           <h2
             id="explore-jobs-heading"
-            className="text-lg font-bold tracking-tight text-[var(--ws-text)] sm:text-xl"
+            className="ws-heading-display text-xl font-bold text-[var(--ws-text)] sm:text-2xl"
           >
             {t('exploreJobs.heading', 'Explore Jobs')}
           </h2>
@@ -187,7 +187,7 @@ export function ExploreJobsSection() {
               key={card.id}
               to={card.to}
               data-explore-card={card.id}
-              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--ws-border)] bg-slate-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ws-accent)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ws-accent)]"
+              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--ws-border)] bg-slate-900 shadow-sm transition-[transform,border-color,box-shadow] duration-[200ms] ease-out hover:-translate-y-0.5 hover:border-[var(--ws-accent)] hover:shadow-[var(--ws-shadow-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ws-accent)]"
             >
               <img
                 src={card.image}
@@ -196,7 +196,7 @@ export function ExploreJobsSection() {
                 height={400}
                 loading={card.eager ? 'eager' : 'lazy'}
                 decoding={card.eager ? 'sync' : 'async'}
-                className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-[220ms] ease-out group-hover:scale-[1.03]"
               />
               <div
                 className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-slate-950/10 transition-opacity duration-200 group-hover:from-slate-950/95"

@@ -14,7 +14,7 @@ export function Card({ children, className, padding = 'md', ...props }) {
   return (
     <div
       className={cn(
-        'rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface)] shadow-[var(--ws-shadow-xs)] transition-shadow duration-200',
+        'rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface)] shadow-[var(--ws-shadow-xs)] transition-[border-color,box-shadow] duration-[200ms] ease-out',
         paddingMap[padding] ?? paddingMap.md,
         className
       )}
