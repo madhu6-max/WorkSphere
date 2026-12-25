@@ -3427,5 +3427,28 @@ export const en = {
     "anyKeyword": "All jobs",
     "removeAria": "Remove {query} from recent searches",
     "removeTitle": "Remove search"
+  },
+  "worldMap": {
+    "title": "Worldwide Job Discovery Map",
+    "jobsInView": "{count} jobs in view",
+    "visibleLocations": "{count} locations",
+    "resetWorld": "World view",
+    "expandMap": "Expand map",
+    "shrinkMap": "Standard size",
+    "listViewBtn": "List View",
+    "levelCountry": "Countries",
+    "levelState": "States / Regions",
+    "levelCity": "Cities / Towns",
+    "levelLocality": "Localities",
+    "levelJobs": "Job Locations",
+    "jobsWord": "jobs",
+    "centroidNote": "Country center (exact coords missing)",
+    "loadError": "Unable to load worldwide job map data.",
+    "loading": "Updating map counts...",
+    "remoteNotice": "{count} eligible remote-only jobs are excluded from physical worksite pins (no fabricated coordinates).",
+    "emptyWorld": "No published jobs match the current filters.",
+    "noCoordsInView": "No geolocated jobs in this viewport.",
+    "mapAriaLabel": "Worldwide interactive job discovery map",
+    "districtNote": "Administrative drilldown uses verified Country → State → City → Locality → Job coordinates (district column not yet in schema)."
   }
 };

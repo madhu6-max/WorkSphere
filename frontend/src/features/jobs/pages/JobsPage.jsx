@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   Briefcase,
@@ -29,8 +29,12 @@ import { Select } from '../../../shared/components/common/Select';
 import { ContextualHelp } from '../../help-support/components/ContextualHelp';
 import { JobSearchForm } from '../components/JobSearchForm';
 import { JobCard } from '../components/JobCard';
-import { JobLocationMapPreview } from '../components/JobLocationMapPreview';
+import { clearWorldwideMapCache } from '../services/worldwideMapService';
 import { useAuth } from '../../auth/hooks/useAuth';
+
+const LazyWorldwideJobMap = lazy(() =>
+  import('../components/WorldwideJobMap').then((m) => ({ default: m.WorldwideJobMap }))
+);
 import { useLanguage } from '../../../shared/hooks/useLanguage';
 import {
   MAX_COMPARISON_JOBS,
@@ -139,6 +143,11 @@ export function JobsPage() {
     }),
     [searchParams]
   );
+
+  // Clear worldwide map aggregate cache whenever user changes (prevents cross-account reuse)
+  useEffect(() => {
+    clearWorldwideMapCache();
+  }, [userId]);
 
   // Load catalogues, saved jobs, comparisons, matching context, and urgent jobs
   useEffect(() => {
@@ -1275,7 +1284,7 @@ export function JobsPage() {
             onClick={() => setShowMapView((prev) => !prev)}
           >
             {showMapView
-              ? t('location.hideMapBtn', 'Hide Map View')
+              ? t('worldMap.listViewBtn', 'List View')
               : t('location.showMapBtn', 'Map View')}
           </Button>
           <label htmlFor="jobs-sort" className="text-xs font-medium text-[var(--ws-text-muted)]">
@@ -1312,10 +1321,23 @@ export function JobsPage() {
         </div>
       ) : null}
 
-      {showMapView && !isJobsLoading ? (
-        <JobLocationMapPreview
-          jobs={jobsState.jobs.map((item) => item.job)}
-        />
+      {showMapView ? (
+        <Suspense
+          fallback={
+            <div className="flex h-[480px] items-center justify-center rounded-2xl border border-[var(--ws-border)] bg-[var(--ws-surface)] text-xs text-[var(--ws-text-muted)]">
+              <Loader2 className="me-2 h-4 w-4 animate-spin" aria-hidden="true" />
+              {t('nearby.loadingMap', 'Loading interactive map...')}
+            </div>
+          }
+        >
+          <LazyWorldwideJobMap
+            filters={filters}
+            countriesCatalogue={catalogues.countries}
+            savedJobIds={savedJobIds}
+            onToggleSaveJob={handleToggleSave}
+            onSelectLocationFilter={(updates) => updateParams(updates)}
+          />
+        </Suspense>
       ) : null}
 
       {actionError ? (
