@@ -1,16 +1,47 @@
 import { supabase } from '../../../config/supabase';
 
-export async function findNearbyJobs({ latitude, longitude, radius = 100, page = 1 }) {
-  if (latitude === '' || longitude === '' || latitude == null || longitude == null ||
-      !Number.isFinite(Number(latitude)) || !Number.isFinite(Number(longitude)) ||
-      Math.abs(Number(latitude)) > 90 || Math.abs(Number(longitude)) > 180 ||
-      !Number.isInteger(Number(radius)) || Number(radius) < 1 || Number(radius) > 100) {
-    throw new Error('Provide valid coordinates and a radius between 1 and 100 km.');
+export const NEARBY_RADIUS_OPTIONS = [5, 10, 25, 50, 100, 150, 200, 300, 400, 500];
+export const DEFAULT_NEARBY_RADIUS_KM = 100;
+export const MAX_NEARBY_RADIUS_KM = 500;
+
+export async function findNearbyJobs({ latitude, longitude, radius = DEFAULT_NEARBY_RADIUS_KM, page = 1 }) {
+  const lat = Number(latitude);
+  const lng = Number(longitude);
+  const rad = Number(radius);
+  const pg = Number(page);
+  if (
+    latitude === '' ||
+    longitude === '' ||
+    latitude == null ||
+    longitude == null ||
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lng) ||
+    lat < -90 ||
+    lat > 90 ||
+    lng < -180 ||
+    lng > 180 ||
+    !Number.isInteger(rad) ||
+    rad < 1 ||
+    rad > MAX_NEARBY_RADIUS_KM ||
+    !Number.isInteger(pg) ||
+    pg < 1
+  ) {
+    throw new Error(`Provide valid coordinates and a radius between 1 and ${MAX_NEARBY_RADIUS_KM} km.`);
   }
   const { data, error } = await supabase.rpc('find_nearby_jobs', {
-    p_lat: Number(latitude), p_lng: Number(longitude), p_radius: Number(radius), p_page: page,
+    p_lat: lat,
+    p_lng: lng,
+    p_radius: rad,
+    p_page: pg,
   });
-  if (error) throw new Error(error.message || 'Nearby jobs could not be loaded.');
+  if (error) {
+    if (rad > 100 && /Invalid coordinates, radius or page/i.test(error.message || '')) {
+      throw new Error(
+        'Your database still enforces a 100 km maximum radius. Apply migration 031_nearby_jobs_500km_map.sql to enable up to 500 km searches.'
+      );
+    }
+    throw new Error(error.message || 'Nearby jobs could not be loaded.');
+  }
   if (!data || !Array.isArray(data.jobs)) throw new Error('Unexpected nearby-job response.');
   return data;
 }

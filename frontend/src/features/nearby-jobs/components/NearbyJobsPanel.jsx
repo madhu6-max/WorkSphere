@@ -5,12 +5,16 @@ import { useLanguage } from '../../../shared/hooks/useLanguage';
 import { formatEnumLabel } from '../../../shared/utils/formatters';
 import { Button } from '../../../shared/components/common/Button';
 import { Card } from '../../../shared/components/common/Card';
-import { findNearbyJobs } from '../../recruitment-contact/services/recruitmentContactService';
+import {
+  DEFAULT_NEARBY_RADIUS_KM,
+  NEARBY_RADIUS_OPTIONS,
+  findNearbyJobs,
+} from '../../recruitment-contact/services/recruitmentContactService';
 
 export function NearbyJobsPanel({ onClose }) {
   const { t } = useLanguage();
   const [coordinates, setCoordinates] = useState({ latitude: '', longitude: '' });
-  const [radius, setRadius] = useState(100);
+  const [radius, setRadius] = useState(DEFAULT_NEARBY_RADIUS_KM);
   const [results, setResults] = useState(null);
   const [page, setPage] = useState(1);
   const [busy, setBusy] = useState(false);
@@ -56,7 +60,7 @@ export function NearbyJobsPanel({ onClose }) {
     <p className="text-sm text-[var(--ws-text-muted)]">
       {t(
         'nearby.desc',
-        'Find available on-site and hybrid jobs within 100 km, in any category. Distances are straight-line estimates. Only jobs with saved coordinates are shown; your approximate coordinates are used for this search and are not saved by WORKSPHERE.'
+        'Find available on-site and hybrid jobs within 500 km, in any category. Distances are straight-line estimates. Only jobs with saved coordinates are shown; your approximate coordinates are used for this search and are not saved by WORKSPHERE.'
       )}
     </p>
     <div className="flex flex-wrap gap-2">
@@ -66,7 +70,7 @@ export function NearbyJobsPanel({ onClose }) {
       <label className="text-sm flex items-center gap-2">
         {t('nearby.radius', 'Radius')}
         <select className="rounded border p-2 bg-[var(--ws-surface)]" value={radius} disabled={busy} onChange={e => { setRadius(Number(e.target.value)); setResults(null); }}>
-          {[5,10,25,50,75,100].map(km => (
+          {NEARBY_RADIUS_OPTIONS.map(km => (
             <option key={km} value={km}>
               {t('nearby.km', '{km} km', { km })}
             </option>

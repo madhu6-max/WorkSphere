@@ -145,14 +145,14 @@ test('Part 2: Language detection, strict exact-language voice selection, and 6-l
 
     // Nearby jobs tool must NOT grab GPS silently and must route safely
     const nearbyReply = await agent.runUniversalAgentTurn({
-      prompt: 'Find nearby jobs within 100 km',
+      prompt: 'Find nearby jobs within 500 km',
       activeRole: 'JOB_SEEKER',
       userId: 'proto-worker-rahul',
       uiLanguage: 'en',
       aiAvailable: false,
     });
     assert.equal(nearbyReply.source, 'LIVE_AGENT_TOOL');
-    assert.equal(nearbyReply.suggestedActions[0].target, '/jobs?nearby=1');
+    assert.equal(nearbyReply.suggestedActions[0].target, '/jobs/nearby');
 
     // Both Universal AI Agent and Recruitment Contact Agent share unified 6-language voice helper
     const contactSrc = fs.readFileSync(

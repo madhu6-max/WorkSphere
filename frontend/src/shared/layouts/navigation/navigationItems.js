@@ -14,6 +14,7 @@ import {
   Languages,
   LayoutDashboard,
   LifeBuoy,
+  MapPin,
   MessageSquare,
   PlusCircle,
   Scale,
@@ -37,6 +38,7 @@ export const JOB_SEEKER_NAV_GROUPS = [
     items: [
       { label: 'Dashboard', i18nKey: 'nav.dashboard', to: '/dashboard', icon: LayoutDashboard, end: true },
       { label: 'Find Jobs', i18nKey: 'nav.findJobs', to: '/jobs', icon: Search },
+      { label: 'Nearby Jobs', i18nKey: 'nav.nearbyJobs', to: '/jobs/nearby', icon: MapPin },
       { label: 'My Applications', i18nKey: 'nav.myApplications', to: '/applications', icon: FileText },
       { label: 'Saved Jobs', i18nKey: 'nav.savedJobs', to: '/saved-jobs', icon: Bookmark },
     ],

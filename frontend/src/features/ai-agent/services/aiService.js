@@ -1200,10 +1200,10 @@ export async function runFloatingAssistantTurn({
       text: translate(
         language,
         'aiFallback.nearbyGuide',
-        'I can search real jobs within 100 km. Please choose a radius and explicitly provide your location on the nearby search panel. No location is requested automatically.'
+        'I can search real jobs within 500 km. Please choose a radius and explicitly provide your location on the nearby search panel. No location is requested automatically.'
       ),
       source: 'LIVE_AGENT_TOOL',
-      action: { label: translate(language, 'nearby.findBtn', 'Find nearby jobs'), to: '/jobs?nearby=1' },
+      action: { label: translate(language, 'nearby.findBtn', 'Find nearby jobs'), to: '/jobs/nearby' },
     };
   }
   const intent = classifyAssistantIntent(cleanPrompt, activeRole, currentJob);

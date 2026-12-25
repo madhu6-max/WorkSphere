@@ -43,7 +43,7 @@ import {
 
 const SEEKER_PROMPT_KEYS = [
   { key: 'aiAgent.seekerPrompts.p1', fallback: 'Find jobs matching my skills' },
-  { key: 'aiAgent.seekerPrompts.p2', fallback: 'Find nearby jobs within 100 km' },
+  { key: 'aiAgent.seekerPrompts.p2', fallback: 'Find nearby jobs within 500 km' },
   { key: 'aiAgent.seekerPrompts.p3', fallback: 'What skills am I missing?' },
   { key: 'aiAgent.seekerPrompts.p4', fallback: 'How can I improve my profile?' },
 ];

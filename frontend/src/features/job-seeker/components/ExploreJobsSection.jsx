@@ -84,13 +84,13 @@ export const EXPLORE_JOB_CARDS = [
   },
   {
     id: 'nearby',
-    to: '/jobs?nearby=1',
+    to: '/jobs/nearby',
     image: '/images/explore-nearby.jpg',
     icon: MapPin,
     titleKey: 'exploreJobs.cards.nearby',
     fallbackTitle: 'Nearby Jobs',
     subtitleKey: 'exploreJobs.subtitles.nearby',
-    fallbackSubtitle: 'Up to 100 km radius',
+    fallbackSubtitle: 'Up to 500 km radius',
     eager: false,
   },
   {

@@ -14,7 +14,7 @@ const EXPECTED_CARDS = [
   ['women_flexible', '/jobs?discovery=flexible_inclusive'],
   ['full_time', '/jobs?employmentType=FULL_TIME'],
   ['internships', '/jobs?employmentType=INTERNSHIP'],
-  ['nearby', '/jobs?nearby=1'],
+  ['nearby', '/jobs/nearby'],
   ['urgent', '/jobs?urgent=true'],
   ['daily_wage', '/jobs?employmentType=DAILY_WAGE'],
   ['freelance', '/jobs?employmentType=FREELANCE'],
@@ -81,7 +81,7 @@ test('Explore Jobs discovery section: 11 cards, optimized images, 6 languages, h
       assert.ok(html.includes(escHtml(getByDotPath(dict, 'exploreJobs.cards.freshers'))), `Missing freshers label in ${code}`);
       assert.ok(html.includes(escHtml(getByDotPath(dict, 'exploreJobs.cards.women'))), `Missing women label in ${code}`);
       assert.ok(html.includes(escHtml(getByDotPath(dict, 'exploreJobs.subtitles.women'))), `Missing honest subtitle in ${code}`);
-      assert.ok(html.includes('href="/jobs?nearby=1"'), `Missing nearby link in ${code}`);
+      assert.ok(html.includes('href="/jobs/nearby"'), `Missing nearby link in ${code}`);
       assert.ok(html.includes('href="/jobs?discovery=flexible_inclusive"'), `Missing flexible_inclusive link in ${code}`);
       assert.ok(!/openings count|trending #1|top pick/i.test(html), `Unexpected fake ranking/count copy in ${code}`);
     }

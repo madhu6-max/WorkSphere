@@ -18,8 +18,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { NearbyJobsPanel } from '../../nearby-jobs/components/NearbyJobsPanel';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { WorkerSearchAssistant } from '../../ai-agent/components/WorkerSearchAssistant';
 import { Badge } from '../../../shared/components/common/Badge';
 import { Button } from '../../../shared/components/common/Button';
@@ -92,8 +91,6 @@ export function JobsPage() {
   const [showFilters, setShowFilters] = useState(false);
   const [showSearchAssistant, setShowSearchAssistant] = useState(false);
   const [showMapView, setShowMapView] = useState(false);
-  const [showNearby, setShowNearby] = useState(searchParams.get('nearby') === '1');
-  useEffect(()=>{ if(searchParams.get('nearby')==='1') setShowNearby(true); },[searchParams]);
   const [catalogues, setCatalogues] = useState({
     categories: [],
     countries: [],
@@ -511,6 +508,10 @@ export function JobsPage() {
     filters.requireAvailCompat,
   ].filter(Boolean).length;
 
+  if (searchParams.get('nearby') === '1') {
+    return <Navigate to="/jobs/nearby" replace />;
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -567,11 +568,14 @@ export function JobsPage() {
               {t('jobs.filtersTitle', 'Filters')}
               {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
             </Button>
-            <Button variant={showNearby ? 'primary' : 'outline'} size="sm" leftIcon={MapPin} onClick={() => setShowNearby(v => !v)}>{t('nearby.title', 'Nearby Jobs')}</Button>
+            <Link to="/jobs/nearby">
+              <Button variant="outline" size="sm" leftIcon={MapPin}>
+                {t('nearby.title', 'Nearby Jobs')}
+              </Button>
+            </Link>
           </>
         }
       />
-      {showNearby && <NearbyJobsPanel onClose={() => setShowNearby(false)} />}
 
       {/* Comparison Status Bar */}
       {comparisonJobIds.length > 0 ? (

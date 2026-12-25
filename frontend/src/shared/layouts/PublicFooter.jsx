@@ -11,7 +11,7 @@ const FOOTER_COLUMNS = [
     links: [
       { key: 'nav.findJobs', label: 'Find Jobs', to: '/jobs' },
       { key: 'marketplace.footerSalaries', label: 'Salary Discovery', to: '/salaries' },
-      { key: 'marketplace.footerNearby', label: 'Nearby Jobs', to: '/jobs?nearby=1' },
+      { key: 'marketplace.footerNearby', label: 'Nearby Jobs', to: '/jobs/nearby' },
       { key: 'nav.dashboard', label: 'Worker Dashboard', to: '/dashboard' },
       { key: 'nav.myApplications', label: 'My Applications', to: '/applications' },
       { key: 'nav.savedJobs', label: 'Saved Jobs', to: '/saved-jobs' },

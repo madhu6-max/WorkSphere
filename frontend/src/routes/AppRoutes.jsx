@@ -44,6 +44,10 @@ const RecruiterDashboardPage = lazyNamed(
   'RecruiterDashboardPage'
 );
 const JobsPage = lazyNamed(() => import('../features/jobs/pages/JobsPage'), 'JobsPage');
+const NearbyJobsPage = lazyNamed(
+  () => import('../features/nearby-jobs/pages/NearbyJobsPage'),
+  'NearbyJobsPage'
+);
 const SalaryDiscoveryPage = lazyNamed(() => import('../features/jobs/pages/SalaryDiscoveryPage'), 'SalaryDiscoveryPage');
 const JobDetailPage = lazyNamed(() => import('../features/jobs/pages/JobDetailPage'), 'JobDetailPage');
 const ComparePage = lazyNamed(() => import('../features/jobs/pages/ComparePage'), 'ComparePage');
@@ -131,6 +135,7 @@ export function AppRoutes() {
           </Route>
           <Route element={<DashboardLayout />}>
             <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/jobs/nearby" element={<NearbyJobsPage />} />
             <Route path="/jobs/:id" element={<JobDetailPage />} />
             <Route path="/messages" element={<MessagesPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />

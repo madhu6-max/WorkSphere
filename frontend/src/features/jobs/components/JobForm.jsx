@@ -57,6 +57,7 @@ import {
   resolveClientJobRequirements,
 } from '../../verification/utils/contextualVerification';
 import { ScheduleEditor } from './ScheduleEditor';
+import { LocationPicker } from '../../nearby-jobs/components/LocationPicker';
 
 function toDateInputValue(isoOrDate) {
   if (!isoOrDate) return '';
@@ -893,6 +894,40 @@ export function JobForm({
             }
           >
             <div className="space-y-4">
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-[var(--ws-text-secondary)]">
+                  {t(
+                    'nearby.recruiterMapHelper',
+                    'Optional: search the workplace address or click/drag the red pin on the map to set accurate public area coordinates.'
+                  )}
+                </p>
+                <LocationPicker
+                  latitude={values.latitude}
+                  longitude={values.longitude}
+                  showRadius={false}
+                  hideAdvanced
+                  mapHeightClass="h-[260px] sm:h-[300px]"
+                  onChangeLocation={(loc) => {
+                    setValues((prev) => ({
+                      ...prev,
+                      latitude: String(loc.latitude),
+                      longitude: String(loc.longitude),
+                      ...(loc.city && !prev.city ? { city: loc.city } : {}),
+                      ...(loc.stateRegion && !prev.state_region ? { state_region: loc.stateRegion } : {}),
+                      ...(loc.locality && !prev.locality ? { locality: loc.locality } : {}),
+                      ...(loc.postalCode && !prev.postal_code ? { postal_code: loc.postalCode } : {}),
+                    }));
+                    if (fieldErrors.latitude) {
+                      setFieldErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.latitude;
+                        return next;
+                      });
+                    }
+                  }}
+                />
+              </div>
+
               <div className="grid gap-4 sm:grid-cols-3">
                 <Input
                   name="postal_code"

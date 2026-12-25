@@ -199,7 +199,7 @@ export function LandingPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 sm:col-span-12">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ws-text-muted)]">
                     <Link
-                      to="/jobs?nearby=1"
+                      to="/jobs/nearby"
                       className="inline-flex items-center gap-1 rounded-full border border-[var(--ws-border)] bg-[var(--ws-surface-subtle)] px-2.5 py-1 font-medium text-[var(--ws-text-secondary)] hover:border-[var(--ws-accent)] hover:text-[var(--ws-accent-text)]"
                     >
                       <Navigation className="h-3 w-3" aria-hidden="true" />
@@ -526,11 +526,11 @@ export function LandingPage() {
               <p className="mt-1 text-sm text-[var(--ws-text-muted)]">
                 {t(
                   'marketplace.exploreByCitySub',
-                  'Discover openings across major hubs, all supported countries, or within 100 km of you.'
+                  'Discover openings across major hubs, all supported countries, or within 500 km of you.'
                 )}
               </p>
             </div>
-            <Link to="/jobs?nearby=1">
+            <Link to="/jobs/nearby">
               <Button variant="outline" size="sm" leftIcon={Navigation}>
                 {t('marketplace.nearbyBannerCta', 'Open Nearby Jobs')}
               </Button>
@@ -581,7 +581,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 6. Nearby Jobs (100 km) & Salary Discovery Spotlights */}
+      {/* 6. Nearby Jobs (500 km) & Salary Discovery Spotlights */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-5 md:grid-cols-2">
           <div className="flex flex-col justify-between rounded-2xl border border-[var(--ws-teal-border)] bg-[var(--ws-teal-subtle)] p-6">
@@ -590,7 +590,7 @@ export function LandingPage() {
                 <Navigation className="h-5 w-5" aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-lg font-bold text-[var(--ws-brand-text)]">
-                {t('marketplace.nearbyBannerTitle', 'Find jobs within 100 km of you')}
+                {t('marketplace.nearbyBannerTitle', 'Find jobs within 500 km of you')}
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--ws-text-secondary)]">
                 {t(
@@ -600,7 +600,7 @@ export function LandingPage() {
               </p>
             </div>
             <div className="mt-5">
-              <Link to="/jobs?nearby=1">
+              <Link to="/jobs/nearby">
                 <Button variant="primary" size="sm" rightIcon={ArrowRight}>
                   {t('marketplace.nearbyBannerCta', 'Open Nearby Jobs')}
                 </Button>

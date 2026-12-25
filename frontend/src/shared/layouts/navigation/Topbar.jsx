@@ -173,7 +173,7 @@ export function Topbar({ onOpenMobileNav }) {
       <div className="flex items-center gap-1.5 sm:gap-2">
         <ThemeToggle compact />
         <AccessibilityQuickMenu showSettingsLink />
-        <LanguageSelector compact selectClassName="max-w-[136px] sm:max-w-none" />
+        <LanguageSelector compact selectClassName="max-w-[104px] sm:max-w-none" />
 
         {/* Inline role switcher for dual-role accounts (hidden inside Admin Console) */}
         {!isAdminMode && hasWorkerRole && hasRecruiterRole ? (
@@ -212,13 +212,15 @@ export function Topbar({ onOpenMobileNav }) {
             </button>
           </div>
         ) : (
-          <Badge variant={isAdminMode || activeRole === 'RECRUITER' ? 'navy' : 'primary'} className="hidden sm:inline-flex">
-            {isAdminMode
-              ? t('nav.adminConsole', 'Admin')
-              : activeRole === 'RECRUITER'
-                ? t('nav.recruiter', 'Recruiter')
-                : t('nav.jobSeekerShort', 'Job Seeker')}
-          </Badge>
+          <span className="hidden sm:inline-flex">
+            <Badge variant={isAdminMode || activeRole === 'RECRUITER' ? 'navy' : 'primary'}>
+              {isAdminMode
+                ? t('nav.adminConsole', 'Admin')
+                : activeRole === 'RECRUITER'
+                  ? t('nav.recruiter', 'Recruiter')
+                  : t('nav.jobSeekerShort', 'Job Seeker')}
+            </Badge>
+          </span>
         )}
 
         <Link

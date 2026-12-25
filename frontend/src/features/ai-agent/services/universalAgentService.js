@@ -178,12 +178,12 @@ export async function runUniversalAgentTurn({
   const lower = cleanPrompt.toLowerCase();
 
   // Tool 1: Nearby jobs (never reads GPS silently — navigates with user confirmation button)
-  if (/\bnearby|within\s*100\s*km|close to me|near me\b|సమీప|नज़दीकी|அருகிலுள்ள|ಹತ್ತಿರದ|സമീപ/i.test(lower)) {
+  if (/\bnearby|within\s*(?:100|500)\s*km|close to me|near me\b|సమీప|नज़दीकी|அருகிலுள்ள|ಹತ್ತಿರದ|സമീപ/i.test(lower)) {
     return {
       text: translate(
         responseLang,
         'aiAgentV2.nearbyPermissionNote',
-        'I can open Nearby Jobs (up to 100 km). Your device location is only requested if you choose to share it on that page.'
+        'I can open Nearby Jobs (up to 500 km). Your device location is only requested if you choose to share it on that page.'
       ),
       source: 'LIVE_AGENT_TOOL',
       responseLanguage: responseLang,
@@ -192,7 +192,7 @@ export async function runUniversalAgentTurn({
         {
           type: 'SEARCH_NEARBY_JOBS',
           label: translate(responseLang, 'nearby.title', 'Open Nearby Jobs'),
-          target: '/jobs?nearby=1',
+          target: '/jobs/nearby',
           requiresConfirmation: false,
         },
       ],
